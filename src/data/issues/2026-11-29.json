@@ -1,0 +1,195 @@
+{
+  "date": "2026-11-29",
+  "publishAt": "2026-11-30T12:00:00Z",
+  "en": {
+    "intro": "Rocket.new, a rival to Lovable and Replit, will shut down on Dec. 31 after a funding round was canceled. Also today: an open playbook of 128 ways apps get rejected by the App Store and Google Play, and a few tools for AI coding assistants.",
+    "items": [
+      {
+        "n": 1,
+        "headline": "Scanner flags App Store rejection risks before you submit",
+        "takeaway": "Scan your app before submitting. A CLEAR result isn't approval; listing checks stay manual.",
+        "body": "Before a human reviewer at Apple or Google sees your app, a GitHub project called App Store Compliance Playbook tries to catch the likely causes of rejection.\n\nIt's a reference of known rejection reasons for iOS and Android, also published as a website. It also comes with a checking script you point at your app's project folder. The README says the scan installs nothing and changes nothing in your app. It ends with a one-line verdict. BLOCKED means it found a critical risk. CLEAR means it didn't. Other lines warn that its rules are more than 60 days old, or that it found no app to check. A small project scans in about a second. A big one can take up to a minute.\n\nCLEAR isn't an approval, and the README says so. It covers your code only. Account and store listing checks stay manual. The README names two of the most common modern causes: no working demo login for the reviewer (backed by a live server), and a privacy declaration that doesn't match what the app really does, including the third-party code inside it.\n\nIf you don't write code, there's a plain-English checklist. If you build with an AI coding assistant, the project can install a hook (an automatic trigger) that runs the check before any submit command. It lists Claude Code, Codex CLI, Gemini CLI, Cursor and others.\n\nI'd start with the checklist and the two causes above. I couldn't confirm the 128 patterns in the headline from the README, and nobody has independently tested how accurate the scan is.",
+        "note": null,
+        "category": "Tools",
+        "card": "/cards/2026-11-29/1.png",
+        "sources": [
+          {
+            "title": "mjmirza/app-store-compliance",
+            "url": "https://github.com/mjmirza/app-store-compliance",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "headline": "Superpowers gives AI coding agents a working routine",
+        "takeaway": "A ready-made ask, plan, build and review routine for your coding assistant. Install it once per tool.",
+        "body": "Superpowers is a bundle of ready-made working habits for AI coding assistants. The README calls it a complete software development methodology, built from small reusable \"skills\" plus starting instructions that make the agent actually use them.\n\nYou tell the agent you want to build something. Before it writes any code, it asks what you're really trying to do. Then it shows you the spec in readable chunks and waits for your sign-off. After that it drafts a step-by-step plan. The README leans on three ideas: write a test that fails first, then make it pass (called red/green testing), don't build what you don't need, and don't repeat yourself.\n\nOnce you say \"go\", helper agents work through each task, inspecting and reviewing their own work as they go. The README says the agent can sometimes work for a couple of hours without straying from the plan. That's the project's own description, and it hasn't been independently verified.\n\nIf you work alone, nobody asks you what you're actually building, and nobody reviews your work. This gives you a stand-in for both. The skills trigger on their own, so there's nothing special to learn.\n\nInstalling is per tool. The list covers Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot CLI and about ten more. If you use two, you install it twice. Hermes can lose the setup in a very long session, so start a fresh one if the skills stop kicking in. Pi needs optional extra packages for helper agents and task lists.\n\nThe README doesn't give adoption numbers. I'd try it on a small side project before trusting a two-hour run on something you ship.",
+        "note": null,
+        "category": "Tools",
+        "card": "/cards/2026-11-29/2.png",
+        "sources": [
+          {
+            "title": "obra/superpowers",
+            "url": "https://github.com/obra/superpowers",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "headline": "Rocket, a Lovable rival, shuts down Dec. 31",
+        "takeaway": "Keep a copy of your code outside any AI app builder. Rocket users must export by Dec. 31.",
+        "body": "Rocket is shutting down on December 31, and it's telling users to download their code and data before then. It was an Indian startup that let you describe an app in plain words and have AI build it. That's the same pitch as Lovable and Replit, and people call it vibe coding. TechCrunch reports Rocket has already stopped selling plans. Try to buy one and the site shows the shutdown date.\n\nThe company says a planned funding round was canceled after CEO Vishal Virani had a serious medical event in late September. Rocket had only a couple of months of cash left at that point. A spokesperson said it couldn't keep building, or ship its next version, without him. So stakeholders chose to wind down while it could still meet its obligations. An outside agency is running that process, and any money left goes to employees.\n\nThe money story is murkier. Virani earlier said Rocket had passed 400,000 users and $4.5 million in annual recurring revenue, meaning what subscriptions bring in per year. Moneycontrol, an Indian outlet, reported that Rocket pitched investors about $60 million of that figure. Investors' checks of the books reportedly put real revenue in the single-digit millions. Rocket denies any mismatch but hasn't published numbers. None of this is confirmed. Accel and Salesforce Ventures, who backed the $15 million seed round, didn't respond to TechCrunch.\n\nIf your product sits on one of these builders, your app depends on someone else's bank balance. I'd keep a copy of the code somewhere you control, and I'd check that the export actually works. If you're a Rocket user, export today. Nobody has said what happens to accounts after December 31.",
+        "note": null,
+        "category": "Business",
+        "card": "/cards/2026-11-29/3.png",
+        "sources": [
+          {
+            "title": "Indian vibe-coding startup Rocket.new will shut down on Dec. 31, saying its CEO's illness led investors to cancel a round; a report cites revenue discrepancies (Jagmeet Singh/TechCrunch)",
+            "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
+            "site": "techcrunch.com"
+          },
+          {
+            "title": "Indian vibe-coding startup Rocket.new will shut down on Dec. 31, saying its CEO's illness led investors to cancel a round; a report cites revenue discrepancies (Jagmeet Singh/TechCrunch)",
+            "url": "https://www.techmeme.com/261129/p16#a261129p16",
+            "site": "techmeme.com"
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "headline": "Willison: typing code fades, engineering judgment stays",
+        "takeaway": "AI can write the code. You still own what's worth building, the trade-offs and security.",
+        "body": "Simon Willison says an old prediction has roughly come true: that half of engineers would write 95% of their code with AI. He qualifies it: at least among the engineers he can observe.\n\nHe made the point on Lenny Rachitsky's podcast, his second visit after one in April. It was recorded on 16 November, and he posted about it today. The topic is what changed in software engineering over the past twelve months now that coding agents are in wide use. Those are AI helpers that write and run code for you.\n\nWillison says the fading skill is typing out code. What stays with the human is knowing what's possible to build, what's worth building, the trade-offs, performance and security. He also says his own engineering background is why he can run these agents so fast. And he has trouble imagining people outside the trade building software that's good for others to use.\n\nThat last line may sting if you shipped an app with AI help and no coding history. I'd read it as one practitioner's opinion. His post is a short summary, so the full reasoning is in the audio. He also says he's unsure whether junior or mid-career engineers are in the most trouble.\n\nYou can still use the list today. Take your own product and ask: why is this feature worth building? What did I give up to get it? Is it fast enough? Who could get at my users' data? Wherever you can't answer, spend your time there, or bring in someone who can.",
+        "note": null,
+        "category": "Business",
+        "card": "/cards/2026-11-29/4.png",
+        "sources": [
+          {
+            "title": "Lenny's Podcast: Coding is solved—now what do we do? - Simon Willison",
+            "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+            "site": "simonwillison.net"
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "headline": "Firecrawl bundles web search, scraping and 550+ data sources",
+        "takeaway": "One service for web data in AI features. 1,000 free credits a month; later pricing isn't published.",
+        "body": "Firecrawl will give you 1,000 free credits a month with no signup. That's the Keyless option, and it's the easiest way in to a service the project's README calls \"knowledge infrastructure to make your agents smarter.\" Agents here means AI helpers that go off and do tasks on their own.\n\nFirecrawl does three jobs. It searches the web, it reads pages and turns them into clean text, and it reaches into Alexandria, a collection of 550+ data providers. On the Cloud version, the README says all of that comes through a single API. That's one doorway your product's code calls, instead of a separate one for each tool.\n\nIf your product feeds web information to an AI, you may be juggling a search service, a page scraper and a few data sources. One integration is easier to live with than three.\n\nThere are three ways to run it: hosted by Firecrawl (Cloud), on your own server, or on your own computer (Firecrawl Local). Local can scrape and map websites on your machine, but search still goes through Cloud, and Alexandria needs a login. Installing it takes developer tools, so it's a job for someone who codes. Structured data output and a few other features are Cloud-only.\n\nThe README also says Cloud \"covers 96% of the web\" and answers 95% of requests within 3.4 seconds. Those are Firecrawl's own numbers. The README doesn't say which providers are in Alexandria or what they cost, and there's no pricing past the free tier. Calls without an account are capped, with no figure given.\n\nIf you or a teammate codes, spend the free credits on one real task. Run the search your product already does and compare the results with what you use now. If you don't code, wait until pricing shows up.",
+        "note": null,
+        "category": "Tools",
+        "card": "/cards/2026-11-29/5.png",
+        "sources": [
+          {
+            "title": "firecrawl/firecrawl",
+            "url": "https://github.com/firecrawl/firecrawl",
+            "site": "GitHub"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "Scanner flags App Store rejection risks before you submit",
+      "body": "## What it is and how it runs\n\nApp Store Compliance Playbook is a GitHub project with two jobs. First, it's a reference: a written collection of reasons Apple and Google reject apps, also published as a website. Second, it's a guard script. You download the project, then run the script against your app's folder. The README says the setup takes two steps and needs git (a tool for downloading code projects) and bash (a command-line scripting tool). If you've never opened a terminal, the plain-English checklist is the easier door.\n\nThe README says the scan installs nothing and changes nothing in your app. That matters, because a tool that edits your project before a submission is a tool you'd have to babysit. On a small app, expect the scan to finish in roughly a second. A big codebase might need up to a minute.\n\nIf you build with Expo, a toolkit for making phone apps with web skills, there's a wrinkle. A managed Expo app has no native folders, the iOS and Android code that Expo normally generates for you. The scan still reads your config for the permission explanations shown to users, the privacy manifest (Apple's declaration of what data your app touches) and the Android permissions. Run Expo's prebuild step and the native code gets checked too.\n\nThe project can also install itself as a hook (an automatic trigger) in AI coding tools, so the check runs before any submit command. The README lists Claude Code, Codex CLI, Gemini CLI, OpenCode, Cursor, several GitHub Copilot variants and Grok. The README's install table cuts off mid-row at Grok, so the full list is unclear. Some tools need extra steps. Codex wants you to approve the hook. The Copilot cloud agent needs a hook folder committed to your repository (your project's saved copy). Gemini CLI's skill needs version 0.24 or later, though the hook works from 0.22.\n\n## What a verdict does and doesn't tell you\n\nThe script prints one of four lines. BLOCKED means a critical risk turned up. CLEAR means no critical risk in the code. Rule pack STALE means the rules are more than 60 days old, and you refresh them by pulling the latest version. NOT CHECKED means it found no iOS or Android project, or couldn't write its scan files.\n\nThe STALE line is the one I like most. Store rules change, and a checker that quietly ages is worse than none, because it keeps saying CLEAR. A built-in expiry is an honest design choice.\n\nThe README says CLEAR isn't an approval, and that a scan can't prove everything. A reviewer still checks what a scan can't see. Account and listing checks, like your demo login, store text and screenshots, have to be done by hand and recorded.\n\nThat lines up with what the README calls the two most common modern rejection causes. One is having a working demo account backed by a live server. The other is a privacy declaration that matches what the app does at runtime, including the third-party code (SDKs) you've bundled. Both live partly or fully outside your source code. A code scanner can flag a suspicious SDK. It can't log in as the reviewer.\n\n## Who should bother, and what's unproven\n\nIf you ship iOS or Android apps, running this before a submission costs you about a minute. For a solo maker with a stack of apps, that's cheap insurance, and the checklist alone may be worth the read even if you never run the script.\n\nSeveral things aren't established. The headline says 128 rejection patterns, but I couldn't find that count in the README, so it's only a claim. The README says its guideline numbers and statistics trace to live Apple and Google sources and links to Apple's App Store Review Guidelines and Google's Play Developer Content Policy. Nobody has checked whether they're current. Who maintains the project is thinly documented beyond a GitHub account and links to the author's X profile and a personal site. There's no word on adoption, star count or independent testing of accuracy. The project carries a CI badge (a status icon for automated checks) on its main branch, which suggests automated tests run. That says little about whether the scan catches what reviewers actually reject.\n\nThe license is OpenRoots ORA 2.3. I don't know that license well, so if you plan to bundle the project into something you sell or share, read the terms first.\n\nMy view: treat it as a pre-flight list. A BLOCKED result is worth taking seriously. A CLEAR result means you've cleared one of several checks. The demo account and the privacy form are still yours to verify, and given what the README says causes rejections, they're probably where the risk is."
+    }
+  },
+  "zh": {
+    "intro": "Lovable 和 Replit 的对手 Rocket.new，在一轮融资被取消后，宣布 12 月 31 日关停。今天还有一份公开手册，列了 128 种 App Store 和 Google Play 的拒审情形，另外几条是给 AI 编程助手用的工具和观察。",
+    "items": [
+      {
+        "n": 1,
+        "headline": "提交前先扫一遍，揪出 App 常见的被拒风险",
+        "takeaway": "提审前跑一遍扫描。CLEAR 不等于过审，账号和商店页面还得手动查。",
+        "body": "Apple 和 Google 的审核员还没看到你的 App，有个 GitHub 项目想先替你把常见的被拒原因揪出来。它叫 App Store Compliance Playbook。\n\n它分两块。一块是资料，整理了 iOS 和 Android 常见的被拒原因，也做成了网页。另一块是个检查脚本，对着你 App 的项目文件夹跑一遍。README 里写着，扫描不装东西，也不改你的 App。跑完给一行结论：BLOCKED 是查出了严重风险，CLEAR 是代码里没查出严重风险。另外还会提醒规则包超过 60 天没更新，或者没找到可查的 App。小项目大约一秒，大项目最多一分钟。\n\nCLEAR 不等于过审，README 自己也这么说。它只管代码。账号、商店页面这些得你手动查，查完自己记下来。README 点名了现在最常见的两个原因：没给审核员一个能登录的演示账号（背后得有真的服务器），以及隐私声明和 App 实际行为对不上，包括里面带的第三方代码。\n\n不写代码也能用，有一份大白话清单。用 AI 编程助手的话，可以装一个自动触发的小程序，提交之前先把检查跑一遍。列出的工具有 Claude Code、Codex CLI、Gemini CLI、Cursor 等。\n\n我会先看清单，再对照上面那两条。标题里说的 128 种被拒模式，README 里没出现这个数，没法确认。扫描准不准，也还没人独立测过。",
+        "note": null,
+        "category": "工具",
+        "card": "/cards/2026-11-29/1.png",
+        "sources": [
+          {
+            "title": "mjmirza/app-store-compliance",
+            "url": "https://github.com/mjmirza/app-store-compliance",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "headline": "Superpowers 给 AI 编程助手定了一套工作流程",
+        "takeaway": "先问清要做什么，再出计划、分步做、自己检查。每个工具要单独装一遍。",
+        "body": "Superpowers 是一套给 AI 编程助手用的现成工作习惯。README 自称是一整套软件开发方法，由一个个能拼装的小技能，加上一段开场指令组成，开场指令负责让助手真的去用这些技能。\n\n流程是这样：你说想做个东西，助手先不写代码，问你到底想干嘛。然后把需求拆成几段好读的，等你点头。点头之后，它出一份分步计划。README 反复强调三条：先写一个会失败的测试，再让它通过（行话叫红绿测试）；用不上的功能不做；别重复写同样的东西。\n\n你说“go”之后，几个帮手 AI 分头做每一项任务，做完互相检查。README 说助手有时能连续干两个小时左右，不偏离计划。这是项目自己的说法，没人独立验证过。\n\n一个人做产品，没人问你到底要做什么，也没人审你的活。这套东西能顶这两个位置。技能会自动触发，不用学新操作。\n\n安装要按工具分别来。名单上有 Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot CLI 等 15 个。两个都用，就装两遍。Hermes 里会话拖得太长，开头那段设定可能丢，技能不起作用了就开个新会话。Pi 想用帮手和任务清单，得另装可选的附加包。\n\nREADME 没给用户数。我会先拿个小的练手项目试，再决定敢不敢让它连跑两小时去做要上线的东西。",
+        "note": null,
+        "category": "工具",
+        "card": "/cards/2026-11-29/2.png",
+        "sources": [
+          {
+            "title": "obra/superpowers",
+            "url": "https://github.com/obra/superpowers",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "headline": "Lovable 的对手 Rocket 12 月 31 日关门",
+        "takeaway": "代码在 AI 做 App 平台之外留一份。Rocket 用户要在 12 月 31 日前导出。",
+        "body": "Rocket 要在 12 月 31 日关门，已经发邮件让用户赶在这之前下载自己的代码和数据。它是一家印度的 AI 创业公司，做的事跟 Lovable、Replit 一样：你用大白话描述想要的 App，AI 帮你做出来，圈里管这叫 vibe coding。TechCrunch 报道，Rocket 已经不卖新套餐了，想买的时候，网站只会弹出关门日期。\n\n公司发言人说，原本计划的一轮融资被投资人取消了。起因是联合创始人兼 CEO Vishal Virani 9 月底突发严重疾病，据说是心脏的问题，差点没救回来。当时公司账上只够撑两个多月。发言人还说，没有他，产品没法继续开发，下一版平台也发不出来，各方就决定趁还能还得起债，先收摊。现在由一家外部机构接手善后，剩下的钱会发给员工。\n\n钱的那部分更乱。Virani 之前说过，Rocket 有 40 万用户，年度经常性收入（订阅每年带来的钱）450 万美元。印度媒体 Moneycontrol 报道，Rocket 向投资人讲的这个数字是 6000 万美元左右，而尽职调查查出来只有个位数百万。Rocket 否认对不上账，但没公布任何收入数字。这些都没有被证实。Salesforce Ventures 领投、Accel 跟投了那轮 1500 万美元的种子轮，TechCrunch 去问，两家都没回。\n\n用这类平台做产品，你的 App 等于押在别人的账户余额上。我会在自己手里留一份代码，再试着导出一次，看看是不是真能用。如果你正好是 Rocket 用户，今天就导。12 月 31 日之后账号和数据会怎样，公司没说。",
+        "note": null,
+        "category": "商业",
+        "card": "/cards/2026-11-29/3.png",
+        "sources": [
+          {
+            "title": "Indian vibe-coding startup Rocket.new will shut down on Dec. 31, saying its CEO's illness led investors to cancel a round; a report cites revenue discrepancies (Jagmeet Singh/TechCrunch)",
+            "url": "https://techcrunch.com/2026/11/29/rocket-an-indian-rival-to-lovable-and-replit-is-shutting-down/",
+            "site": "techcrunch.com"
+          },
+          {
+            "title": "Indian vibe-coding startup Rocket.new will shut down on Dec. 31, saying its CEO's illness led investors to cancel a round; a report cites revenue discrepancies (Jagmeet Singh/TechCrunch)",
+            "url": "https://www.techmeme.com/261129/p16#a261129p16",
+            "site": "techmeme.com"
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "headline": "Willison：敲代码的手艺在退场，工程判断力还在",
+        "takeaway": "AI 可以写代码。值不值得做、怎么取舍、安不安全，还得你自己拿主意。",
+        "body": "Simon Willison 说，以前有个预测：一半的工程师，95% 的代码交给 AI 写。他觉得现在大致应验了，不过加了个限定：至少在他看得到的工程师里是这样。\n\n这话出自 Lenny Rachitsky 的播客。这是他第二次上节目，上一次在 4 月。这期 11 月 16 日录的，今天他发了篇短文介绍。聊的是过去十二个月，AI 编程助手（能替你写代码、跑代码的 AI）普及之后，软件工程变了什么。\n\n他的判断是，慢慢退场的是一行行敲代码的手艺。留给人的是：什么能做出来，什么值得做，怎么取舍，快不快，安不安全。他还说，自己能把这些助手用得这么快，靠的正是工程功底。至于没学过这行的人，能不能做出别人真用得上的软件，他说自己很难想象。\n\n如果你是靠 AI 帮忙做出第一个 App 的店主或设计师，这句可能有点扎耳。我只当它是一个老手的看法。他发的是摘要，完整的道理在音频里。他自己也说不准，初级还是中级工程师处境最难。\n\n今天能做的：拿你的产品过一遍他那张清单。这个功能为什么值得做？为了它放弃了什么？够快吗？用户的数据谁有可能碰到？答不上来的地方，就是该花时间的地方，或者找个懂的人来看一眼。",
+        "note": null,
+        "category": "商业",
+        "card": "/cards/2026-11-29/4.png",
+        "sources": [
+          {
+            "title": "Lenny's Podcast: Coding is solved—now what do we do? - Simon Willison",
+            "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
+            "site": "simonwillison.net"
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "headline": "Firecrawl 把搜索和 550+ 数据源并成一个接口",
+        "takeaway": "给 AI 功能喂网页数据的一站式服务。每月 1000 个免费额度，之后的价格没公布。",
+        "body": "每月 1000 个免费额度，不用注册，也不用申请密钥。这是 Firecrawl 的 Keyless 模式，想试它，这是最省事的入口。\n\nFirecrawl 在 README 里自称“知识基础设施”，给 AI 助手（能自己去办事的那种 AI）用。它干三件事：搜网页，把网页读成干净的文字，还能调用 Alexandria。Alexandria 是它攒的一批数据来源，号称 550 多家。云端版的说法是，这些都从同一个接口（API）进去。也就是你的代码只敲一扇门，不用每个工具各开一扇。\n\n如果你的产品要把网上的信息喂给 AI，手上可能同时挂着搜索服务、网页抓取工具、几个数据源。接一个总比接三个省心。\n\n用法有三种：Firecrawl 托管的云端版，自己的服务器，或者装在自己电脑上的 Local 版。Local 能在本机抓网页、整站爬取、画站点地图，但搜索还是走云端，用 Alexandria 要先登录。安装要用到开发工具，得会写代码的人来。结构化数据输出等几项功能只有云端有。\n\nREADME 还说云端“覆盖 96% 的网页”，P95 延迟 3.4 秒，大致是 95% 的请求不超过这个时间。这些都是 Firecrawl 自己报的数。Alexandria 里具体是哪 550 多家、怎么收费，没写。免费额度之外的价格也没有。不注册直接调云端会被限速，限多少没说。\n\n你或你的搭档会写代码，就拿免费额度跑一个真实任务：把产品现在做的那次搜索，换 Firecrawl 跑一遍，对比结果。不写代码的，等价格出来再说。",
+        "note": null,
+        "category": "工具",
+        "card": "/cards/2026-11-29/5.png",
+        "sources": [
+          {
+            "title": "firecrawl/firecrawl",
+            "url": "https://github.com/firecrawl/firecrawl",
+            "site": "GitHub"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "提交前先扫一遍，揪出 App 常见的被拒风险",
+      "body": "## 它是什么，怎么跑\n\nApp Store Compliance Playbook 是个 GitHub 项目，干两件事。第一件是资料：把 Apple 和 Google 拒绝 App 的常见原因写成了一套参考，也做成了网页。第二件是一个检查脚本。你先把项目下载下来，再让脚本对着你 App 的文件夹跑一遍。README 说上手要两步，需要电脑上有 git（下载代码项目的工具）和 bash（一种命令行脚本工具）。要是你从没打开过终端，先读那份大白话清单会轻松些。\n\nREADME 还写了，扫描不装任何东西，也不改你 App 里的任何内容。这点我觉得重要。提审前的工具要是会动你的项目，你还得盯着它，反而添麻烦。速度方面，小项目大约一秒，大项目最多一分钟。\n\n如果你用 Expo（一个用网页技术做手机 App 的工具包）做 App，有个细节。纯 Expo 托管的项目没有原生文件夹，也就是 Expo 平时替你生成的 iOS 和 Android 那部分代码。扫描仍然会去读你的配置文件，查给用户看的权限说明、隐私清单（Apple 要求你申报 App 碰了哪些数据的文件），还有 Android 权限。想连原生代码一起查，就先跑 Expo 的 prebuild 步骤。\n\n这个项目还能装成一个自动触发的小程序（也叫 hook），放进 AI 编程工具里，让检查在任何提交命令之前先跑。README 列了 Claude Code、Codex CLI、Gemini CLI、OpenCode、Cursor、好几种 GitHub Copilot，还有 Grok。安装表格在 Grok 那一行被截断了，完整名单没法确认。有些工具装完还得多做一步。Codex 要你手动批准这个小程序，Copilot 的云端助手要把一个放小程序的文件夹提交进你的代码仓库（项目的存档）。Gemini CLI 的技能包要 0.24 以上版本，只用小程序的话 0.22 就行。\n\n## 结论那一行说了什么，没说什么\n\n脚本最后会打印四种结论之一。BLOCKED，查出了严重风险。CLEAR，代码里没查出严重风险。Rule pack STALE，规则包超过 60 天没更新，得用 git 的 pull 功能重新拉一次代码来刷新。NOT CHECKED，没找到 iOS 或 Android 项目，或者扫描文件写不进去。\n\n我最喜欢 STALE 这一条。一个悄悄过期的检查工具比没有还糟，因为它还在一遍遍说 CLEAR。自带有效期，这个设计挺老实。\n\nREADME 明说了，CLEAR 不是过审，扫描也证明不了所有事，审核员还会看扫描看不到的东西。账号和商店页面这类检查，比如演示登录、商店文案、截图，要手动做，并且记录下来。\n\n这和 README 点名的现在最常见两个被拒原因对得上。一个是要有能用的演示账号，背后得有真的服务器。另一个是隐私声明要和 App 运行时的实际行为一致，包括你打包进去的第三方代码（SDK）。这两样有一部分甚至全部在源代码之外。代码扫描能提醒你某个 SDK 可疑，但它没法替审核员去登录一次。\n\n## 谁该花这点时间，哪些没法确认\n\n只要你在上架 iOS 或 Android 的 App，提审前跑一遍，大概一分钟的事。手里有好几个 App 的个人开发者，这算很便宜的保险。就算不跑脚本，光读那份清单也可能值回时间。\n\n有几件事还没法确认。标题说有 128 种被拒模式，但 README 里没出现这个数，只能算一个说法。README 说里面的条款编号和统计数字都能追溯到 Apple 和 Google 的在线来源，并附了 Apple 的 App Store 审核指南和 Google Play 开发者内容政策的链接。这些数字现在还对不对，没人核对过。谁在维护这个项目，除了一个 GitHub 账号，和作者 X 主页、个人网站的链接，就没有更多信息。有多少人在用、有多少星标、扫描准不准有没有独立测试，也都不知道。项目主分支上挂着 CI 徽章（自动化检查的状态图标），说明有自动测试在跑。但这说明不了扫描能不能抓到审核员真正会拒的东西。\n\n许可证是 OpenRoots ORA 2.3。这个协议我不熟，要是打算把它打包进你要卖或要分发的东西里，先把条款读一遍。\n\n我的看法：把它当成起飞前的检查单。出现 BLOCKED 要认真对待。出现 CLEAR，只说明你过了好几关里的一关。演示账号和隐私声明还得自己核对，而照 README 的说法，被拒的风险多半就藏在这两处。"
+    }
+  },
+  "lab": []
+}
