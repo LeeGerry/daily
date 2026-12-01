@@ -1,0 +1,185 @@
+{
+  "date": "2026-11-30",
+  "publishAt": "2026-12-01T12:00:00Z",
+  "en": {
+    "intro": "One App Store compliance playbook lists 128 patterns that get apps rejected, and it comes with 117 deadlines. The other four picks give AI coding assistants new jobs: a development method, live web access, bug hunting, and research across Reddit, X, YouTube and Hacker News.",
+    "items": [
+      {
+        "n": 1,
+        "headline": "Checker flags app rejection risks before review",
+        "takeaway": "Scan your iOS or Android app before submitting. A clear result still isn't an approval.",
+        "body": "The checker gives one of four answers, and the good one comes with a disclaimer. \"Clear\" means it found no critical risk in your code. It doesn't mean Apple or Google will approve you.\n\nThis is the App Store Compliance Playbook, a GitHub project by a developer who goes by mjmirza. You point it at your app's folder and it scans for common causes of rejection on iOS and Android. The README (the project's intro page) says it changes nothing in your app. The other three answers are blocked (a serious problem), stale (its rules are more than 60 days old) and not checked (it found no app project to scan).\n\nThe README puts two checks first. One is a demo login that works for the reviewer, with the server behind it actually running. The other is a privacy form that matches what the app really does, including outside code (SDKs, ready-made pieces like analytics tools) you've bundled in.\n\nIt can also run inside AI coding assistants: Claude Code, Codex CLI, Gemini CLI, OpenCode, Cursor, GitHub Copilot and Grok. If you don't code, the README points to a plain-English checklist.\n\nThe README says outright that it doesn't guarantee approval. Account and listing checks are manual. An app built with Expo, a toolkit that hides the native project folders, is only partly scanned. The headline counts, 128 rejection patterns and 117 deadlines, aren't in the README text, so I can't vouch for them. Nor is it clear who maintains it beyond one account.\n\nI'd use it as a second pair of eyes before submitting.",
+        "note": null,
+        "category": "Platforms",
+        "card": "/cards/2026-11-30/1.png",
+        "sources": [
+          {
+            "title": "mjmirza/app-store-compliance",
+            "url": "https://github.com/mjmirza/app-store-compliance",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "headline": "Superpowers gives AI coding tools a ready-made workflow",
+        "takeaway": "A ready-made ask, plan, build routine for AI coding tools. Its claims are the author's own, so test small.",
+        "body": "The README for Superpowers says an AI coding assistant can work for a couple of hours on its own without drifting from the plan. That's the project's own claim, with no measured results or outside reviews behind it.\n\nSuperpowers is a bundle of ready-made working habits for AI coding assistants, the tools that write code for you. Its author, obra, calls it a software development methodology. You install it, and it teaches the assistant how to run a project: ask first, plan, then build.\n\nThe README says the assistant asks what you're really trying to do before it writes any code. Then it shows you a spec, a written description of what will be built, in small readable chunks so you can approve it. The plan leans on writing tests first (small automatic checks that fail until the code works) and on not building things you don't need yet. After that, helper agents work through the tasks, review their own work and move on. The skills start on their own, so you don't have to call them up.\n\nIf you build alone, you're also your own project manager. A process someone else already worked out saves you from inventing one.\n\nIt works with Claude Code, Codex, Cursor, Gemini CLI, Pi, Hermes Agent and Muse. Each installs differently, and you set it up separately in each one you use. Claude Code users can find it in Anthropic's official plugin marketplace.\n\nOn Hermes there's a known gap. In a very long session the assistant squeezes its memory to make room, and the starting instructions can get lost. The README says to open a fresh session if the skills stop kicking in.\n\nI'd try it on one small feature in the assistant you already use, and see whether the questions it asks save you rework. Companies wanting commercial support are pointed to an email address. No pricing is stated.",
+        "note": null,
+        "category": "Tools",
+        "card": "/cards/2026-11-30/2.png",
+        "sources": [
+          {
+            "title": "obra/superpowers",
+            "url": "https://github.com/obra/superpowers",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "headline": "Firecrawl feeds live web pages to your AI app",
+        "takeaway": "Skip building scrapers: 1,000 free credits a month, no signup, to test clean web data.",
+        "body": "Ask Firecrawl's agent to \"Find the pricing plans for Notion\" and, per the README's example, you get a written answer plus the list of pages it used, Notion's own pricing page among them.\n\nFirecrawl is a service that fetches web pages and hands them to an AI in a clean form. The README calls it \"knowledge infrastructure to make your agents smarter.\" An agent here is an AI program that does tasks on its own. Firecrawl also connects agents to Alexandria, which the README describes as a library of everything else: company filings, court records, research papers.\n\nThere are three ways to run it. Local is one program on your own computer that turns pages into Markdown (plain text with light formatting, easy for an AI to read). Cloud is the hosted version, and it's the one that adds search, Alexandria and the Agent feature. Or you can host the full server yourself.\n\nIf your app needs fresh web content, say a price tracker, a research helper, or a chatbot that answers from live pages, this could save you from writing your own scrapers. Those are small programs that pull text off sites, and they break whenever a site changes its layout.\n\nYou can try it without signing up. The README says the Keyless option gives 1,000 free credits a month, with no account and no API key. That should be enough to see whether the output is clean on the pages you care about.\n\nThe README is marketing copy. Claims like \"fast\" and \"works on the real web\" haven't been measured by anyone outside the company. Pricing past the free credits isn't listed. The license is linked but never named. And Alexandria and Agent are described as Cloud additions, so don't assume you'll get them when running Local or self-hosting.",
+        "note": null,
+        "category": "Tools",
+        "card": "/cards/2026-11-30/3.png",
+        "sources": [
+          {
+            "title": "firecrawl/firecrawl",
+            "url": "https://github.com/firecrawl/firecrawl",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "headline": "Claude-BugHunter: 85 bug-hunting skills for Claude Code",
+        "takeaway": "Useful attacker's-eye checklist for your own app. Read the skills first and only test what you own.",
+        "body": "A security researcher named Sachin Sharma has put a bug-hunting kit for Claude Code on GitHub. Claude Code is Anthropic's AI coding assistant. The kit is called Claude-BugHunter. It has 85 skills (saved instructions that teach the AI a routine) and 16 shortcut commands you type into the chat.\n\nThe README says 58 of the skills cover web apps. They're built from 681 public reports filed on HackerOne, a site where researchers report security holes to companies. Of those, 608 are individually cited, so you can check them yourself. Other skills cover big company systems like Microsoft 365 and Okta, plus writing up what you find.\n\nThe scope is the outside view: whatever a stranger on the internet can reach without already being inside your network. The README aims it at bug bounty hunters and professional testers on authorized jobs. It calls the kit battle-tested and names practice targets like DVWA and OWASP Juice Shop. That's the author's own description, and I can't verify it. The sample session in the README is labeled illustrative, so it isn't a real recording.\n\nYou can install it from inside Claude Code, or copy the files over by script on Mac, Linux or Windows. The skills also work with OpenAI's Codex CLI and a few other assistants. The shortcut commands and the main hunt command only work in Claude Code.\n\nIf you run a small app with logins or payments, an attacker's checklist is useful. I'd still read the skills before running any of them, and I'd only point them at something I own, ideally a test copy. The repo lists a license and two sponsors, ApiSmart and ThreatWatch360. Nothing I read says what that means for you, so check the license before building anything on top.",
+        "note": null,
+        "category": "Tools",
+        "card": "/cards/2026-11-30/4.png",
+        "sources": [
+          {
+            "title": "elementalsouls/Claude-BugHunter",
+            "url": "https://github.com/elementalsouls/Claude-BugHunter",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "headline": "last30days: one AI request, many sites of research",
+        "takeaway": "Reddit, HN and GitHub work with no setup. Test it on a niche you know before trusting the brief.",
+        "body": "Four sources work the moment you install it: Reddit, Hacker News, Polymarket (a site where people bet on how events will turn out) and GitHub. No keys, no setup. That's the pitch for last30days, an add-on (an \"agent skill\") that teaches an AI coding assistant to search many sites at once and hand you one short brief on a topic, person or company.\n\nThe project's GitHub README says it also covers X, YouTube, TikTok and more, then scores what it finds by engagement: upvotes, likes and real money. The README calls the whole thing a search engine scored by those signals instead of by editors.\n\nIf you make your own product, the appeal is obvious. Before you build something, you'd like to know what people in your niche are complaining about, which competitors keep coming up, and whether anyone cares. Checking all those sites by hand takes a long time. This tries to turn it into one request. The README also mentions prepping for meetings and sales calls.\n\nTo try it, Claude Code has a built-in plugin install, and Codex, Cursor, Copilot and Gemini CLI use a one-line install listed in the README. Then point it at your own niche, or at a competitor you already know well. You'll quickly see whether the brief matches what you know.\n\nSome sources take more work. X, YouTube and TikTok need a guided setup, and the README says you bring your own keys or a logged-in browser session for the restricted ones. A few more, like Juejin and V2EX, are opt-in.\n\nThe README's showpiece examples, like a Reddit debate with 569 upvotes, are the author's own and unverified. It's unclear how the scoring works or what the license is, and the Hacker News thread had no comments to learn from. I'd treat the brief as a reading list.",
+        "note": null,
+        "category": "Tools",
+        "card": "/cards/2026-11-30/5.png",
+        "sources": [
+          {
+            "title": "mvanhorn/last30days-skill",
+            "url": "https://github.com/mvanhorn/last30days-skill",
+            "site": "GitHub"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "Checker flags app rejection risks before review",
+      "body": "## What the checker does\n\nThe App Store Compliance Playbook is a GitHub project by someone using the name mjmirza. It describes itself as a reference and a pre-submission guard for iOS and Android apps. The reference part is a body of notes on why apps get rejected. The guard is a small script you run against your app's folder before you submit.\n\nThe README says the script changes nothing in your app. It reads your project and gives one of four verdicts. Blocked means it found a critical risk. Clear means it found no critical risk in the code, and the README is careful to say that's not an approval. Stale means its rule set is more than 60 days old, which is a sensible thing for a rules checker to admit about itself, since store policies change. Not checked means it couldn't find an iOS or Android project, or couldn't write its scan files.\n\nThe two checks the README calls the top modern rejection causes are worth knowing even if you never install anything. First, a working demo account with a live backend. A reviewer who can't log in can't review your app, and a login screen is useless if the server behind it is switched off. Second, a privacy declaration that matches what the app does while it runs, SDKs included. An SDK is a bundle of someone else's code that you add to your app, such as an analytics or ads tool. Those tools collect data, and the privacy form you fill in has to account for it, even though you didn't write that code yourself.\n\nThe README names Apple's App Store Review Guidelines and Google Play's Developer Content Policy as its sources. That's the right place to start. It also says every guideline number and statistic traces back to a live source. I haven't verified that claim, so spot-check anything you plan to rely on.\n\n## How you'd run it\n\nThere are two routes. If you're comfortable in a terminal, you run the script and pass it your app folder. If you use an AI coding assistant, an install script wires the guard in so it runs when you ask the assistant to submit. The listed tools are Claude Code, Codex CLI, Gemini CLI, OpenCode, Cursor, GitHub Copilot and Grok. The install needs git and bash, and every tool other than Claude Code also needs python3. Some tools need an extra step. Codex wants you to approve a hook, and the Copilot cloud agent needs a hooks folder committed to your repository. The install table is cut off, so it's unclear whether the Grok option is complete.\n\nFor people who don't code, the README points to a plain-English checklist. That's the more interesting audience here. If you built an app with AI help and have never seen a rejection email, a checklist written for you is more useful than a script you can't run.\n\nOne limitation is easy to miss. If your app is a managed Expo app, meaning Expo hides the native iOS and Android folders from you, the scan is only partial. The README suggests running Expo's prebuild step, which generates those native folders so the scan can read the native code:\n\n`npx expo prebuild`\n\nThat command only generates the folders. It doesn't submit anything.\n\n## What it can't tell you\n\nThe README says the playbook does not guarantee approval and that the reviewer still checks what a scan cannot see. Account and listing checks are manual. You record the results by hand in a small file in the project, and the checker reads that file. That's honest, but it means the tool is only as good as your bookkeeping.\n\nSeveral things are unknown. The headline figures of 128 rejection patterns and 117 deadlines don't appear in the README text, so I can't confirm them. The only maintainer visible is the single GitHub account. The license is shown as a badge reading OpenRoots ORA 2.3, and its terms aren't described. If you sell apps, read that license before building it into your workflow. There's also no community discussion to judge by, so nobody has reported how well it works on real submissions.\n\nI think it's low-risk to try because it doesn't modify your app, and the two checks it leads with are real. I'd run it as a second pair of eyes before submitting. I wouldn't treat a clear verdict as permission to skip your own review of the store's current rules."
+    }
+  },
+  "zh": {
+    "intro": "有一份 App Store 合规手册，列了 128 种被拒的情形，还附 117 个截止日期。另外四条是给 AI 编程助手加本事：一套开发方法、联网读网页、找 Bug，以及去 Reddit、X、YouTube 和 Hacker News 做调研。",
+    "items": [
+      {
+        "n": 1,
+        "headline": "提交 App 前，先让它扫一遍拒审风险",
+        "takeaway": "提交前扫一遍 iOS 或 Android 项目。结果是“通过”，也不等于过审。",
+        "body": "这个检查工具有四种结论，最好的那个还自带免责声明。“通过”只代表代码里没查到严重风险，不代表 Apple 或 Google 会放你过审。\n\n工具叫 App Store Compliance Playbook，GitHub 上一个叫 mjmirza 的开发者做的。你把 App 的文件夹路径交给它，它按 iOS 和 Android 常见的拒审原因扫一遍。README（项目首页的说明）写着，它不会改你 App 里的任何东西。另外三种结论：发现严重问题是“拦下”，规则超过 60 天没更新是“过期”，找不到 iOS 或 Android 项目是“没检查”。\n\nREADME 把两项检查放在最前面。一是给审核员的演示账号要能登录，背后的服务器还得开着。二是隐私声明要和 App 实际行为一致，你塞进去的第三方代码包（SDK，比如统计工具）也算在内。\n\n它也能装进 AI 编程助手里：Claude Code、Codex CLI、Gemini CLI、OpenCode、Cursor、GitHub Copilot、Grok。不写代码的人，README 指向一份大白话清单。\n\n限制写得很直白。账号和商店页面的检查得手动做。用 Expo（一种让你不用碰原生项目文件夹的开发工具）做的 App 只能查一部分。标题里的 128 种拒审类型和 117 个截止日期，README 文字里找不到，我没法替它担保。除了那一个账号，谁在维护也看不出来。\n\n我会拿它当提交前的第二双眼睛。",
+        "note": null,
+        "category": "平台",
+        "card": "/cards/2026-11-30/1.png",
+        "sources": [
+          {
+            "title": "mjmirza/app-store-compliance",
+            "url": "https://github.com/mjmirza/app-store-compliance",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "headline": "Superpowers 给 AI 编程助手一套现成流程",
+        "takeaway": "先问清楚、再计划、再动手，一套现成流程。效果是作者自己说的，先拿小功能试。",
+        "body": "Superpowers 的 README 说，AI 编程助手能自己连着干两个小时左右，不偏离计划。这是项目自己的说法，没有实测数据，也没有外人评测。\n\nSuperpowers 是一套现成的工作习惯，给帮你写代码的 AI 编程助手用。作者 obra 管它叫软件开发方法。装上以后，助手知道一个项目该怎么走：先问清楚，再做计划，最后动手。\n\nREADME 里写着，助手在动手前会先问你到底想做什么。然后把方案（一份写明要做什么的文字说明）切成小块给你看，等你点头。计划里强调先写测试（一种自动检查，代码没写对就报红），也强调别做现在用不上的东西。接下来，几个帮手按任务一件件做，自己检查，再往下走。这些技能会自动启动，不用你特意叫它们。\n\n一个人做产品，你同时也是自己的项目经理。别人已经想好的流程，至少省得你从头发明一套。\n\n它支持 Claude Code、Codex、Cursor、Gemini CLI、Pi、Hermes Agent、Muse 等。每个工具装法不同，用几个就得各装一遍。Claude Code 用户可以在 Anthropic 官方插件市场里找到它。\n\nHermes 上有个已知的缺口。会话拉得特别长，助手会把前面的内容压缩腾地方，开头那段启动指令可能就丢了。README 的建议是，技能不触发了，就开一个新会话。\n\n我会挑一个小功能，在你已经在用的助手上试一遍，看它问的那些问题能不能帮你少返工。想要商业支持的公司，README 留了一个邮箱，价格没写。",
+        "note": null,
+        "category": "工具",
+        "card": "/cards/2026-11-30/2.png",
+        "sources": [
+          {
+            "title": "obra/superpowers",
+            "url": "https://github.com/obra/superpowers",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "headline": "Firecrawl 把实时网页整理好，喂给你的 AI 应用",
+        "takeaway": "不想自己写爬虫的话，每月 1,000 个免费额度，免注册，先测测输出干不干净。",
+        "body": "Firecrawl 的 README 里有个例子：让它的智能体“查一下 Notion 的价格方案”，它回你一段文字答案，外加参考过的网页清单，Notion 官方定价页也在里面。\n\nFirecrawl 是个帮你抓网页、再把内容整理干净交给 AI 的服务。README 管它叫“让你的智能体更聪明的知识基础设施”。智能体就是能自己干活的 AI 程序。除了实时网页，它还接了一个叫 Alexandria 的库，README 说里面是网页之外的一切：公司备案文件、法院记录、研究论文之类。\n\n用法有三种。Local 是装在自己电脑上的一个程序，把网页转成 Markdown（带一点格式的纯文本，AI 读起来省力）。Cloud 是托管版，搜索、Alexandria、Agent 这些功能是 Cloud 才加的。第三种是自己架整套服务器。\n\n如果你的产品要用新鲜的网页内容，比如比价工具、资料助手、能根据实时页面回答问题的聊天机器人，可以少写点自己的爬虫。爬虫就是从网站上扒文字的小程序，网站一改版就坏。\n\n不注册就能试。README 写着 Keyless 模式每月 1,000 个免费额度，不用账号，也不用 API key（调用服务时要出示的密钥）。拿你关心的几个页面跑一遍，看输出干不干净，够了。\n\n几点要留神。README 是自家宣传，“快”“能在真实网页上用”这类说法，外面没人量过。免费额度之外的价格没写。许可证只放了个链接，没点明是哪种。Alexandria 和 Agent 算 Cloud 的加料，别默认 Local 和自己架的版本也有。",
+        "note": null,
+        "category": "工具",
+        "card": "/cards/2026-11-30/3.png",
+        "sources": [
+          {
+            "title": "firecrawl/firecrawl",
+            "url": "https://github.com/firecrawl/firecrawl",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "headline": "Claude-BugHunter：85 个找漏洞技能包",
+        "takeaway": "可以当自家 App 的攻击者视角清单。先读技能包，只测自己的东西。",
+        "body": "有人把一套给 AI 编程助手用的找漏洞工具包放上了 GitHub，叫 Claude-BugHunter。作者是 Sachin Sharma，自称做漏洞挖掘和生成式 AI 安全研究。装进 Claude Code（Anthropic 的 AI 编程助手）之后，它多出 85 个技能包（事先写好的做事套路，AI 照着走）和 16 个在对话框里敲的快捷命令。\n\nREADME 说其中 58 个专攻网站，是照 681 份 HackerOne 上的公开报告整理的。HackerOne 是研究者向公司报告安全漏洞的平台。这 681 条里有 608 条单独标了出处，能自己去核对。其余技能包管企业系统，比如 Microsoft 365、Okta、SharePoint，还有怎么把发现的问题写成报告。\n\n范围只限外面那一层：陌生人在互联网上就能碰到的东西，不用先混进你的内网。README 写明给赏金猎人（靠找漏洞拿赏金的人）和有授权的专业测试人员用，还说它在 DVWA、OWASP Juice Shop 这些练习靶场上实战检验过。这是作者自己的说法，没有第三方核对。README 里的示范对话也标了“仅为示意”，不是真实录屏。\n\n装法有两种。在 Claude Code 里直接装插件，或者用脚本把文件复制过去，Mac、Linux、Windows 都有。技能包也能给 OpenAI 的 Codex CLI 等几个助手用，快捷命令和主打的那条找漏洞命令只能在 Claude Code 里跑。HackerOne 的账号可有可无，填了才能读私有项目和自己的报告。\n\n如果你的 App 有登录或支付，攻击者视角的检查清单挺有用。但我会先把技能包读一遍再跑，而且只对自己的东西下手，最好是测试副本。仓库页上挂着许可证和两个赞助方，ApiSmart 和 ThreatWatch360，跟项目具体是什么关系没有交代。基于它做东西之前，先看许可证。",
+        "note": null,
+        "category": "工具",
+        "card": "/cards/2026-11-30/4.png",
+        "sources": [
+          {
+            "title": "elementalsouls/Claude-BugHunter",
+            "url": "https://github.com/elementalsouls/Claude-BugHunter",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "headline": "last30days：让 AI 一次翻遍多个网站做调研",
+        "takeaway": "Reddit、HN、GitHub 装完就能用。先拿熟悉的领域试，再决定信不信简报。",
+        "body": "开箱就能用的来源有 4 个：Reddit、Hacker News（程序员爱逛的科技论坛）、Polymarket（大家拿真钱押注事件结果的网站）和 GitHub。不用填密钥，不用设置。这是 last30days 的卖点。它是给 AI 编程助手装的一个技能包，你问一个话题、一个人或一家公司，它同时去好几个网站翻，最后交给你一份简短的简报。\n\nREADME 说它还能查 X、YouTube、TikTok 等，再按顶帖数、点赞数和真金白银的下注量给内容打分，不由编辑说了算。\n\n做产品的人拿它干嘛？动手之前，你想知道同行的用户这个月在吐槽什么，哪几个竞品总被提起，到底有没有人在乎。自己一个网站一个网站翻，又碎又费劲。它想把这件事压成一句话。README 里还提到，见客户、打销售电话之前可以拿它做功课。\n\n中文用户可能更在意：小红书、掘金、V2EX 也在来源列表里。掘金和 V2EX 要手动打开，免费，不要密钥。小红书得在自己电脑上跑着一个已登录的服务才行。\n\n装法：Claude Code 有自带的插件安装，Codex、Cursor、Copilot、Gemini CLI 用 README 里的一行安装命令。装完，拿你最熟的领域，或者一个你很了解的竞品试一下，把简报跟你已经知道的情况对一对。实际靠不靠谱，README 里没讲，得自己验。\n\n有些来源要多折腾。X、YouTube、TikTok 要走一遍设置向导，受限的来源得自带密钥或已登录的浏览器。\n\nREADME 里的展示例子，比如某个 Reddit 讨论拿到 569 个顶，都是作者自己放的，没人验证过。评分怎么算、用什么许可证，README 里都没写。Hacker News 上这条帖子也还没人评论。我会把简报当阅读清单，不当结论。",
+        "note": null,
+        "category": "工具",
+        "card": "/cards/2026-11-30/5.png",
+        "sources": [
+          {
+            "title": "mvanhorn/last30days-skill",
+            "url": "https://github.com/mvanhorn/last30days-skill",
+            "site": "GitHub"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "提交 App 前，先让它扫一遍拒审风险",
+      "body": "## 它到底查什么\n\nApp Store Compliance Playbook 是 GitHub 上一个叫 mjmirza 的账号发的项目。它给自己的定位是：iOS 和 Android 应用的参考资料，加上一道提交前的检查。参考资料部分，讲的是 App 为什么会被拒。检查部分是一个小脚本，送审之前，拿它对着你的 App 文件夹跑一遍。\n\nREADME（项目首页的说明文档）写着，脚本不会改你 App 里的任何东西。跑完它会给出四种结论。“拦下”，说明发现了严重风险。“通过”，说明代码里没发现严重风险，README 特意强调这不是批准。“规则过期”，说明它的规则库超过 60 天没更新。商店政策常改，检查工具肯承认自己会过时，我觉得挺诚实。“没检查”，说明它没找到 iOS 或 Android 项目，或者没法写入扫描文件。\n\nREADME 把两项检查叫作现在最常见的拒审原因。哪怕你一行都不装，这两条也值得记住。\n\n第一，演示账号要真能用，背后的服务器得开着。审核员登不进去，就没法审你的 App。登录页做得再漂亮，服务器关着也没用。\n\n第二，隐私声明要和 App 运行时的实际行为一致，里面的 SDK 也算。SDK 是别人写好、你直接塞进 App 的代码包，比如统计工具、广告工具。这些工具会收集数据，隐私表格里就得写上，哪怕那段代码不是你写的。\n\nREADME 引用的资料来源是 Apple 的 App Store 审核指南，和 Google Play 的开发者内容政策。起点选得对。它还说每一条指南编号和统计数字都能追到实时来源，这一点我没核实，要拿来当依据的内容，自己再对一遍。\n\n## 怎么跑起来\n\n有两条路。习惯用终端的，直接跑脚本，后面跟上 App 文件夹的路径。用 AI 编程助手的，有个安装脚本，把检查接进去，等你让助手去提交的时候，它先自动跑一遍。列出的工具有 Claude Code、Codex CLI、Gemini CLI、OpenCode、Cursor、GitHub Copilot 和 Grok。\n\n安装需要电脑上有 git 和 bash，除了 Claude Code，其他工具还需要 python3。有些工具要多走一步：Codex 要你批准一个钩子（让检查自动触发的设置），GitHub Copilot 的云端助手要把一个钩子文件夹提交进你的仓库。README 里的安装表格显示不全，Grok 那一项是否完整，我看不出来。\n\n不写代码的人，README 指向一份大白话清单。我觉得这才是更有意思的读者群。靠 AI 帮忙做出 App、从没见过拒审邮件的人，一份为你写的清单，比一个你跑不起来的脚本有用得多。\n\n有一条限制容易漏掉。如果你的 App 是 Expo 的托管项目，也就是 Expo 把 iOS 和 Android 的原生文件夹替你藏起来了，那扫描只能查一部分。README 建议跑下面这条命令，好让扫描覆盖到原生代码：`npx expo prebuild`\n\n## 它看不到的部分\n\nREADME 说得很清楚：这套东西不保证过审，审核员还会检查扫描看不到的东西。账号和商店页面的检查得手动做，结果要你自己记在项目里的一个小文件里，检查工具再去读它。这很坦白，代价是工具好不好用，取决于你自己记不记账。\n\n还有几件事没法确认。标题里的 128 种拒审类型和 117 个截止日期，README 文字里找不到，我没法核实。能看到的维护者只有那一个 GitHub 账号。许可证只是一个写着 OpenRoots ORA 2.3 的徽章，条款没有说明。如果你靠卖 App 赚钱，把它塞进工作流之前，先把这份许可证读一遍。另外，社区怎么评价它，在真实提交里效果怎样，我不清楚。\n\nREADME 说它不改你的 App，而且它排在最前面的两项检查，确实是常见的坑。我会在提交前跑一遍，当作第二双眼睛。看到“通过”，也不会因此跳过自己对商店最新规则的检查。"
+    }
+  },
+  "lab": []
+}
