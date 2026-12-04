@@ -1,0 +1,205 @@
+{
+  "date": "2026-12-03",
+  "publishAt": "2026-12-04T12:00:00Z",
+  "en": {
+    "intro": "One App Store playbook lists 128 ways apps get rejected and 117 deadlines to keep track of. The rest of today: Google's Gemini lets you change instructions and tools mid-conversation (early preview), how far behind downloadable AI models are from the paid top ones, a working method for AI coding assistants called Superpowers, and Google's open health model MedGemma 2.",
+    "items": [
+      {
+        "n": 1,
+        "headline": "A pre-check for App Store and Google Play rejections",
+        "takeaway": "Scan your app for rejection risks before you submit. A clean result still isn't an approval.",
+        "body": "A checklist and a small scanning script for one of the more annoying parts of shipping an app: getting rejected by Apple or Google when you thought you were done. A developer called mjmirza published it on GitHub as the App Store Compliance Playbook.\n\nYou point the script at your project folder and it reads your code and settings. The README says it changes nothing in your app. Then it prints one of four verdicts. BLOCKED means it found a critical rejection risk. CLEAR means it found no critical risk in the code, and the README is careful to say that isn't an approval. The other two are NOT CHECKED and a warning that its rules are stale, which fires once they're more than 60 days old. I like that last one. App store rules change often, and a tool that admits when it's out of date is rarer than it should be.\n\nThe README names two causes it treats as the top modern rejections. One is a demo login that works, with the server behind your app actually running. The other is a privacy declaration that matches what the app really does, including any outside code (SDKs) you've bundled in.\n\nIt also reads Expo apps, a popular way to build phone apps without touching native code. It installs into AI coding assistants including Claude Code, Cursor and GitHub Copilot. If you don't code, there's a plain-English checklist and a website version.\n\nThe README says outright that it can't guarantee approval. The figures of 128 rejection patterns and 117 tracked deadlines aren't in the README, so I can't confirm them. Use it as a pre-flight check before you submit.",
+        "note": null,
+        "category": "Platforms",
+        "card": "/cards/2026-12-03/1.png",
+        "sources": [
+          {
+            "title": "mjmirza/app-store-compliance",
+            "url": "https://github.com/mjmirza/app-store-compliance",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "headline": "Gemini API lets you change AI rules mid-chat",
+        "takeaway": "Preview only, but agents can swap rules and tools mid-session without reprocessing the chat.",
+        "body": "Google's Gemini API can now change an AI's rules halfway through a conversation without making it start over. It's in preview, so expect rough edges.\n\nThe Gemini API is how developers plug Google's AI into their own apps. Google offers this feature through its Interactions API, and it works on all Gemini 4 models in the beta version. Google's announcement says you can send new instructions at any turn, and they outrank whatever the user types. If two of your instructions conflict, the newest wins.\n\nThe part that saves money is the cache. That's the saved copy of the earlier conversation, so the model doesn't reprocess it every time. Changing the rules mid-chat leaves that copy intact. Google says there's no extra fee. The new instruction is billed as ordinary input, and earlier turns can still get the cheaper cached rate. Google hasn't said how much that saves or how much faster it is.\n\nYou can also add or remove the tools the AI can call. Picture a support bot that starts out read-only and gets a refund tool only after the customer verifies who they are. Google's own examples are along those lines: rules that depend on the session, permissions that change, big tool catalogs.\n\nOnly tools you define in your own code work. Tools from outside servers don't. You get one change per turn. Google also suggests keeping your main instruction and tool list steady so the cache holds.\n\nGoogle warns that your own server should still approve every action the AI asks for, and untrusted text shouldn't go into those instructions. If you're building an assistant on Gemini, try this in a test project. I'd keep it away from anything customers touch until it leaves preview.",
+        "note": null,
+        "category": "Tools",
+        "card": "/cards/2026-12-03/2.png",
+        "sources": [
+          {
+            "title": "Introducing mid-conversation instructions in the Gemini API",
+            "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+            "site": "blog.google"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "headline": "Several top downloadable AI models launched 2 to 6 months behind the closed ones",
+        "takeaway": "If a 3 to 6 month old top model suits your app, a downloadable one may too. Test it first.",
+        "body": "Kimi K3.1 Pro, the best open-weight model right now, scores 337. Claude Fable 5.2, the best closed one, scores 368. Open-weight means the model's files are public, so you can download and run it yourself. Closed means you rent access through the company's service.\n\nSebastian Raschka put numbers on that gap. He counted the days between an open model's release and the first day a publicly available closed model matched its score. The scores come from the Artificial Analysis Progress Index v1. Raschka used it because the tests behind the company's main index change between versions, and this one gives him a common scale for comparing models over time.\n\nAt launch, Llama 3.1 405B was 71 days behind. Kimi K3 was 95, DeepSeek-R1 130, Amazon Ergo 175. Raschka's summary is that flagship open releases landed roughly 2 to 6 months behind.\n\nToday, Claude Fable 5.1 reached Kimi K3.1 Pro's level 93 days ago. Counted from the day Kimi's files went public, November 4, the lag was 64 days. The top US open model, Amazon Ergo (323), matches what Claude Fable 5 hit 177 days ago. By Raschka's measure the Chinese and US leaders sit about 3 months apart.\n\nIf your product would have been happy with the best closed model from a few months back, an open one is worth testing. That's my read; Raschka doesn't say it.\n\nTreat the gap as a minimum. Raschka notes labs may have hit these scores earlier with private models. Hacker News commenters disagree on the size, and one says 6 to 7 months. The post says nothing about price or how a model handles your own tasks. Every model name and score here comes from Raschka's post.",
+        "note": null,
+        "category": "Research",
+        "card": "/cards/2026-12-03/3.png",
+        "sources": [
+          {
+            "title": "How Far Behind Are Open-Weight Models?",
+            "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+            "site": "sebastianraschka.com"
+          },
+          {
+            "title": "How Far Behind Are Open-Weight Models?",
+            "url": "https://news.ycombinator.com/item?id=50748168",
+            "site": "Hacker News"
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "headline": "Superpowers makes AI coders plan before they build",
+        "takeaway": "An add-on that has your coding assistant ask questions and plan first. Try it on a side project.",
+        "body": "Superpowers' README says it's not uncommon for the coding agent to work on its own for a couple of hours without drifting from the plan. That's the author's own description. There's no independent test behind it.\n\nSuperpowers is a bundle of reusable instructions, which it calls skills, that you add to an AI coding assistant. They switch on automatically. You don't type anything special.\n\nIn the README's flow, you say you're building something. Before writing code, the agent asks what you're really trying to do. Then it shows you a spec (a written description of what to build) a chunk at a time. Once you sign off on the design, it writes a plan built on three habits. Write a test first and watch it fail, then write the code that makes it pass. Don't build what you don't need yet. Don't repeat yourself. When you say go, helper agents work through the tasks one by one and review their own work.\n\nFor a one-person shop, that's a bit like giving your assistant a careful project manager. The price is that you answer questions before anything gets built. If you've ever had an AI assistant happily build the wrong thing, you can see the appeal.\n\nThe install list is long: Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot CLI, OpenCode, Qwen Code and more. You install it separately for each tool you use. On Hermes Agent, the README warns that a very long session can lose the starting instructions, and you may need a fresh session.\n\nCompanies can email the team for commercial support. Pricing and license terms aren't stated. I'd try it on a small side project before trusting it with the real one.",
+        "note": null,
+        "category": "Tools",
+        "card": "/cards/2026-12-03/4.png",
+        "sources": [
+          {
+            "title": "obra/superpowers",
+            "url": "https://github.com/obra/superpowers",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "headline": "Google's MedGemma 2 is an open health model that uses tools",
+        "takeaway": "It can run offline on phones, but needs clinical oversight. Check the license, test with fake data.",
+        "body": "Google says the first MedGemma was downloaded more than 10 million times in 18 months. Now there's MedGemma 2, an open model (one you can download and run yourself) for people building health tools. It's built on Gemma 4, Google's general open model family.\n\nThe new part is tool use. Google's announcement says it can look up patient records in the standard format hospitals use to share them, cite passages from medical literature or a hospital's own protocols, and write code that works out clinical scores. You run that code in your own secure setup. The model doesn't run it for you.\n\nThere are two sizes. The 26B one uses a design where only part of the model works on each question, about 4B of its 26B, so it suits a server or a local machine. The E4B one is meant for phones, tablets and laptops, and Google says it can run fully offline. You can get it through Hugging Face, Ollama, llama.cpp and several other routes.\n\nFor a solo maker with a health-adjacent idea, offline matters. Patient information doesn't have to leave the device.\n\nBut Google says anything built on MedGemma 2 needs clinical oversight and validation. It calls the model a foundation and says it isn't a finished product. The post gives no accuracy numbers, no outside testing, no regulatory status and no license terms.\n\nSo start with the license. Then try the small model on a laptop with made-up data, never real patient records. Jacaranda Health's text-message service in Tanzania, where nurse-approved advice reaches mothers in local languages, is one real example of how people are already using MedGemma.",
+        "note": null,
+        "category": "Models",
+        "card": "/cards/2026-12-03/5.png",
+        "sources": [
+          {
+            "title": "Google releases MedGemma 2, an open model for health AI developers, built on Gemma 4 with native medical tool calling and grounding, in 26B MoE and E4B sizes (Google)",
+            "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+            "site": "blog.google"
+          },
+          {
+            "title": "Google releases MedGemma 2, an open model for health AI developers, built on Gemma 4 with native medical tool calling and grounding, in 26B MoE and E4B sizes (Google)",
+            "url": "https://www.techmeme.com/261203/p53#a261203p53",
+            "site": "techmeme.com"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "A pre-check for App Store and Google Play rejections",
+      "body": "## What the script does\n\nThe App Store Compliance Playbook is a GitHub project by mjmirza that bundles two things: a reference on why iOS and Android apps get rejected, and a script that checks your project against it before you submit. The README describes it as a reference and pre-submission guard.\n\nSetup is short. You download the project with git, the standard tool for copying code from GitHub, then run one script and give it the folder where your app lives. The README says nothing in your app is changed. It's a read-only look.\n\nWhat comes back is a single verdict line, and the four possibilities are worth knowing. BLOCKED means the scan found a critical rejection risk. CLEAR means it found no critical risk in the code, with the README adding that this is not an approval. The other two are NOT CHECKED and Rule pack STALE, which appears when the rules behind the scan are more than 60 days old.\n\nThat staleness check is the part I'd pay attention to. Store policies move, and a checklist frozen in time gives false comfort. Building the expiry into the tool is a good design choice.\n\n## Who it fits\n\nThe README pitches it at two groups. Developers can wire the script into their build, or into an AI coding assistant. An install script supports Claude Code, Codex CLI, Gemini CLI, OpenCode, Cursor, GitHub Copilot and Grok, each with its own hook or plugin and skill. A hook is a trigger that runs a check automatically at a set moment. The idea is that your assistant runs the compliance check without you remembering to.\n\nNon-developers get a plain-English checklist and a website version of the playbook. If you built your app with a lot of AI help and aren't sure what's inside it, that's the route I'd start with.\n\nExpo users are covered too. Expo is a toolkit for building phone apps without touching the native iOS and Android code. The README says that even a managed Expo app with no native folders still gets its configuration file read. The scan looks there for the text that explains why the app wants things like the camera, for the privacy manifest (Apple's file declaring what data your app and its code collect), and for Android permissions.\n\nThe two checks the README puts first are practical ones. One is a working demo account with a live backend, meaning a login the reviewer can use while your server is up. The other is a privacy declaration that matches how the app behaves at runtime, including third-party SDKs. SDKs are chunks of someone else's code you add to your app, and they can collect data you didn't write the code for. A mismatch between what you declared and what the app does is easy to create by accident.\n\n## What to be careful about\n\nStart with the README's own warning: it doesn't guarantee approval. A scan reads your code, and the human reviewer also looks at things a scan can't see. CLEAR is a good sign. It's still not a pass.\n\nThere are also practical limits. The script needs git and bash, a command-line shell. Every tool other than Claude Code also needs python3. Some installs have version requirements, for example the Gemini CLI skill needs version 0.24 or later, and Codex needs you to approve the hook by hand. If you're on Windows, check that bash is available before planning around this.\n\nThe figures of 128 rejection patterns and 117 tracked deadlines aren't in the README text, so I can't say whether they're accurate. The README does say its guideline numbers and statistics trace to live Apple or Google sources. That claim hasn't been independently checked either. And how well it holds up in real projects is an open question, since I haven't seen any community feedback on it.\n\nI think it's worth a try. It doesn't touch your app, and it flags its own age. The two checks it leads with, a working demo login and an honest privacy declaration, are worth running by hand even if you never install the script. Treat a BLOCKED as a reason to look closer, and a CLEAR as one fewer thing to worry about."
+    }
+  },
+  "zh": {
+    "intro": "有份 App Store 攻略列出了 128 种被拒的情况，还有 117 个要盯的截止日期。今天另外四条：Gemini 预览版支持聊到一半改指令和工具；能下载的 AI 模型离顶级闭源模型还差多远；给 AI 编程助手用的方法 Superpowers；Google 放出的开放健康模型 MedGemma 2。",
+    "items": [
+      {
+        "n": 1,
+        "headline": "App 提交前自查拒审风险，两个平台都能用",
+        "takeaway": "上架前先扫一遍拒审风险。结果显示没问题，也不等于过审。",
+        "body": "提交 App 之后被苹果或 Google 打回来，是独立开发者最烦的事之一。有个叫 mjmirza 的开发者在 GitHub 上放了一套东西，叫 App Store Compliance Playbook：一份拒审清单，加一个提交前自查的小脚本，iOS 和 Android 都能用。\n\n用法是让脚本指向你的项目文件夹，它去读代码和配置。README 说不会改动你的 App。跑完给一个结论，一共四种。BLOCKED 是查出了严重的拒审风险。CLEAR 是代码里没发现严重风险，README 特意强调这不等于通过审核。另外两种是 NOT CHECKED（没查成），以及规则包过期提醒：它用的规则超过 60 天没更新就会提醒你。最后这个我挺喜欢。肯承认自己可能过时的工具不多。\n\nREADME 把两件事列为现在最常见的拒审原因。一是给审核员的演示账号要能登录，而且你的服务器得开着。二是隐私声明要和 App 实际行为一致，你塞进去的第三方代码（SDK）收集的数据也算。\n\nExpo 做的 App 也能查，Expo 是不碰原生代码也能做手机 App 的工具。它还能装进 Claude Code、Cursor、GitHub Copilot 这类 AI 编程助手里。不写代码的人，有一份大白话清单和网页版。\n\nREADME 明说不保证过审。标题里的 128 种拒审情形、117 个截止日期，README 里没出现这两个数字，我没法确认。提交前当一道自查用就行。",
+        "note": null,
+        "category": "平台",
+        "card": "/cards/2026-12-03/1.png",
+        "sources": [
+          {
+            "title": "mjmirza/app-store-compliance",
+            "url": "https://github.com/mjmirza/app-store-compliance",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "headline": "Gemini API 能在聊天中途改 AI 的规矩了",
+        "takeaway": "预览版。AI 的规则和工具可以聊到一半就换，前面的对话缓存不作废，别急着上线。",
+        "body": "Gemini API 现在能在聊天进行到一半时改 AI 的规矩，不用从头来过。目前是预览版，别指望它很稳。\n\nGemini API 是开发者把 Google 的 AI 接进自己 App 的入口。这个功能走 Interactions API，在测试版接口里，Gemini 4 全系列模型都能用。Google 说，每一轮都可以发一条新指令，权限跟最开头的系统指令一样高，比用户说的话还优先。两条指令打架，听最新的。\n\n省钱的地方在缓存。缓存就是把前面的对话存一份，模型不用每次重读。中途改规矩，这份存档不作废。Google 说这不另外收费：新指令按普通输入计价，前面的对话还能按缓存的低价算。省多少、快多少，Google 没给数字。\n\n工具也能中途增减。打个比方，客服机器人一开始只能查订单，用户验证完身份才给它退款功能。Google 举的例子也是这一类：规则跟着会话变，权限动态调整，工具特别多时按需给。\n\n限制不少。只支持你自己写的函数工具，从外部服务器（MCP）接进来的工具不行。每一轮只能改一次。Google 还建议，最开头的指令和工具清单尽量别动，缓存才保得住。\n\n安全上，Google 提醒两件事：你自己的服务器仍要审核 AI 想做的每个动作，来路不明的文字别塞进这类指令。\n\n做 Gemini 应用的话，先拿测试项目试。要碰客户的东西，我会等它转正式版再说。Google 没给正式版的时间。",
+        "note": null,
+        "category": "工具",
+        "card": "/cards/2026-12-03/2.png",
+        "sources": [
+          {
+            "title": "Introducing mid-conversation instructions in the Gemini API",
+            "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
+            "site": "blog.google"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "headline": "几款顶级开放模型发布时，比闭源落后 2 到 6 个月",
+        "takeaway": "几个月前的顶级模型够你的 App 用，开放模型可能也行。先自己测一遍。",
+        "body": "现在最强的开放权重模型是 Kimi K3.1 Pro，得分 337。最强的闭源模型是 Claude Fable 5.2，368。开放权重，就是模型文件公开，你能下载下来自己跑。\n\nSebastian Raschka 把这个差距算成了天数：一个开放模型放出文件后，要过多少天，才有公开可用的闭源模型第一次追平它的分数。分数用的是 Artificial Analysis 的 Progress Index v1。他的理由是，这家公司主指数的测试题每个版本都在换，这个指数能把不同时期的模型放在同一把尺子上。\n\n刚发布时，Llama 3.1 405B 落后 71 天，Kimi K3 落后 95 天，DeepSeek-R1 落后 130 天，Amazon Ergo 落后 175 天。他的概括是，旗舰开放模型发布时大约落后 2 到 6 个月。\n\n再看眼下。Claude Fable 5.1 在 93 天前就到了 Kimi K3.1 Pro 的水平。如果从 Kimi 公开文件的 11 月 4 日算起，落后是 64 天。美国最强的开放模型 Amazon Ergo 得分 323，Claude Fable 5 在 177 天前就到了。中美两家开放模型的头名，差大约 3 个月。\n\n如果你的产品用几个月前最好的闭源模型就够，开放模型值得试一试。这是我的看法，Raschka 没这么说。\n\n差距只能当最小值看。Raschka 提到，各家实验室可能早就用没发布的私有模型跑出过这些分数。Hacker News 上有人觉得差距是 6 到 7 个月。价格，还有模型做你自己那摊活儿的表现，这套数字都管不到。另外，文里的型号、分数和日期，我没在别处核对过，只能当作 Raschka 一家之言。",
+        "note": null,
+        "category": "研究",
+        "card": "/cards/2026-12-03/3.png",
+        "sources": [
+          {
+            "title": "How Far Behind Are Open-Weight Models?",
+            "url": "https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html",
+            "site": "sebastianraschka.com"
+          },
+          {
+            "title": "How Far Behind Are Open-Weight Models?",
+            "url": "https://news.ycombinator.com/item?id=50748168",
+            "site": "Hacker News"
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "headline": "Superpowers 让 AI 编程助手先问清楚再动手",
+        "takeaway": "一个让助手先提问、先做计划的附加包。价格没写，先拿小项目试。",
+        "body": "Superpowers 的 README 里写着，AI 编程助手一次自己干上两个小时左右、不偏离计划，并不少见。这是作者自己的说法，没有第三方测试。\n\nSuperpowers 是一套能装进 AI 编程助手的可复用指令，作者管它叫技能包。装好之后会自动触发，你不用特地敲什么。\n\n按 README 的流程，你说“我想做个东西”，助手先不写代码，问你到底想解决什么问题。接着把需求文档（一份写清楚要做什么的说明）分段拿给你看。你点头之后，它写一份实施计划，里面有三个习惯：先写测试、看它失败，再写代码让它通过；用不上的功能先不做；同样的东西别写两遍。你说“开始”，分工的小助手们就一项项干活，干完自己检查。\n\n对一个人做产品的人，这有点像给助手配了个认真的项目经理。代价是动手之前你得先回答一堆问题。要是你被 AI 高高兴兴做错过东西，就明白这个价值在哪。\n\n支持的工具很多：Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot CLI、OpenCode、Qwen Code 等等。用几个工具就得装几遍。Hermes Agent 上有个提醒：对话拖得特别长、被压缩过，开头的指令可能丢，这时可能需要重开一个新对话。\n\n企业可以发邮件找团队谈商业支持。价格和授权条款没写。我会先拿个小项目试，再决定要不要交给正经的那个。",
+        "note": null,
+        "category": "工具",
+        "card": "/cards/2026-12-03/4.png",
+        "sources": [
+          {
+            "title": "obra/superpowers",
+            "url": "https://github.com/obra/superpowers",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "headline": "MedGemma 2 发布：会调用工具的开放健康模型",
+        "takeaway": "小版本能离线跑，但需要临床监督。先看许可证，只用假数据测试。",
+        "body": "Google 说，初代 MedGemma 在 18 个月里被下载了超过 1000 万次。现在出了 MedGemma 2：一个开放模型，给做健康类工具的开发者用，底子是 Google 的通用开放模型 Gemma 4。\n\n新东西是会调用工具。公告里写着，它能去查病历（用的是医院之间交换病历的通用格式），能从医学文献或医院自己的诊疗规程里引原文，还能写代码来算临床评分。代码要你自己在安全的环境里跑，模型不替你跑。\n\n有两个尺寸。26B 那个每次只调动其中约 40 亿（4B）参数，适合放服务器或本地机器。E4B 是给手机、平板、笔记本准备的，Google 说它可以完全离线运行。Hugging Face、Ollama、llama.cpp 都能拿到。\n\n对想做健康类小产品的人，离线很要紧：病人的信息可以不出设备。\n\n但 Google 自己写了，用它做的东西需要临床监督和验证，还说这只是一个打底的基础，不是成品。公告里没有准确率数字，没有第三方测试，没有监管状态，也没给许可证条款。\n\n所以我会先去看许可证，再拿小模型在笔记本上跑，数据用编的，别碰真实病人记录。坦桑尼亚的 Jacaranda Health 是现成的例子：他们调整了 MedGemma，用短信把护士审核过的建议用当地语言发给妈妈们。",
+        "note": null,
+        "category": "模型",
+        "card": "/cards/2026-12-03/5.png",
+        "sources": [
+          {
+            "title": "Google releases MedGemma 2, an open model for health AI developers, built on Gemma 4 with native medical tool calling and grounding, in 26B MoE and E4B sizes (Google)",
+            "url": "https://blog.google/innovation-and-ai/technology/health/medgemma-2/",
+            "site": "blog.google"
+          },
+          {
+            "title": "Google releases MedGemma 2, an open model for health AI developers, built on Gemma 4 with native medical tool calling and grounding, in 26B MoE and E4B sizes (Google)",
+            "url": "https://www.techmeme.com/261203/p53#a261203p53",
+            "site": "techmeme.com"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "App 提交前自查拒审风险，两个平台都能用",
+      "body": "## 脚本干什么\n\nApp Store Compliance Playbook 是 mjmirza 放在 GitHub 上的项目，里面有两样东西：一份讲 iOS 和 Android 应用为什么被拒的参考资料，一个在提交前拿你的项目去对照检查的脚本。README 管它叫参考资料加提交前的守卫。\n\n上手很短。先用 git（从 GitHub 复制代码的常用工具）把项目下载下来，再运行一个脚本，告诉它你的 App 放在哪个文件夹。README 说你的 App 里什么都不会被改，它只看不动。\n\n跑完是一行结论，四种可能值得记一下。BLOCKED 表示查出了严重的拒审风险。CLEAR 表示代码里没发现严重风险，README 补了一句，这不是批准。另外两种是 NOT CHECKED（没查成），以及规则包过期：扫描依据的规则超过 60 天，就会出这条。\n\n过期提醒这一条，我觉得最该留意。规则放久了会过时，一份冻在某一天的清单，只会给人虚假的安心。把保质期写进工具里，是个好设计。\n\n## 谁能用\n\nREADME 面向两类人。写代码的人，可以把脚本接进自己的构建流程，或者接进 AI 编程助手。安装脚本支持 Claude Code、Codex CLI、Gemini CLI、OpenCode、Cursor、GitHub Copilot 和 Grok，每个工具有各自的钩子或插件加技能包。钩子就是到了某个时刻自动触发的检查。意思是，你不用记着，助手会替你跑合规检查。\n\n不写代码的人，有一份大白话清单，还有网页版。如果你的 App 是靠 AI 帮忙做出来的，自己也说不清里面装了什么，我会从这条路开始。\n\nExpo 用户也照顾到了。Expo 是不碰 iOS 和 Android 原生代码也能做手机 App 的工具。README 说，哪怕是没有原生文件夹的 Expo 项目，它也会去读配置文件，看里面解释为什么要用相机之类权限的文字、隐私清单（苹果要求你写明 App 和它带的代码会收集哪些数据的文件），以及 Android 权限。\n\nREADME 排在最前面的两项检查都很实际。一是能用的演示账号，背后的服务器是开着的，审核员拿到就能登录。二是隐私声明要和 App 运行时的行为一致，包括第三方 SDK。SDK 是别人写好、你加进 App 的一段代码，它收集的数据可能连你自己都没写过。声明和实际对不上，太容易无意间造成。\n\n## 几个要留神的地方\n\n先看 README 自己的提醒：不保证过审。扫描读的是你的代码，而真人审核员还会看扫描看不到的东西。CLEAR 是好兆头，但不是通行证。\n\n还有几个很实际的限制。脚本需要 git 和 bash（一种命令行环境）。除了 Claude Code，其他工具还都需要 python3。有些安装有版本要求，比如 Gemini CLI 的技能包要 0.24 或更新的版本，Codex 则要你手动批准那个钩子。用 Windows 的话，先确认有没有 bash，再决定要不要把它排进流程。\n\n标题里的 128 种拒审情形和 117 个截止日期，README 的文字里没出现，我没法说准不准。README 还说，里面的审核条款编号和统计数字都能追溯到苹果或 Google 的最新官方页面。这一点我也没法独立核实。至于在真实项目里好不好用，目前没看到任何社区反馈，只能算没有答案。\n\n我觉得值得试一试。它不动你的 App，还会提醒自己过期。它最先列出的两项，能用的演示账号和如实的隐私声明，哪怕不装脚本，提交前手动对一遍也不亏。看到 BLOCKED，就当是该仔细看一眼的信号。看到 CLEAR，当成少了一件要担心的事就好。"
+    }
+  },
+  "lab": []
+}
