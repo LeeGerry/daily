@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-07",
+  "publishAt": "2026-12-08T12:00:00Z",
+  "en": {
+    "intro": "Cohere has released Transcribe 2, speech-to-text models you can download and run yourself, in two sizes: 2B and 450M. Hacker News took notice, and the other three stories today are about running AI on your own machine too: Strata's one-click installer, Unsloth's new local app, and an update to the LLM tool.",
+    "items": [
+      {
+        "n": 1,
+        "headline": "Cohere's free Transcribe 2 speech models, 2B and 450M",
+        "takeaway": "You can self-host speech-to-text under Apache 2.0. Test it on your own audio before dropping a paid API.",
+        "body": "Cohere has released Transcribe 2, a speech-to-text model you can download and run yourself, plus a smaller sibling called Nano. Models like this are described by parameters, roughly a measure of size. The full model stays at 2 billion. Nano has 450 million. Simon Willison reports both are under the Apache 2.0 license, a common open-source license, and that the downloads are 4.32GB and 933MB.\n\nIf you've wanted voice input or transcription in your app but didn't like paying a speech service every time someone talks, this is worth a look. TechCrunch says Nano can run on consumer devices. Neither source says what hardware that takes.\n\nCohere says the new version makes fewer mistakes per word than the last one. It adds timestamps for each word and automatic language detection. There are two flavors: a verbatim model and a clean model, and TechCrunch says the clean one suits dictation apps like Superwhisper.\n\nCohere also claims the top spot among open models on Hugging Face's OpenASR leaderboard, and says it beats ElevenLabs' Scribe v3. Those are Cohere's claims. The coverage gives no error-rate numbers.\n\nLive transcription isn't built in. Willison made it work by re-processing a growing clip, up to 20 seconds. It sometimes rewrites earlier words when it guessed wrong.\n\nTo try it today, use Willison's web app. You can upload audio or record from your mic and run either model, or both side by side. Use your own recordings, with real background noise.",
+        "note": null,
+        "category": "Models",
+        "card": "/cards/2026-12-07/1.png",
+        "sources": [
+          {
+            "title": "Cohere debuts Transcribe 2, a 2B-parameter transcription model it says tops Hugging Face's Open ASR Leaderboard among open models, plus a 450M-parameter version (Ivan Mehta/TechCrunch)",
+            "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/",
+            "site": "techcrunch.com"
+          },
+          {
+            "title": "Cohere debuts Transcribe 2, a 2B-parameter transcription model it says tops Hugging Face's Open ASR Leaderboard among open models, plus a 450M-parameter version (Ivan Mehta/TechCrunch)",
+            "url": "https://www.techmeme.com/261207/p63#a261207p63",
+            "site": "techmeme.com"
+          },
+          {
+            "title": "A web app for running live transcription through Cohere Transcribe 2",
+            "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+            "site": "simonwillison.net"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "headline": "Strata runs big AI models on your own computer, free",
+        "takeaway": "Free local AI could cut server costs, but test on real hardware first. No outside benchmarks yet.",
+        "body": "The Strata README never says \"one-click.\" It says install the app, pick a model, start chatting. That's close, but the headline runs a little ahead of the page.\n\nStrata is a free, open-source app (MIT license, no account) that runs AI models on your own computer instead of on someone else's server. There's a desktop installer for Windows, Linux and Mac. On first start it downloads the engine that matches your graphics card. If you're comfortable typing commands, there's a terminal route too.\n\nThe hardware list has the fine print. The Mac installer is for Apple Silicon only (M1 or newer). The Linux one is for standard 64-bit PCs. Supported graphics cards include NVIDIA RTX 20 series and up, AMD Radeon RX 7000 and 9000, and Intel Arc on Linux. AMD's older RX 6000 is marked experimental.\n\nThe model files are big. One listed model comes in packs from about 11.5 GB to 28 GB, sized for graphics cards with 12, 24 or 32 GB of memory. The README says even the smallest starts on a 6 GB card or a 16 GB Mac, and runs faster with more memory.\n\nAn AI feature that runs on the customer's own machine means no per-request server bill, and a good privacy story. Strata also plugs into coding tools like Claude Code and Codex CLI, so trying a local model with tools you already use is cheap.\n\nThere are no benchmarks or outside tests in the README, so the 6 GB starting point is Strata's word. I'd run it on the oldest machine your customers might own before planning anything around it.",
+        "note": null,
+        "category": "Tools",
+        "card": "/cards/2026-12-07/2.png",
+        "sources": [
+          {
+            "title": "Niko1221/Strata",
+            "url": "https://github.com/Niko1221/Strata",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "headline": "Cohere releases free speech-to-text models, Transcribe 2",
+        "takeaway": "Free to download. Test it on your own audio before trusting Cohere's accuracy claims.",
+        "body": "Cohere says its new speech-to-text model gets 4.39% of words wrong across seven public English test sets. That measure is called word error rate. It's Cohere's own number, and it's 1.87 points better than the company's March model.\n\nCohere released two models, Transcribe 2 and a smaller one called Transcribe 2 Nano. Both are open-weight, meaning you can download the model and run it yourself instead of relying on someone else's service. They're under Apache 2.0, a widely used permissive license, and the files are on Hugging Face, a site where people share AI models. Cohere says they can run on a device or in your own cloud account.\n\nThey add word-level timestamps, which mark when each word was spoken. They also detect the language automatically, and they can write either a verbatim transcript, ums included, or a cleaned-up one. Thirteen languages are covered: nine European ones, plus Mandarin, Japanese, Korean and Vietnamese.\n\nCohere also says Transcribe 2 tops the Hugging Face leaderboard for open models, and that Nano's 5.22% English score beats ElevenLabs Scribe v3 and Mistral's Voxtral Mini Transcribe 3. Those rankings come from Cohere's own blog, and it's unclear whether anyone independent has checked them. One Hacker News commenter says a competitor comparison uses an older version. Another, who works in automated transcription, says new models often ace benchmarks and then make up words on real audio. That person finds Whisper v3 more predictable.\n\nI'd test it before switching anything. If you pay for a speech API, run a handful of your own recordings through both, especially the noisy ones. The announcement doesn't say what the hosted options cost, so check that before you plan around them. Dictation apps Superwhisper, Handy and Spokenly offer it too, per Cohere, if you'd rather skip setup.",
+        "note": null,
+        "category": "Models",
+        "card": "/cards/2026-12-07/3.png",
+        "sources": [
+          {
+            "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
+            "url": "https://cohere.com/blog/transcribe-2",
+            "site": "cohere.com"
+          },
+          {
+            "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
+            "url": "https://news.ycombinator.com/item?id=50799662",
+            "site": "Hacker News"
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "headline": "Unsloth adds a desktop app for running and tuning AI models",
+        "takeaway": "Run and fine-tune open models on your own computer. Pricing isn't stated, so check first.",
+        "body": "Unsloth's README calls Unsloth Desktop \"the first desktop app\" for running and training AI models. That's the project's own wording, and nothing in the README backs it up. The rest is easier to pin down. It's a regular app you download for Windows (including ARM machines), macOS or Linux. It handles chat-style language models, plus image and video generators.\n\nTraining here mostly means fine-tuning: taking an existing open model and teaching it from your own examples, so it picks up your product's voice or your niche. Unsloth claims this runs twice as fast and uses 70% less video memory (the memory on your graphics card), with no loss in accuracy. The README links a blog post for that. Until someone else repeats it, it's the project's number.\n\nThere are two other ways in. Unsloth Studio is the same thing as a web page, and Unsloth Core is the version you control with code. It runs on NVIDIA, AMD and Intel graphics cards, and the README lists plain CPUs as supported too.\n\nThe feature I'd look at first is the built-in API that speaks the same language as OpenAI's. Apps written to talk to ChatGPT's service can point at a model on your own machine instead. The README also mentions access over your home network, and remote access through Cloudflare.\n\nThe README doesn't say whether the desktop app is free, and it gives no release date. I'd check the license and pricing before building a product feature on it. If you pay for an API to do one narrow job, like sorting support emails, a small tuned model on a spare computer is worth an afternoon.",
+        "note": null,
+        "category": "Tools",
+        "card": "/cards/2026-12-07/4.png",
+        "sources": [
+          {
+            "title": "unslothai/unsloth",
+            "url": "https://github.com/unslothai/unsloth",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "headline": "LLM command-line tool shows model reasoning, talks to any server",
+        "takeaway": "Test hosted and local AI models from one terminal tool, and see how they reasoned.",
+        "body": "Simon Willison pointed an AI model running on his own computer at a photo of pelicans and asked it to describe what it saw. That's the demo in his new video about LLM, his command-line tool (a program you drive by typing instructions) for trying models and prompts. He calls the model Qwen 4 35B-A3B and ran it through a program called llama-server, which serves a model from your own machine.\n\nThe video covers two features, both from LLM version 0.32 back in August. First, the tool can show a model's reasoning, the \"thinking\" text some models write before they answer. It appears as grey text, apart from the answer. It's also logged, and Python developers can get at it through the tool's programming interface.\n\nSecond, one command runs a prompt against any OpenAI-compatible endpoint. That's a server that accepts requests in the same format OpenAI uses. Willison's post says that if you use uvx, a Python tool runner, you don't need to install LLM first.\n\nIf you're choosing a model for something you sell, that's a cheap way to compare a hosted one and a local one with the same prompt. Seeing the reasoning helps when an answer looks off. The post only shows one local model working, so I wouldn't assume every endpoint behaves.\n\nThe video also demos a feature added to datasette-llm that same day. It's an interface for managing which models are available in LLM for which purposes. The post doesn't say whether it's released. This is Datasette Advent Day 7.\n\nIf you never open a terminal, nothing here changes your week. If you do, it's a short afternoon experiment.",
+        "note": null,
+        "category": "Tools",
+        "card": "/cards/2026-12-07/5.png",
+        "sources": [
+          {
+            "title": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)",
+            "url": "https://simonwillison.net/2026/Dec/7/llm/",
+            "site": "simonwillison.net"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "Cohere's free Transcribe 2 speech models, 2B and 450M",
+      "body": "## What Cohere shipped\n\nCohere launched Transcribe 2 on Monday. It's an open-weight speech-to-text model, meaning the model files are published and you can run them on your own hardware instead of calling someone else's service. It comes in two sizes. The full model is still 2 billion parameters (roughly a measure of size). The new Nano is 450 million. Willison reports the downloads are 4.32GB and 933MB, and that both are released under Apache 2.0, a common open-source license.\n\nThe feature list is practical. Transcribe 2 adds a timestamp for every word, which you need for captions or for jumping to a spot in a recording. It adds automatic language detection, so you don't have to ask the user what they're speaking. It also includes two models, a verbatim one and a clean one. TechCrunch says the clean model suits dictation apps such as Superwhisper, Handy and TypeWhisper. Cohere says it trained the model to cope with background noise, speech from across a room, and echo. That's the messy audio real users produce.\n\nSome things are unclear. Neither source says whether Nano has the same timestamps, language detection and two models as the full version. Neither says how many languages Transcribe 2 supports. Cohere's first transcription model, from March, covered 14 languages, and an Arabic version followed in July. Beyond that, you'll have to check the model page.\n\n## The claims worth holding loosely\n\nCohere says Transcribe 2 is the highest-ranked open model on Hugging Face's OpenASR leaderboard and that it beats closed models such as ElevenLabs' Scribe v3. Willison also says the models score well there. But he's pointing at the same leaderboard, so it isn't an independent test.\n\nThe coverage also gives no actual word error rate for either model. That's the share of words a model gets wrong. TechCrunch only says the new version's rate is lower than its predecessor's. A lower number than last time is good news for Cohere. It doesn't say how the model does on your audio.\n\nThat matters because leaderboard audio is rarely like your users' audio. Think of a phone recording made in a car, or a shop with a radio playing. I'd put more weight on twenty of your own recordings than on any ranking.\n\n## Live transcription takes extra work\n\nIf you're picturing words appearing as someone speaks, Willison says the models don't support live transcription directly. He built that mode on top of them. His app listens for small pauses, then processes the audio from the start point up to each pause. It keeps re-processing the growing clip, up to a 20-second cap.\n\nThat works, and he called it 'the best feature' and said the app 'worked really well'. It has a visible side effect, though. When the longer clip shows the first guess was wrong, the screen rewrites earlier words. In his demo, 'ocean' turned into 'oceonography'. For a note-taking tool, that flicker is probably fine. For captions on a video call, it might not be.\n\nThis is a design decision you'd make yourself if you build on these models. Either you accept the rewriting, or you wait for each pause and show text in chunks. The 20-second cap also means very long unbroken speech needs handling.\n\n## Where it fits for a small maker\n\nTechCrunch frames the benefit as more options for adding speech recognition to apps, and more control over cost, performance and how users' audio is handled. That last point is easy to skip past. If the model runs on the user's device, their recordings don't have to be sent anywhere. That could be a selling point in itself, though neither source spells out how Nano would be deployed.\n\nThe 933MB size is the interesting part. It's big for a download inside a phone app, and fine for a desktop app that fetches it once. TechCrunch says Nano can run on consumer devices but gives no hardware details, so any plan for older phones is guesswork until someone measures it.\n\nThe cheapest next step is to use Willison's web app. It takes uploaded audio or microphone recording and runs either model, or both at once, so you can see how much quality you give up with the small one. Do that before you change anything in a product that already works. If the Nano output is good enough on your recordings, you've got a free option to compare against what you pay now. If it isn't, you've lost an hour."
+    }
+  },
+  "zh": {
+    "intro": "Cohere 放出了 Transcribe 2，一组能下载到自己机器上跑的语音转文字模型，有 2B 和 450M 两个大小。今天另外三条也都是在自己电脑上跑 AI:Strata 的一键安装、Unsloth 新出的本地界面，还有 LLM 工具的更新。",
+    "items": [
+      {
+        "n": 1,
+        "headline": "Cohere 发布开源转写模型 Transcribe 2",
+        "takeaway": "能放在自己机器上跑的语音转文字，Apache 2.0 许可。先拿自己的录音测，再考虑换掉付费服务。",
+        "body": "Cohere 发了 Transcribe 2，一个能下载到自己机器上跑的语音转文字模型，另外还有个更小的 Nano 版。模型大小常用“参数量”来衡量。完整版还是 20 亿，Nano 是 4.5 亿。Simon Willison 说两个都用 Apache 2.0 许可（一种常见的开源许可），下载体积分别是 4.32GB 和 933MB。\n\n想给 App 加语音输入或转写，又不想每次有人开口说话就给语音服务付一次钱，可以看看。TechCrunch 说 Nano 能在普通消费级设备上跑，具体要什么配置没写。\n\n新版比上一代每个词错得更少，多了逐词时间戳（标出每个词出现的时间）和自动识别语种。模型分两种：逐字照录的，和整理过的“干净版”。TechCrunch 说干净版适合 Superwhisper 这类听写软件。\n\nCohere 还说，它在 Hugging Face 的 OpenASR 排行榜上是排名最高的开源模型，也比 ElevenLabs 的 Scribe v3 强。这是 Cohere 自己的说法，报道里也没给具体错误率。\n\n模型本身不支持实时转写。Willison 的办法是把越来越长的录音片段反复重新处理，上限 20 秒。猜错了它会回头改前面的词，他的演示里 ocean 变成过 oceonography。\n\n今天能做的：用 Willison 做的那个网页应用。可以上传音频或用麦克风录，选一个模型跑，也可以两个并排比。用你自己的录音，最好带点真实的背景噪音。",
+        "note": null,
+        "category": "模型",
+        "card": "/cards/2026-12-07/1.png",
+        "sources": [
+          {
+            "title": "Cohere debuts Transcribe 2, a 2B-parameter transcription model it says tops Hugging Face's Open ASR Leaderboard among open models, plus a 450M-parameter version (Ivan Mehta/TechCrunch)",
+            "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/",
+            "site": "techcrunch.com"
+          },
+          {
+            "title": "Cohere debuts Transcribe 2, a 2B-parameter transcription model it says tops Hugging Face's Open ASR Leaderboard among open models, plus a 450M-parameter version (Ivan Mehta/TechCrunch)",
+            "url": "https://www.techmeme.com/261207/p63#a261207p63",
+            "site": "techmeme.com"
+          },
+          {
+            "title": "A web app for running live transcription through Cohere Transcribe 2",
+            "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+            "site": "simonwillison.net"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "headline": "Strata 免费，让大模型跑在自己电脑上",
+        "takeaway": "本地 AI 能省服务器费，但要先在客户的旧电脑上试过。目前没有第三方测试。",
+        "body": "项目主页的说明文档（README）里没有“一键安装”这四个字。它写的是：装好应用，选个模型，开聊。差不多，但标题跑在了页面前面。\n\nStrata 是个免费的开源应用（MIT 协议，不用注册账号），让 AI 模型跑在你自己的电脑上，不走别人的服务器。Windows、Linux、Mac 都有桌面安装包，第一次打开时，会按你的显卡下载对应的运行引擎。习惯敲命令的人，也可以走终端那条路。\n\n细则在硬件清单里。Mac 版只支持苹果自家芯片（M1 或更新），Linux 版只给普通 64 位电脑。显卡方面，NVIDIA RTX 20 系列往上、AMD Radeon RX 7000 和 9000、Linux 上的 Intel Arc 都在列。AMD 的 RX 6000 标着“实验性”。\n\n模型文件很大。其中一个模型分三档，从 11.49 GB 到 28.08 GB，分别对应 12、24、32 GiB 显存的显卡。GiB 和 GB 很接近，只是算法略有不同，README 用的是 GiB。README 说最小那档，6 GiB 显存的显卡或 16 GiB 内存的 Mac 就能启动，内存越大跑得越快。\n\n对做产品的人，AI 功能要是跑在用户自己的电脑上，就没有按次计费的服务器账单，隐私也好讲。Strata 还能接 Claude Code、Codex CLI 这类 AI 编程助手，拿手边现成的工具试本地模型，成本很低。\n\n目前没有第三方测试，“6 GiB 能启动”只是 Strata 自己的说法。我会先拿客户可能在用的最旧的电脑跑一遍，再决定要不要围着它做规划。",
+        "note": null,
+        "category": "工具",
+        "card": "/cards/2026-12-07/2.png",
+        "sources": [
+          {
+            "title": "Niko1221/Strata",
+            "url": "https://github.com/Niko1221/Strata",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "headline": "Cohere 开放语音转文字模型 Transcribe 2",
+        "takeaway": "能免费下载，支持普通话。准确率是 Cohere 自己测的，先拿自己的录音试。",
+        "body": "Cohere 说，它新出的语音转文字模型在 7 个英文公开测试集上，每 100 个词平均错 4.39 个。这个指标叫词错误率。数字是 Cohere 自己报的，比它今年 3 月的老版本低了 1.87 个百分点。\n\n一共两个模型，Transcribe 2 和更小的 Transcribe 2 Nano（4.5 亿参数）。都是开放权重，也就是模型文件公开，你可以下载下来自己跑，不用租别人的服务。许可是 Apache 2.0，一种宽松的开源许可，文件放在 Hugging Face（一个分享 AI 模型的网站）上。Cohere 说它们能在设备上跑，也能放进你自己的云账号里。\n\n新增的功能有：标出每个词是什么时候说的，自动识别语言，还能选逐字稿（连“嗯”“啊”都记下来）或整理过的干净稿。支持 13 种语言，9 种欧洲语言，加上普通话、日语、韩语和越南语。\n\nCohere 还说，Transcribe 2 在 Hugging Face 的开放模型榜单上排第一，Nano 的英文成绩 5.22%，比 ElevenLabs Scribe v3 和 Mistral 的 Voxtral Mini Transcribe 3 都好。这些都出自 Cohere 自己的博客，还没有独立验证。Hacker News 上有人指出，它拿来对比的 MAI-Transcribe 是旧版本。另一位做自动转写的网友说，新模型跑分常常很漂亮，真实录音里却会瞎编词，Whisper v3 反而更好预测。\n\n我会先拿自己的录音测，尤其是噪音大、几个人抢着说话的那种，再跟现在用的服务比。Cohere 自己在线服务版的价格没公布，先别按它排计划。不想折腾的话，Superwhisper、Handy、Spokenly 这几个听写应用也接了它，这是 Cohere 的说法。",
+        "note": null,
+        "category": "模型",
+        "card": "/cards/2026-12-07/3.png",
+        "sources": [
+          {
+            "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
+            "url": "https://cohere.com/blog/transcribe-2",
+            "site": "cohere.com"
+          },
+          {
+            "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
+            "url": "https://news.ycombinator.com/item?id=50799662",
+            "site": "Hacker News"
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "headline": "Unsloth 出了桌面版，在自己电脑上跑和微调 AI 模型",
+        "takeaway": "开源模型能在自己电脑上跑，还能用自己的例子微调。收费没写，先查再用。",
+        "body": "Unsloth 的 README 管自家的 Unsloth Desktop 叫“第一个”能跑能训练模型的桌面应用。这是项目自己的说法，没有旁证。别的就实在多了：它是个正经的桌面程序，下载就能装，Windows（含 ARM 机器）、macOS、Linux 都有。能跑聊天用的语言模型，也能跑生成图片和视频的模型。\n\n这里说的训练，主要是微调：拿一个现成的开源模型，用你自己的例子再教它一遍，让它学会你产品的口气，或者你那个小行当的行话。Unsloth 说这样训练快 2 倍，显存（显卡上的内存）少用 70%，精度不掉。README 给这个数字附了一篇博客链接。在别人复现之前，这个数字只能当参考。\n\n入口还有两个。Unsloth Studio 是同一套东西做成的网页，Unsloth Core 是用代码操作的版本。硬件上，NVIDIA、AMD、Intel 的显卡都行，README 说只有 CPU 也能跑。\n\n我会先看的是它自带的接口。这个接口和 OpenAI 的说法一致，所以原本给 ChatGPT 写的程序，可以改成连你自己电脑上的模型。README 还提到局域网访问，以及通过 Cloudflare 的远程访问。\n\nREADME 没说这个桌面应用收不收费，也没给发布日期。想拿它做产品功能，先去查许可和价格。如果你现在花钱买 AI 接口，只为干一件很窄的活，比如给客服邮件分类，那拿一台闲置电脑试试小模型，值得花一个下午。",
+        "note": null,
+        "category": "工具",
+        "card": "/cards/2026-12-07/4.png",
+        "sources": [
+          {
+            "title": "unslothai/unsloth",
+            "url": "https://github.com/unslothai/unsloth",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "headline": "命令行工具 LLM 能显示模型思考，连任意兼容服务器",
+        "takeaway": "一个终端工具，同一句提示词问云端和本地模型，还能看它们怎么想的。",
+        "body": "Simon Willison 拿一张鹈鹕的照片，让跑在自己电脑上的 AI 模型描述一遍。这是他新视频里的演示，讲的是他做的命令行工具 LLM（一个靠打字下指令的小程序，用来试各种模型）。他管这个模型叫 Qwen 4 35B-A3B，用一个叫 llama-server 的程序在本机跑起来。\n\n视频讲了两个功能，都是 8 月 LLM 0.32 版就有的。\n\n一是能显示模型的“思考过程”，就是有些模型在给答案之前先写的那段草稿。它用灰色字显示，和答案分开，也会存进日志。写 Python 的人可以通过接口拿到。\n\n二是一条命令，就能把提示词发给任何兼容 OpenAI 格式的服务器。兼容的意思是，对方接收请求的格式和 OpenAI 一样。Willison 说，用 uvx（一个 Python 工具运行器）的话，连 LLM 都不用先装。\n\n如果你在给自己的产品挑模型，这是个省事的比法：同一句提示词，一次问云端的，一次问本机的。答案看着不对劲时，翻翻思考过程，也少一点瞎猜。不过视频里只演示了一个本地模型跑通，别默认每个服务器都这么听话。\n\n视频最后还演示了 datasette-llm 当天新加的功能，大意是一个管理界面，决定 LLM 里哪些模型用在哪些用途上。具体怎么用，发布了没有，Willison 都没说。这篇是 Datasette 圣诞倒数系列的第 7 天。\n\n不开终端的人，这周的事不会因此变。开终端的，一个下午够试完。",
+        "note": null,
+        "category": "工具",
+        "card": "/cards/2026-12-07/5.png",
+        "sources": [
+          {
+            "title": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)",
+            "url": "https://simonwillison.net/2026/Dec/7/llm/",
+            "site": "simonwillison.net"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "Cohere 发布开源转写模型 Transcribe 2",
+      "body": "## Cohere 这次发了什么\n\n周一，Cohere 发布了 Transcribe 2。这是一个开放权重的语音转文字模型，意思是模型文件公开，你可以下载下来在自己的硬件上跑，不必调用别人的服务。\n\n它有两个尺寸。完整版还是 20 亿参数（参数量大致衡量模型有多大），新增的 Nano 是 4.5 亿。Simon Willison 说下载体积分别是 4.32GB 和 933MB，两个都用 Apache 2.0 许可，一种常见的开源许可。\n\n功能清单都很实在。Transcribe 2 给每个词标时间戳，做字幕或者想跳到录音某一处，都得用它。它能自动识别语种，不用先问用户说的是什么话。它还分两种模型，一种逐字照录，一种输出整理过的文字。TechCrunch 说整理版适合 Superwhisper、Handy、TypeWhisper 这类听写软件。Cohere 说训练时专门处理了背景噪音、隔着房间说话和回声，这正是真实用户会录出来的乱七八糟的声音。\n\n有些事还没说清。Nano 是不是也有时间戳、语种识别和两种模型，没人讲。Transcribe 2 支持多少种语言，也没讲。Cohere 3 月的第一个转写模型支持 14 种语言，7 月出了阿拉伯语版本。其他的，得自己去看模型页面。\n\n## 排行榜的话先放一边\n\nCohere 说 Transcribe 2 是 Hugging Face OpenASR 排行榜上排名最高的开源模型，还说它比 ElevenLabs 的 Scribe v3 这类闭源模型强。Willison 也提到这两个模型在这个榜上成绩不错。不过这些说法都出自 Cohere 自己，没有人引用独立的测试。\n\n报道里也没有任何一个模型的具体词错误率，也就是模型把多少比例的词听错了。TechCrunch 只说新版的错误率比上一代低。比自己上一代好，对 Cohere 是好消息，但它没告诉你这个模型听你的用户说话怎么样。\n\n这点很要紧，因为榜单里的音频未必像你的用户录的音频。想想坐在车里录的电话，或者放着收音机的小店。比起任何排名，我会更看重拿自己的一批录音去跑一遍的结果。\n\n## 实时转写要自己多做一步\n\n如果你想的是人一边说话、字一边冒出来，Willison 说这两个模型本身不直接支持实时转写，他是在它们上面另外搭了一层。他的应用会听录音里的小停顿，把从起点到每个停顿的音频送去处理，然后不断重新处理越来越长的片段，上限 20 秒。\n\n这个办法管用，他称它是“最好的功能”，说整个应用“用起来很顺”。但有个看得见的副作用：长一点的片段让前面的猜测露了馅，屏幕就会回头改前面的词。他的演示里，ocean 变成过 oceonography。做笔记工具的话，这点闪烁大概没关系。给视频会议做字幕，可能就不行了。\n\n基于这两个模型做东西，这个取舍得你自己定。要么接受回改，要么等每个停顿之后再一段一段出字。20 秒的上限也意味着，很长的一口气说话得另外处理。\n\n对一个小团队来说，TechCrunch 的说法是：给 App 加语音识别多了选择，在成本、性能和用户音频怎么处理上多了控制权。最后一点容易被略过。模型要是跑在用户自己的设备上，他们的录音就不用传到别处。这可能本身就是个卖点，不过 Nano 具体怎么装到用户设备上，两边的报道都没写。\n\n933MB 这个体积挺有意思。放在手机 App 里当下载包偏大，放在桌面软件里装一次就够，没什么问题。TechCrunch 说 Nano 能在消费级设备上跑，但没给硬件细节，所以想支持旧手机的话，在有人实测之前都只是猜。\n\n最便宜的下一步，是用 Willison 做的网页应用。它能接收上传的音频或麦克风录音，选一个模型跑，也可以两个同时跑，你能直接看出小模型和完整版差多少。先做这一步，再去动一个已经好好运转的产品。Nano 在你的录音上要是够用，你就多了一个免费选项，可以跟现在付的钱比一比。不够用，也就花了点时间。"
+    }
+  },
+  "lab": []
+}
