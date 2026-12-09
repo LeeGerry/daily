@@ -1,0 +1,235 @@
+{
+  "date": "2026-12-08",
+  "publishAt": "2026-12-09T12:00:00Z",
+  "en": {
+    "intro": "Google Search can now edit a picture in layers and match the style of what's already in it, using a model called Nano Banana 3. The other four stories today: an open-source engine for running big AI models on everyday hardware, a visual interface from Unsloth for running and training models on your own machine, an add-on called ICM Architect, and a new Anthropic rule against using Claude to break widely used encryption.",
+    "items": [
+      {
+        "n": 1,
+        "headline": "Google's Nano Banana 3 edits images in layers",
+        "takeaway": "Test its object edits and transparent backgrounds against your current image generator.",
+        "body": "Google's new image model can take a flat picture and split it into separate layers: background, objects, text. Then it fills in whatever was hidden behind each one. Google calls it Nano Banana 3. Google's DeepMind post describes the model, and both Google's Search post and The Verge say it's rolling out globally in Search.\n\nIf your app makes or edits images, what stands out is how narrow the edits can get. Tap, doodle or describe one object and the model edits just that, leaving the rest of the scene alone. You can recolor an object with an exact color code, restyle text by naming a font, and make a background transparent for stickers or icons. In the developer interface (the API) and in Google's Flow tool, it can also output SVG files, a format where text and shapes stay editable.\n\nSome of this is unconfirmed. Google says features vary by product, and the Search post doesn't say which layer tools you get in Search. The Verge mentions a \"custom style\" option in the Gemini app, but nobody explains how it works yet. \"Most precise image model yet\" is Google's own claim, with no independent test behind it.\n\nYou can try it today. In Search, ask for an image, use the plus menu to upload one, or pick Create in Google Lens. The Gemini app works too. Builders can use the paid Gemini API tier or Google AI Studio with a paid key. I'd run your usual prompts through it and see if the object edits and transparent backgrounds beat what you use now.",
+        "note": null,
+        "category": "Models",
+        "card": "/cards/2026-12-08/1.png",
+        "sources": [
+          {
+            "title": "Nano Banana 3 brings precise creative control to your images",
+            "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+            "site": "deepmind.google"
+          },
+          {
+            "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+            "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+            "site": "blog.google"
+          },
+          {
+            "title": "Google’s Nano Banana 3 AI image generator can match your custom style",
+            "url": "https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator",
+            "site": "theverge.com"
+          },
+          {
+            "title": "Google’s Nano Banana 3 adds layers to take on pro image editing",
+            "url": "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/",
+            "site": "techcrunch.com"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "headline": "Magnitude runs big AI models on ordinary Macs and PCs",
+        "takeaway": "Free, runs locally, no per-use fees. Speed claims are the project's own, so test first.",
+        "body": "Only about 5% of a big open AI model is doing work at any given moment. Magnitude's whole approach rests on that.\n\nMagnitude is a free, open-source engine, the program that actually runs an AI model on your computer. Its README says most large open models today are built from many small specialist parts called experts, and only about 5% of them switch on for each chunk of text. So Magnitude keeps the busiest experts in graphics card memory, the next tier in regular RAM, and the rest on a fast SSD. It fetches them toward the graphics card before they're needed.\n\nIt runs on Apple Silicon, NVIDIA, AMD, Intel, or just the computer's main chip, with installers for macOS, Windows and Linux. The licence is Apache 2.0. The README says there are no token costs (the per-use fees AI services charge) and that your prompts and files stay on the machine.\n\nIf you've been paying per call while building or testing AI features, this is a way to try a large open model on hardware you already own. It also connects in one click to coding assistants like Codex and OpenCode, and anything else can plug in through a widely used standard format.\n\nGraphics memory still has to hold at least the experts active for a model. A faster SSD only helps with whatever spills onto it. Only certain model families from Hugging Face, the public library of AI models, will run.\n\nThe speed claims come from the project itself. Its benchmarks compare a Mac mini M5 Pro, an RTX 3090, a DGX Spark and an RTX 5090, but the figures are in images. I'd test it on your own hardware before planning a product feature around it.",
+        "note": null,
+        "category": "Tools",
+        "card": "/cards/2026-12-08/2.png",
+        "sources": [
+          {
+            "title": "magnitudedev/magnitude",
+            "url": "https://github.com/magnitudedev/magnitude",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "headline": "ICM Architect turns messy folders into agent workspaces",
+        "takeaway": "A free skill that reorganizes a project folder so AI assistants can navigate it. Try it on a copy.",
+        "body": "Picture a project folder where the numbers on the folders are the plan. Step one, step two, step three. An AI assistant opens it and knows the order without anyone writing control code. That's the idea behind icm-architect, a free GitHub project under the MIT license, which means you can reuse it freely.\n\nIt's an agent skill: an add-on that teaches an AI assistant how to do one specific job. This one designs a process or problem into what the project calls an ICM workspace, or reorganizes a folder you already have. ICM stands for Interpretable Context Methodology. The README links a paper by Van Clief and McDermott that explains it. The short version: numbered folders set the order, nesting decides what the assistant sees at each step, and plain text notes record where things stand.\n\nThere are two modes. Build creates the smallest workspace that fits how you describe your work. Restructure audits an existing folder, sorts every file into a category (dead files get their own), and proposes a migration map for you to approve before anything moves. Then it checks the result with a walk test: an assistant with no memory has to work out where things stand from the files alone. Think of handing a project to a new hire with no briefing.\n\nThe README says it works in Claude Code, Cursor, Codex, Gemini CLI, GitHub Copilot and Hermes Agent. Claude's apps take it as an uploaded zip.\n\nI'd treat the big claim with caution. The README says one assistant reading the right files can replace a multi-agent setup (several assistants working together), and it gives no measured results. Still, a copy of your messiest folder is a cheap test. Work on the copy and read the migration map before you approve it.",
+        "note": null,
+        "category": "Tools",
+        "card": "/cards/2026-12-08/3.png",
+        "sources": [
+          {
+            "title": "RinDig/icm-architect",
+            "url": "https://github.com/RinDig/icm-architect",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "headline": "Anthropic bans Claude from code-breaking research",
+        "takeaway": "Adding encryption to your app is fine. Using Claude to invent ways to break it is now off limits.",
+        "body": "Anthropic has told its users they can't use Claude to invent new ways of breaking widely used encryption. The change sits in its Usage Policy, the rulebook you agree to when you use Claude, and it started on December 8.\n\nThe ban covers developing new or better methods to break widely used cryptography, or to solve the math problems its security depends on. Cryptography is the scrambling that keeps passwords, payments and messages private. The Verge says that includes attacks on today's standard methods, on their post-quantum replacements (newer methods built to survive future quantum computers), and on the design of secure communication systems.\n\nTechCrunch reports the timing follows a joint statement from Anthropic and OpenAI on December 5. They said crypto research done with their models had set off alarm bells at federal agencies. The New York Times reported that both found a weakness in elliptic curve cryptography, one type of encryption. Anthropic spotted it in October, and OpenAI reportedly reproduced it a month later. Both companies say their unreleased models don't pose an \"immediate threat to the public.\"\n\nIf you just add encryption to your app, nothing changes. Anthropic says the rules aren't aimed at that, or at finding bugs in code that uses cryptography. The ban applies to everyone, including security professionals in Anthropic's Cyber Verification Program. Anthropic also admits it may block some harmless work, like math research that overlaps with cryptography.\n\nIf you build security tools, read the updated policy before planning around Claude for anything near code-breaking research. Anthropic hasn't said exactly what counts as \"widely used\" or how it will catch violations. I'd keep a backup plan for that kind of work until it does.",
+        "note": null,
+        "category": "Platforms",
+        "card": "/cards/2026-12-08/4.png",
+        "sources": [
+          {
+            "title": "Quoting Anthropic",
+            "url": "https://simonwillison.net/2026/Dec/8/anthropic/",
+            "site": "simonwillison.net"
+          },
+          {
+            "title": "Anthropic blocks Claude from cybersecurity research that could crack encryption",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+            "site": "theverge.com"
+          },
+          {
+            "title": "Anthropic bans use of Claude to research vulnerabilities in widely used encryption",
+            "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+            "site": "techcrunch.com"
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "headline": "Unsloth has a desktop app to run and train AI models",
+        "takeaway": "Run and fine-tune open models on your own PC. Price and license aren't listed, so check first.",
+        "body": "Unsloth's README calls Unsloth Desktop \"the first desktop app to run and train models.\" I can't confirm the \"first\". The download list is concrete, though: Windows (regular and ARM chips), macOS, and a few Linux formats.\n\n\"Run\" means chatting with an open AI model on your own computer. \"Train\" means fine-tuning, which is teaching an existing model from your own examples. The README says the app covers text models, audio models, and image and video generators (known as diffusion models). It works with NVIDIA, AMD and Intel graphics cards, and with plain processors (CPUs).\n\nThe headline number is that fine-tuning runs 2x faster and uses 70% less VRAM (the memory on your graphics card), with \"no accuracy loss.\" Those are Unsloth's own figures. The README doesn't point to an independent test.\n\nThe feature list goes further. You can connect Claude Code or Codex (AI coding assistants) to a model running on your machine. There's private web search and a sandbox that limits which files the model can touch. You can reach it from another device over your home network or a secure Cloudflare link. It also offers an OpenAI-compatible API, so apps built to talk to OpenAI's service can talk to your machine instead.\n\nIf your product pays a hosted AI service per request, or you've wanted a model tuned on your own material, this lowers the effort of trying it. The README doesn't give a price or a license, and it doesn't say when the desktop app came out. I'd read the license before building anything you sell on top of it.\n\nInstall it on a machine you can spare, load a small model, and see whether your hardware copes.",
+        "note": null,
+        "category": "Tools",
+        "card": "/cards/2026-12-08/5.png",
+        "sources": [
+          {
+            "title": "unslothai/unsloth",
+            "url": "https://github.com/unslothai/unsloth",
+            "site": "GitHub"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "Google's Nano Banana 3 edits images in layers",
+      "body": "## What the model can do\n\nGoogle DeepMind describes Nano Banana 3 as its best and most precise image model yet. That's Google's own claim, with no benchmark or outside test behind it. Treat the headline as marketing and look at the feature list, which is specific enough to check yourself.\n\nThe core trick is isolation. You tap an object, doodle on it, or describe it, and the model uses what DeepMind calls spatial understanding to work out exactly which pixels belong to it. Then it edits that object while the rest of the scene stays as it was. Anyone who has asked an image generator to change one thing and watched it rearrange everything else will see the appeal.\n\nThe second trick is layers. The model can take a flat image and split it into a background, objects and text. It also fills in what was hidden behind each layer. If you've ever opened a flattened screenshot in a design tool and wished it had come with layers, this is that wish, handled by AI.\n\nThere's a handful of smaller controls. You can recolor an object using a specific hex code, which is a precise color code of the sort design tools use. You can restyle text by naming a font. You can make a background transparent, which matters for stickers, icons and app assets. In the API (the way other software talks to the model) or in Google Flow, it can output SVG files. SVG is a format where shapes and text stay editable instead of being baked into pixels.\n\nGoogle also says multi-turn consistency, subject consistency and text rendering are better. Multi-turn means you can keep asking for changes across several rounds without the picture drifting. Output is natively 1K and 2K, with upscaling options up to 4K and 8K.\n\n## Where you can actually get at it\n\nThe rollout is wide and a little messy. Google's Search post says Nano Banana 3 is rolling out globally in Search. You can ask Search to create an image, use the plus menu in the Search box or AI Mode to upload and edit one, or choose Create in Google Lens. That post lists better instruction following, character consistency, real-world knowledge and transparent background support.\n\nThe Verge adds that it's also in the Gemini app, Google's Antigravity tool and Gemini Notebook. Google AI Pro and Ultra subscribers get it in Google Pics and in Docs, Slides and Drive. The Verge also describes a new image experience in the Gemini app where you can build a custom style and apply it to images. Nobody has explained how that works yet.\n\nReports differ a bit on which products get which access. Gemini Notebook and Google Pics show up in some posts and not others. Everyone can try it in Search and the Gemini app. Designers can reach it through Flow and partner tools including Adobe, Comfy and Figma Weave. Builders can use Antigravity, the paid Gemini API tier, or Google AI Studio with a paid key. Businesses can use Gemini for business and select Google Workspace Business and Enterprise plans.\n\nThat matters if you're deciding where to test. The layering, SVG and hex-code features come from the DeepMind post, which covers Gemini, Flow, the API and partner tools. Neither the Search post nor The Verge says which of them work in Search. DeepMind itself says features vary by product. So Search is the easiest place to try the model, but it may not show you the whole feature set.\n\n## What's still unproven\n\nStart with pricing. No usage limits or costs for free users in Search are listed. The API needs a paid tier and AI Studio needs a paid key, but no prices are given. If you're thinking of building a feature on this, you can't price it yet.\n\nThen quality. Precise edits and consistent characters are the exact things that look great in a launch post and fall apart on your own messy inputs. I'd take the images you already work with, product shots or screenshots or illustrations, and try three jobs: change one object, make a background transparent, and recolor something to an exact brand color. Compare the results with whatever you use today. That's a short test, and it tells you more than the announcement does.\n\nOne more thing worth knowing if you ship images to other people. Google says every image generated or edited with Nano Banana 3 carries an imperceptible SynthID watermark and C2PA Content Credentials. The first is a hidden mark in the image itself. The second is a record of where the image came from. You can check origin in the Gemini app, Google Search, Gemini in Chrome, or with SynthID Detector. It's unclear what happens to these marks when an image is resized or exported, so I'd check that before promising customers anything.\n\nI think the layer splitting and transparent backgrounds are the features most likely to save a small team real time, and they're the easiest to judge with your own files. I'd hold off on rebuilding anything until Google publishes pricing and says which tools work in which product."
+    }
+  },
+  "zh": {
+    "intro": "Google 搜索里的图片编辑现在能分图层改，还能跟原图的风格对上，背后是新的 Nano Banana 3 模型。另外四条：一个开源引擎能让大模型在普通电脑上跑起来，Unsloth 加了本地操作界面，ICM Architect 是个把文件夹结构变成 AI 助手架构的技能包，Anthropic 则禁止用 Claude 研发破解常用加密的方法。",
+    "items": [
+      {
+        "n": 1,
+        "headline": "Google 新图像模型 Nano Banana 3 能分层改图",
+        "takeaway": "拿你现在的图试三件事：只改一个物体、透明背景、按指定色值换色。",
+        "body": "Google 的新图像模型 Nano Banana 3，能把一张扁平的图拆成背景、物体、文字几层，被挡住的部分还会自己补上。DeepMind 发了模型介绍，Google 的 Search 帖子和 The Verge 都说，它正在 Search 里全球推送。\n\n做图、改图的产品，看点在改得有多细。点一下、涂一笔或者说一句，模型就只改那一个物体，其余画面不动。它能按精确色值给物体换色，报个字体名就能改文字样式，还能把背景变透明，做贴纸、图标很方便。在开发者接口（API，让别的软件调用模型的入口）和 Google 的 Flow 里，它还能输出 SVG 文件，文字和图形导出后仍然能编辑。\n\n有些事还不确定。Google 说功能因产品而异，Search 帖子没讲 Search 里能用到哪几种分层工具。The Verge 提到 Gemini app 里有个“自定义风格”，怎么用没人细说。“最精确的图像模型”是 Google 自己的说法，没有第三方测试撑着。\n\n现在就能试。在 Search 里直接让它生成图片，或者点加号菜单上传一张，也可以在 Google Lens 里选 Create。Gemini app 也行。想接进自己产品的话，用付费的 Gemini API 档位，或者带付费密钥的 Google AI Studio。我会拿手头常用的图跑一遍，看改单个物体和透明背景比现在用的强不强。",
+        "note": null,
+        "category": "模型",
+        "card": "/cards/2026-12-08/1.png",
+        "sources": [
+          {
+            "title": "Nano Banana 3 brings precise creative control to your images",
+            "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+            "site": "deepmind.google"
+          },
+          {
+            "title": "Create and edit images in Search with Nano Banana 3, our best image model yet.",
+            "url": "https://blog.google/products-and-platforms/products/search/nano-banana-3-search/",
+            "site": "blog.google"
+          },
+          {
+            "title": "Google’s Nano Banana 3 AI image generator can match your custom style",
+            "url": "https://www.theverge.com/tech/1051620/google-gemini-nano-banana-3-ai-image-generator",
+            "site": "theverge.com"
+          },
+          {
+            "title": "Google’s Nano Banana 3 adds layers to take on pro image editing",
+            "url": "https://techcrunch.com/2026/12/08/googles-new-image-model-nano-banana-3-brings-non-destructive-editing-chops-with-support-for-layers/",
+            "site": "techcrunch.com"
+          }
+        ]
+      },
+      {
+        "n": 2,
+        "headline": "Magnitude 让普通 Mac 和 PC 也能跑大型 AI 模型",
+        "takeaway": "免费、本地跑、没有按次费用。速度说法是项目自己的，先在自己机器上测。",
+        "body": "多数大型开源模型，每处理一小段文字，只有约 5% 的“专家”在干活。Magnitude 整个思路就押在这上面。\n\nMagnitude 是个免费开源的推理引擎，说白了就是在你电脑上把 AI 模型真正跑起来的那个程序。README 里说，现在大多数大型开源模型由很多小的专家模块拼成，没被叫到的专家就闲着。所以它把最常用的专家放在显卡显存里，次常用的放在内存里，剩下的放在高速固态硬盘上，还会在用到之前提前往显卡这边搬。\n\n硬件上，Apple Silicon、NVIDIA、AMD、Intel 都行，纯 CPU 也能跑。macOS、Windows、Linux 都有安装包，也有只用命令行的版本和 Docker 版。协议是 Apache 2.0。README 写着没有 token 费用（按用量收的那种钱），提示词和文件都留在本机。\n\n如果你开发、测试 AI 功能时一直在按次付费，这是个拿手头硬件试大模型的办法。它能一键接上 Codex、OpenCode 这类 AI 编程助手，别的工具走通用的 OpenAI 兼容接口。\n\n限制也得说。显存至少要装得下模型当下在用的那批专家，固态硬盘再快，也只管溢出去的那部分。能跑的也只是 Hugging Face（一个公开的 AI 模型库）上特定几个模型家族的模型。\n\n“比别的本地引擎快”是项目自己说的。README 放了 Mac mini M5 Pro、RTX 3090、DGX Spark、RTX 5090 的速度对比图，具体数字在图里，我没法替它背书。想拿它做产品功能，先在自己的机器上跑一遍再说。",
+        "note": null,
+        "category": "工具",
+        "card": "/cards/2026-12-08/2.png",
+        "sources": [
+          {
+            "title": "magnitudedev/magnitude",
+            "url": "https://github.com/magnitudedev/magnitude",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 3,
+        "headline": "ICM Architect：用文件夹结构给 AI 助手搭工作区",
+        "takeaway": "免费技能包，把乱文件夹整理成 AI 助手读得懂的样子。先在副本上试。",
+        "body": "想象一个项目文件夹，文件夹名前面的数字就是计划。第一步、第二步、第三步。AI 助手打开它，不用谁写调度代码，就知道先干什么。icm-architect 讲的就是这个思路。它是 GitHub 上一个免费项目，MIT 许可，也就是可以随便拿去用。\n\n它是个技能包，装进 AI 助手里，教它做一件具体的事：把一个流程或一个问题，设计成项目所说的 ICM 工作区，或者把你现有的文件夹整理成这个样子。ICM 全称 Interpretable Context Methodology，README 里链了一篇 Van Clief 和 McDermott 写的论文。大意是：带编号的文件夹管顺序，嵌套的层级决定助手每一步能看到什么，普通文本笔记记录进度。\n\n两种模式。Build 按你对工作的描述，搭一个最小的工作区。Restructure 先给现有文件夹做一次体检，每个文件归类（废弃的文件单独一类），列一份迁移方案等你点头，然后才动手挪文件，最后验收。验收的办法是让一个没有记忆的助手只看文件，说清现在做到哪了、下一步是什么。有点像把项目交给新同事，一句口头交代都不给。\n\nREADME 说 Claude Code、Cursor、Codex、Gemini CLI、GitHub Copilot、Hermes Agent 都能用，Claude 的 App 上传压缩包就行。\n\n最大的那句话我会先打个问号。README 说一个助手读对文件，就能顶一套多助手协作的框架，但没给任何实测结果。发布时间、版本号、有多少人在用，也都没写。好在试一下成本很低：拿你最乱的那个文件夹，复制一份，在副本上跑，批准迁移方案之前先从头看完。",
+        "note": null,
+        "category": "工具",
+        "card": "/cards/2026-12-08/3.png",
+        "sources": [
+          {
+            "title": "RinDig/icm-architect",
+            "url": "https://github.com/RinDig/icm-architect",
+            "site": "GitHub"
+          }
+        ]
+      },
+      {
+        "n": 4,
+        "headline": "Anthropic 禁止用 Claude 研究破解常用加密",
+        "takeaway": "给 App 加加密不受影响，用 Claude 研究怎么破解加密现在不行。",
+        "body": "Anthropic 改了使用政策：不能再用 Claude 研究怎么破解广泛使用的加密。使用政策就是你用 Claude 时点头同意的那份规则，新条款 12 月 8 日起生效。\n\n禁的有两件事：开发新的或更好的方法来破解广泛使用的加密，以及去解加密安全所依赖的那些数学难题。加密就是给密码、支付、聊天内容上锁的那套技术。The Verge 说，范围包括攻击现在的标准算法，攻击它们的后量子替代方案（为扛住未来量子计算机而设计的新算法），还有设计安全通信协议的研究。\n\n这事有背景。12 月 5 日，Anthropic 和 OpenAI 发了联合声明，说用它们的模型做密码学研究，已经让联邦机构拉响了警报。《纽约时报》报道，两家都发现了椭圆曲线密码（加密的一种）的一个漏洞，Anthropic 10 月先发现，OpenAI 据说隔月复现了。两家都说，各自还没发布的模型不构成“对公众的直接威胁”。\n\n如果你只是给自己的 App 加加密，不受影响。Anthropic 说，找加密代码里的 bug、开发和加密无关的量子算法，也不在禁止之列。但限制对所有人生效，包括 Anthropic 网络安全验证计划里的用户，覆盖 Claude Opus 5.5、Fable 5.2、Mythos 5.2。Anthropic 也承认可能误伤，比如和密码学有交集的数学研究，之后会继续调整。\n\n你要是做安全工具，又会碰到破解类的研究，先把新政策读一遍。“广泛使用”到底指哪些，怎么查违规，Anthropic 都没说。我会给这类工作留个备用方案。",
+        "note": null,
+        "category": "平台",
+        "card": "/cards/2026-12-08/4.png",
+        "sources": [
+          {
+            "title": "Quoting Anthropic",
+            "url": "https://simonwillison.net/2026/Dec/8/anthropic/",
+            "site": "simonwillison.net"
+          },
+          {
+            "title": "Anthropic blocks Claude from cybersecurity research that could crack encryption",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1052360/anthropic-claude-cryptography-encryption-research",
+            "site": "theverge.com"
+          },
+          {
+            "title": "Anthropic bans use of Claude to research vulnerabilities in widely used encryption",
+            "url": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+            "site": "techcrunch.com"
+          }
+        ]
+      },
+      {
+        "n": 5,
+        "headline": "Unsloth 出了桌面版，能在本机运行和训练 AI 模型",
+        "takeaway": "自己电脑上就能跑和微调开源模型。价格和许可证没写，先确认再商用。",
+        "body": "Unsloth 的 README 管自家的 Unsloth Desktop 叫“第一个能运行和训练模型的桌面应用”。“第一个”我没法确认，下载列表倒是写得很具体：Windows（普通芯片和 ARM 芯片都有）、macOS，还有好几种 Linux 安装包。\n\n“运行”是在自己电脑上跟开源 AI 模型聊天。“训练”指微调，就是拿你自己的例子去教一个现成的模型。README 说它管文字模型、音频模型，也管生成图片和视频的模型（行话叫 diffusion）。NVIDIA、AMD、Intel 的显卡能用，只有普通处理器也能跑。\n\n最显眼的数字是：微调快 2 倍，显存（显卡上的内存）少用 70%，“精度不掉”。这些都是 Unsloth 自己写的，README 没给第三方测试。\n\n功能清单还不短。可以把 Claude Code、Codex 这类 AI 编程助手接到你本机的模型上。有不外传的联网搜索，有限制模型能碰哪些文件的隔离设置。想从别的设备访问，可以走家里局域网，或者 Cloudflare 的加密链接。它还提供 OpenAI 兼容接口，原本跟 OpenAI 服务对话的应用，可以改成跟你自己的电脑对话。\n\n如果你的产品每次调 AI 都在付费，或者一直想让模型学学自己的资料，这东西把试一试的门槛降低了一点。价格和许可证 README 里都没写，桌面版什么时候发的也没写。要拿它做会卖钱的东西，我会先把许可证看完。\n\n今天可以找一台闲置的电脑装上，加载一个小模型，看看你的硬件扛不扛得住。",
+        "note": null,
+        "category": "工具",
+        "card": "/cards/2026-12-08/5.png",
+        "sources": [
+          {
+            "title": "unslothai/unsloth",
+            "url": "https://github.com/unslothai/unsloth",
+            "site": "GitHub"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "Google 新图像模型 Nano Banana 3 能分层改图",
+      "body": "## 它能做什么\n\nGoogle DeepMind 把 Nano Banana 3 说成自己迄今最好、最精确的图像模型。这是 Google 自己的评价，没有跑分，也没有外部测试。标题当广告看就行，真正该看的是功能清单，因为清单写得够具体，你可以自己验。\n\n第一招是只改一处。你点一个物体、在上面涂一笔，或者用文字描述它，模型靠 DeepMind 所说的空间理解，算出这个物体到底占哪些像素，然后只改它，其余画面原样不动。让 AI 改一个小地方，结果整张图被重新排了一遍，这种事谁遇到过都懂。\n\n第二招是分层。模型能把一张扁平的图拆成背景、物体和文字几层，还会补上每一层后面被挡住的内容。有点像拿到一张拍扁的截图，却能当成设计稿来拆。\n\n还有几个小控制。你可以用一个具体的色值给物体换色，色值就是设计软件里那串精确的颜色编号。可以报字体名来改文字样式。可以把背景变透明，做贴纸、图标、App 素材都用得上。在 API（别的软件调用模型的入口）或者 Google Flow 里，它能输出 SVG 文件。SVG 是一种图片格式，文字和图形不会被压成像素，导出后还能接着改。\n\nGoogle 还说，多轮修改时画面更稳，同一个人物或主体更不容易走样，图里的文字也写得更准。多轮的意思是你可以连着提好几次修改。Google 只说比以前更稳，没说改多少轮都不会偏。输出原生是 1K 和 2K，放大后最高能到 4K 和 8K。\n\n## 在哪能用上\n\n推送范围很广，也有点乱。Google 的 Search 帖子说，Nano Banana 3 正在 Search 里全球推送。你可以让 Search 直接生成图片，也可以在搜索框或 AI Mode 的加号菜单里上传一张图来改，或者在 Google Lens 里选 Create。帖子列出的改进有：更听得懂指令、人物更一致、更了解现实世界、支持透明背景。\n\nThe Verge 补充说，它还进了 Gemini app、Google 的 Antigravity 工具和 Gemini Notebook。订阅 Google AI Pro 和 Ultra 的用户，还能在 Google Pics 以及 Docs、Slides、Drive 里用到。The Verge 还提到，Gemini app 里有个新的出图体验，可以建一个自定义风格，套用到图片上。具体怎么工作，目前没人讲清楚。\n\n几处报道对各产品的开放情况说法不完全一致。Gemini Notebook 和 Google Pics 在有的文章里出现，有的没有。能确定的是 Search 和 Gemini app 人人能试。设计师可以走 Flow，也可以走 Adobe、Comfy、Figma Weave 这类合作工具。开发者可以用 Antigravity、付费的 Gemini API 档位，或者带付费密钥的 Google AI Studio。企业可以用 Gemini for business，以及部分 Google Workspace 商业版和企业版。\n\n这对你选哪里试很重要。分层、SVG、色值这些功能，出自 DeepMind 的帖子，它讲的是 Gemini、Flow、API 和合作工具。Search 的帖子和 The Verge 都没说其中哪些在 Search 里能用，DeepMind 自己也说功能因产品而异。所以 Search 是最容易上手的入口，但未必能看到全部本事。\n\n## 还没验证的\n\n先说价格。Search 里免费用户有没有用量限制、限制多少，Google 没写。API 要付费档位，AI Studio 要付费密钥，但具体价格也没给。想靠它做个功能的话，现在算不出成本。\n\n再说质量。精确修改、人物一致，是宣传文章里最好看的卖点，也是碰到你自己那些乱七八糟的素材最容易翻车的地方。我会拿平时用的图，商品照、截图、插画都行，试三件事：只改一个物体，把背景变透明，用一个指定色值给某个东西换色。再跟现在用的工具比一比。这个测试很短，比看发布文章管用。\n\n还有一件事，如果你要把图交给别人用，得知道。Google 说，Nano Banana 3 生成或编辑的每张图，都带一个看不出来的 SynthID 水印和 C2PA 内容凭证。前者是藏在图里的暗记，后者是一份记录图片来源的信息。你可以在 Gemini app、Google Search、Chrome 里的 Gemini 查来源，也可以用 SynthID Detector。图被缩放或导出之后这些标记会怎样，Google 没说。对客户做承诺之前，我会先自己查一遍。\n\n我觉得分层和透明背景最可能给小团队省下真时间，也最容易用自己的文件来判断。在 Google 公布价格、讲清哪个产品能用哪些功能之前，我不会急着动手重构任何东西。"
+    }
+  },
+  "lab": []
+}
