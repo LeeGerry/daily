@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { t, path, fmtDate, type Locale } from '../i18n';
-import { issues } from '../lib/issues';
+import { issues, solo, lead } from '../lib/issues';
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;
@@ -18,7 +18,7 @@ const s = t(lang);
           <li>
             <a href={path(lang, `/${i.date}/`)}>
               <time datetime={i.date}>{fmtDate(i.date, lang)}</time>
-              <ul>{i[lang].items.map((x) => <li>{x.headline}</li>)}</ul>
+              <ul>{solo(i, lang) ? <li>{lead(i, lang)}</li> : i[lang].items.map((x) => <li>{x.headline}</li>)}</ul>
             </a>
           </li>
         ))}

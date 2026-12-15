@@ -5,8 +5,9 @@
  */
 import { t, path, EMAIL, type Locale } from '../i18n';
 
-// 关掉就不显示订阅框(比如 Resend 出问题时)
-const ENABLED = true;
+// 关掉就不显示订阅框(比如 Resend 出问题时)。
+// 2026-12-14 起邮件版停发(media_self 的 newsletter.enabled: false),不再收新订阅
+const ENABLED = false;
 
 interface Props { lang: Locale }
 const { lang } = Astro.props;

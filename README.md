@@ -1,9 +1,12 @@
 # Gaiya Daily
 
-`daily.gaiya.cc` — 每天 5 条 AI 新闻,写给自己做产品的人。中英文两版,英文在根路径,中文在 `/zh`。
+`daily.gaiya.cc` — 每天一篇 AI 深读,写给自己做产品的人。中英文两版,英文在根路径,中文在 `/zh`。
 
-内容由 `../media_self` 流水线产出:选题 → 起草 → 质检 → Telegram 审核 → 定稿后写进
-`src/data/issues/YYYY-MM-DD.json`,卡片图进 `public/cards/YYYY-MM-DD/`,自动 commit 并 push。
+内容由 `../media_self` 流水线产出:选题 → 起草 → 质检 → 直接写进
+`src/data/issues/YYYY-MM-DD.json`,预览图进 `public/cards/YYYY-MM-DD/`,自动 commit 并 push。
+2026-12-14 起是自动模式:不经 Telegram 审核,每期只有一篇深读(这一期的页面就是那篇文章,不再另开 `/deep/`);
+X、邮件、小红书都停了,订阅框也关了(`src/components/Subscribe.astro` 的 `ENABLED`)。
+之前的期数是每期最多 5 条加一篇深读,页面照旧。开关在 media_self 的 `config.yaml`(`auto.enabled`)。
 
 ## 上线时间
 

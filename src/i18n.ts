@@ -26,7 +26,7 @@ export const fmtDate = (iso: string, lang: Locale): string => {
 export const STRINGS = {
   en: {
     siteDescription:
-      'Five AI stories a day for people who make their own products. What changed, in plain words, and what you can do with it.',
+      'One AI deep read a day for people who make their own products. What changed, in plain words, and what you can do with it.',
     nav: { today: 'Today', archive: 'Archive', about: 'About' },
     skip: 'Skip to content',
     switchTheme: 'Switch theme',
@@ -56,7 +56,7 @@ export const STRINGS = {
     },
   },
   zh: {
-    siteDescription: '每天 5 条 AI 新闻,写给自己做产品的人。用大白话讲清变了什么,以及你能拿它做什么。',
+    siteDescription: '每天一篇 AI 深读,写给自己做产品的人。用大白话讲清变了什么,以及你能拿它做什么。',
     nav: { today: '今天', archive: '往期', about: '关于' },
     skip: '跳到正文',
     switchTheme: '切换主题',

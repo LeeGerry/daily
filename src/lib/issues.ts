@@ -1,6 +1,7 @@
 /**
- * 每期一个 JSON:src/data/issues/YYYY-MM-DD.json,由 media_self 流水线在审核定稿后写入。
- * 定稿时间在前一天傍晚,上线时间是 publishAt(美西早上 4 点)。构建时只收已到时间的期数,
+ * 每期一个 JSON:src/data/issues/YYYY-MM-DD.json,由 media_self 流水线写入。
+ * 2026-12-14 起每期只有一篇深读,不经人工审核;之前是每期最多 5 条加一篇深读。
+ * 写入时间在前一天傍晚,上线时间是 publishAt(美西早上 4 点)。构建时只收已到时间的期数,
  * 所以提前推进仓库也不会提前上线。
  */
 import { marked } from 'marked';
@@ -46,5 +47,12 @@ export const issues: Issue[] = Object.values(files)
   .reverse();
 
 export const md = (s: string): string => marked.parse(s, { async: false }) as string;
+
+/** 只有一篇深读的期数(2026-12-14 起每天如此):深读就是这一期的正文,不再另开 /deep/ 页 */
+export const solo = (i: Issue, lang: Locale): boolean => !!i[lang].deep && i[lang].items.length === 1;
+
+/** 列表里代表这一期的标题 */
+export const lead = (i: Issue, lang: Locale): string =>
+  (solo(i, lang) ? i[lang].deep!.headline : i[lang].items[0]?.headline) ?? '';
 
 export const edition = (i: Issue, lang: Locale): Edition => i[lang];

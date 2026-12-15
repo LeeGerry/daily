@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Subscribe from '../components/Subscribe.astro';
 import { t, path, fmtDate, type Locale } from '../i18n';
-import { issues, md, type Issue } from '../lib/issues';
+import { issues, md, solo, lead, type Issue } from '../lib/issues';
 
 interface Props { lang: Locale; issue?: Issue; home?: boolean }
 const { lang, issue, home = false } = Astro.props;
@@ -10,14 +10,16 @@ const s = t(lang);
 const zh = lang === 'zh';
 
 const e = issue?.[lang];
+// 只有一篇深读的期数:这一页就是那篇文章
+const one = issue && solo(issue, lang) ? { deep: e!.deep!, item: e!.items[0] } : null;
 const route = home || !issue ? '/' : `/${issue.date}/`;
 const earlier = home ? issues.filter((i) => i !== issue).slice(0, 6) : [];
 
 const jsonld = issue && {
   '@context': 'https://schema.org',
-  '@type': 'NewsArticle',
-  headline: `Gaiya Daily ${fmtDate(issue.date, lang)}`,
-  description: e!.intro,
+  '@type': one ? 'Article' : 'NewsArticle',
+  headline: one ? one.deep.headline : `Gaiya Daily ${fmtDate(issue.date, lang)}`,
+  description: one ? one.item.takeaway : e!.intro,
   datePublished: issue.publishAt,
   inLanguage: zh ? 'zh-Hans' : 'en',
   author: { '@type': 'Person', name: 'Gaiya Lab', url: 'https://gaiya.cc' },
@@ -26,8 +28,9 @@ const jsonld = issue && {
 ---
 
 <Base lang={lang} route={route} section={home ? 'today' : ''} type={issue ? 'article' : 'website'}
-      title={issue && !home ? fmtDate(issue.date, lang) : undefined}
-      description={e?.intro} date={issue?.publishAt} image={issue && `/cards/${issue.date}/og${zh ? '-zh' : ''}.png`} jsonld={jsonld}>
+      title={issue && !home ? (one ? one.deep.headline : fmtDate(issue.date, lang)) : undefined}
+      description={one ? one.item.takeaway : e?.intro} date={issue?.publishAt}
+      image={issue && `/cards/${issue.date}/${one ? 'deep-og' : 'og'}${zh ? '-zh' : ''}.png`} jsonld={jsonld}>
   {!issue || !e ? (
     <section class="wrap empty"><h1>Gaiya Daily</h1><p class="lede">{s.empty}</p><Subscribe lang={lang} /></section>
   ) : (
@@ -38,14 +41,41 @@ const jsonld = issue && {
           <span aria-hidden="true">/</span>
           <time datetime={issue.date}>{fmtDate(issue.date, lang)}</time>
         </p>
-        <h1>{zh ? '今天值得知道的 AI 新闻' : 'What changed in AI today'}</h1>
-        <p class="lede">{e.intro}</p>
-        <ol class="toc">
-          {e.items.map((it) => <li><a href={`#n${it.n}`}>{it.headline}</a></li>)}
-        </ol>
+        {one ? (
+          <Fragment>
+            <h1>{one.deep.headline}</h1>
+            <p class="lede">{one.item.takeaway}</p>
+          </Fragment>
+        ) : (
+          <Fragment>
+            <h1>{zh ? '今天值得知道的 AI 新闻' : 'What changed in AI today'}</h1>
+            <p class="lede">{e.intro}</p>
+            <ol class="toc">
+              {e.items.map((it) => <li><a href={`#n${it.n}`}>{it.headline}</a></li>)}
+            </ol>
+          </Fragment>
+        )}
       </header>
 
-      {e.items.map((it) => (
+      {one && (
+        <section class="solo">
+          <div class="prose" set:html={md(one.deep.body)} />
+          {one.item.note && (
+            <aside class="note">
+              <p class="eyebrow">{s.makerNote}</p>
+              <p>{one.item.note}</p>
+            </aside>
+          )}
+          <p class="sources">
+            <span class="eyebrow">{s.sources}</span>
+            {one.item.sources.map((src) => (
+              <a href={src.url} rel="noopener">{src.site}</a>
+            ))}
+          </p>
+        </section>
+      )}
+
+      {!one && e.items.map((it) => (
         <section class="item" id={`n${it.n}`}>
           <p class="eyebrow num">{String(it.n).padStart(2, '0')} · {it.category}</p>
           <h2>{it.headline}</h2>
@@ -90,7 +120,7 @@ const jsonld = issue && {
               <li>
                 <a href={path(lang, `/${i.date}/`)}>
                   <time datetime={i.date}>{fmtDate(i.date, lang)}</time>
-                  <span>{i[lang].items.map((x) => x.headline).slice(0, 2).join(' · ')}</span>
+                  <span>{solo(i, lang) ? lead(i, lang) : i[lang].items.map((x) => x.headline).slice(0, 2).join(' · ')}</span>
                 </a>
               </li>
             ))}
@@ -114,6 +144,9 @@ const jsonld = issue && {
   .toc a { text-decoration: none; }
   .toc a:hover { color: var(--accent); }
 
+  .solo { padding-top: 2rem; }
+  /* 页头已经有一条分隔线,正文第一个小标题不再画一条 */
+  .solo :global(.prose > h2:first-child) { border-top: 0; margin-top: 0; padding-top: 0; }
   .item { padding-block: 2.4rem; border-bottom: 1px solid var(--line-soft); scroll-margin-top: 4.5rem; }
   .num { color: var(--accent); margin-bottom: 0.55rem; }
   .takeaway {
