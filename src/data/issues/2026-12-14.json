@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-14",
+  "publishAt": "2026-12-15T12:00:00Z",
+  "en": {
+    "intro": "OpenAI's Skydive lets ChatGPT see your Mac screen and operate it in real time. Also today: a free plugin that says it cuts a coding assistant's memory use by 99%, new DeepSeek model files, HeyGen's open-source video editor, and an AI that runs real attacks on your own web app.",
+    "items": [
+      {
+        "n": 1,
+        "headline": "OpenAI's Skydive lets ChatGPT run your Mac live",
+        "takeaway": "Building Mac automation? Work out what your app does that a general ChatGPT agent can't.",
+        "body": "OpenAI says using up a week of tokens on Skydive would take about five hours. Tokens are the units AI companies meter your usage in, a bit like minutes on an old phone plan. That figure is for a Pro 100 or Business Premium plan.\n\nSkydive is a new way to run ChatGPT on your Mac. You talk or type, and it clicks, types and moves around apps for you. The older computer use took screenshots and worked through them one at a time. Skydive watches a live video of your screen instead. OpenAI's figure is 17 times faster, though the test behind that number isn't specified.\n\nIn a press demo it wrote an email, played a video game and filled a shopping cart. It couldn't pay without the user's approval. Move the mouse and you take over. Press escape twice and it stops. OpenAI says the video and audio aren't stored or used for training, according to The Deep View.\n\nIt lives in the ChatGPT desktop app for macOS. The Deep View says Pro users outside the European Economic Area, Switzerland and the UK get it, plus Business Premium users everywhere. Axios describes it without the regional split, so check your own account. You can't pick the model. It runs on GPT-6.1 Terra, which OpenAI calls its mid-tier one.\n\nIf you sell a Mac automation tool or an assistant feature, a general agent that can drive any app now sits in the window your customers already have open. Today, write down what your product does that a roaming agent can't. Your own data, one task done reliably, a price that doesn't eat an allowance. I'd treat that list as your real product.",
+        "note": null,
+        "category": "Tools",
+        "card": "/cards/2026-12-14/1.png",
+        "sources": [
+          {
+            "title": "An interview with Sam Altman, who likens controlling a Mac by voice at human speed through Skydive to the shift from mouse and keyboard to multitouch (Bloomberg)",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-14/openai-s-skydive-will-let-users-control-computers-by-voice-at-human-speed?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NzI3NTE1MiwiZXhwIjoxNzk3ODc5OTUyLCJhcnRpY2xlSWQiOiJUUFdNOEpOM04wOTQwMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.TLHhvgBLgmY1SnrG_gkrFz8QJump3zVARnoy0CG411Q",
+            "site": "bloomberg.com"
+          },
+          {
+            "title": "An interview with Sam Altman, who likens controlling a Mac by voice at human speed through Skydive to the shift from mouse and keyboard to multitouch (Bloomberg)",
+            "url": "https://www.techmeme.com/261214/p46#a261214p46",
+            "site": "techmeme.com"
+          },
+          {
+            "title": "OpenAI says Skydive uses a live video feed to inform its actions and is built on top of GPT-6.1 Terra (Nat Rubio-Licht/The Deep View)",
+            "url": "https://www.thedeepview.com/articles/openai-s-skydive-shifts-how-we-interact-with-ai",
+            "site": "thedeepview.com"
+          },
+          {
+            "title": "OpenAI says Skydive uses a live video feed to inform its actions and is built on top of GPT-6.1 Terra (Nat Rubio-Licht/The Deep View)",
+            "url": "https://www.techmeme.com/261214/p45#a261214p45",
+            "site": "techmeme.com"
+          },
+          {
+            "title": "OpenAI launches Skydive, a ChatGPT computer use tool driven by voice or text that it says responds 17x faster than before, for Pro and Business Premium on macOS (Ina Fried/Axios)",
+            "url": "https://www.axios.com/2026/12/14/openai-skydive-speech-computing",
+            "site": "axios.com"
+          },
+          {
+            "title": "OpenAI launches Skydive, a ChatGPT computer use tool driven by voice or text that it says responds 17x faster than before, for Pro and Business Premium on macOS (Ina Fried/Axios)",
+            "url": "https://www.techmeme.com/261214/p44#a261214p44",
+            "site": "techmeme.com"
+          },
+          {
+            "title": "Meet Skydive",
+            "url": "https://openai.com/index/meet-skydive",
+            "site": "openai.com"
+          },
+          {
+            "title": "OpenAI claims ChatGPT will use your computer faster than you can with Skydive",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use",
+            "site": "theverge.com"
+          },
+          {
+            "title": "OpenAI’s Skydive offers high-speed voice-controlled computer use",
+            "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
+            "site": "techcrunch.com"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "OpenAI's Skydive lets ChatGPT run your Mac live",
+      "body": "## What OpenAI shipped\n\nSkydive is an interface inside the ChatGPT desktop app for macOS. You speak or type a request, and it operates the computer: it clicks, types and navigates between apps. You can steer it while it works, give feedback and change direction mid-task.\n\nThe technical difference is how it sees. Earlier computer use from OpenAI took a screenshot, thought about it, acted, then took another. Skydive works from a live video feed of the screen. Think of the gap between someone reading a series of photos of your desk and someone standing next to you watching. OpenAI's headline number is 17 times faster than the existing approach. A higher tier called Fastest, for ChatGPT Pro 500 users, is described as 26 times faster. Neither number comes with a named benchmark, and the price of the Fastest plan isn't given either. I'd read both as marketing until someone measures them.\n\nIt runs on GPT-6.1 Terra, which OpenAI calls its mid-tier model, and OpenAI has no plans to let users choose a different one. Bloomberg reports that Sam Altman compares voice control at human speed to the move from mouse and keyboard to multitouch, the pinch-and-swipe touchscreen. That's a big claim from the person selling it.\n\nThe safety design is cautious. Guardrails (safety filters) run ahead of Skydive to block unsafe responses and flag worries for a second model to check. OpenAI describes them as conservative, flagging anything that looks remotely risky. In the press demo it wrote an email, played a video game and filled a shopping cart, but couldn't complete a purchase without the user's approval. You can take back control by moving the mouse, and stop it by pressing escape twice or hitting the on-screen stop button. OpenAI says the video and audio feeds are not stored or used for training.\n\n## Who gets it, and what it costs\n\nAccording to The Deep View, Skydive is available to all Pro users outside the European Economic Area, Switzerland and the UK, and to all Business Premium users worldwide. Axios describes it as available to Pro and Business Premium on macOS and doesn't mention the regional split. Those two accounts don't match, so check your own account before planning around it. Nothing in the reporting says whether Windows or other platforms are coming.\n\nSkydive draws on your existing ChatGPT and Codex limits and warns you when you reach a certain token amount (tokens are how AI companies count usage). OpenAI itself said that spending the whole weekly allowance of a Pro 100 or Business Premium plan would take just five hours of Skydive use a week.\n\nThe Deep View's own view is that cost may hold adoption back. Skydive is token hungry, and that could be a hard sell while the price of AI keeps falling. I think that's fair. A tool that works fast but burns through a plan in an afternoon is one you reach for on purpose. You won't leave it running.\n\nOn the same day, OpenAI also finished merging ChatGPT and Work into one interface. How the two announcements connect isn't clear, but it fits a company trying to make one window the place where everything happens.\n\n## Where this leaves a small Mac product\n\nIf you build Mac automation or an assistant feature, the competitor is no longer a separate app your customer has to find. It's a mode in a window many of them already have open, and it can use any app on the machine, including yours.\n\nThat's worth a calm look. From what's been reported, a general agent has real weaknesses. It's expensive per hour of use. It can't pick a model for you. Its guardrails are tuned to be careful, which means it may stop and ask when your customer wants a task simply done. And it knows nothing about your product's specific job unless the user explains it every time.\n\nTo test your own position, write down the three things your product does for a customer. Next to each, ask whether a general agent watching the screen could do it just as well, and at what cost per run. If the answer to the first is yes and the second is cheap, you have a problem to think about. If your value is a task done the same reliable way every time, data the agent can't reach, or a flat price that doesn't depend on a token meter, you're in better shape.\n\nSome of your users may be on plans where Skydive isn't available. Anyone on a Pro plan in the European Economic Area, Switzerland or the UK is outside it for now, according to The Deep View. That gap is probably temporary.\n\nThere's no price for the top tier, no named speed test, no word on other platforms, and the eligibility details conflict between sources. I'd wait for OpenAI's pricing and plan pages before changing any roadmap. In the meantime, the list of what your product does that a roaming agent can't is a cheap thing to write, and you'll want it either way."
+    }
+  },
+  "zh": {
+    "intro": "OpenAI 的 Skydive 能让 ChatGPT 实时看着你的 Mac 屏幕，还能替你操作。今天另外四条：一个号称让 AI 编程助手“记忆”用量降 99% 的免费插件、DeepSeek 放出的新模型文件、HeyGen 开源的视频剪辑工具，还有一个会对你的网站真刀真枪发起攻击的 AI。",
+    "items": [
+      {
+        "n": 1,
+        "headline": "Skydive 让 ChatGPT 盯着屏幕操作 Mac",
+        "takeaway": "做 Mac 自动化的，先想清楚你的产品有什么是通用 ChatGPT 助手做不了的。",
+        "body": "OpenAI 给 ChatGPT 的 Mac 版加了个新功能，叫 Skydive。你说话或打字，它替你在 Mac 上点鼠标、敲键盘、在各个应用之间跳转。\n\n老的电脑操作功能是截一张屏，想一想，动一下，再截下一张。Skydive 改成直接看屏幕的实时视频，像有人站在你旁边看着，老办法更像翻一叠照片。报道说它比老功能快 17 倍，没说这个数字是拿什么测的。\n\n发布会演示里，它写了封邮件，玩了个游戏，把购物车装满了。付款这一步必须你点头。你一动鼠标就能接管回来，按两下 Esc 或点屏幕上的停止按钮，它就停。OpenAI 说视频和音频不存储，也不用来训练。\n\nOpenAI 说，Pro 100 或 Business Premium 套餐一周的额度，只够 Skydive 用 5 个小时。额度按 token 算，AI 公司拿它计量用量，有点像老式手机套餐里的通话分钟数。\n\n谁能用：The Deep View 说，欧洲经济区、瑞士、英国以外的 Pro 用户，加上全球的 Business Premium 用户。Axios 没提地区限制，两边对不上，以你自己的账号为准。模型不能选，用的是 GPT-6.1 Terra，OpenAI 说它是中档模型。\n\n如果你做 Mac 自动化或助手类产品，一个能在 Mac 上点击、打字、跳转的通用助手，现在就在你客户本来开着的窗口里。今天可以列张单子：你的产品有哪些事，通用助手做不了。比如只有你有的数据，一件事每次都做对，价格不吃额度。我会把这张单子当成产品本身来看。",
+        "note": null,
+        "category": "工具",
+        "card": "/cards/2026-12-14/1.png",
+        "sources": [
+          {
+            "title": "An interview with Sam Altman, who likens controlling a Mac by voice at human speed through Skydive to the shift from mouse and keyboard to multitouch (Bloomberg)",
+            "url": "https://www.bloomberg.com/news/articles/2026-12-14/openai-s-skydive-will-let-users-control-computers-by-voice-at-human-speed?accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzb3VyY2UiOiJTdWJzY3JpYmVyR2lmdGVkQXJ0aWNsZSIsImlhdCI6MTc5NzI3NTE1MiwiZXhwIjoxNzk3ODc5OTUyLCJhcnRpY2xlSWQiOiJUUFdNOEpOM04wOTQwMCIsImJjb25uZWN0SWQiOiJDNEVEQ0FFMUZBMDU0MEJFQTI0QTlGMjExQzFFOTA4MCJ9.TLHhvgBLgmY1SnrG_gkrFz8QJump3zVARnoy0CG411Q",
+            "site": "bloomberg.com"
+          },
+          {
+            "title": "An interview with Sam Altman, who likens controlling a Mac by voice at human speed through Skydive to the shift from mouse and keyboard to multitouch (Bloomberg)",
+            "url": "https://www.techmeme.com/261214/p46#a261214p46",
+            "site": "techmeme.com"
+          },
+          {
+            "title": "OpenAI says Skydive uses a live video feed to inform its actions and is built on top of GPT-6.1 Terra (Nat Rubio-Licht/The Deep View)",
+            "url": "https://www.thedeepview.com/articles/openai-s-skydive-shifts-how-we-interact-with-ai",
+            "site": "thedeepview.com"
+          },
+          {
+            "title": "OpenAI says Skydive uses a live video feed to inform its actions and is built on top of GPT-6.1 Terra (Nat Rubio-Licht/The Deep View)",
+            "url": "https://www.techmeme.com/261214/p45#a261214p45",
+            "site": "techmeme.com"
+          },
+          {
+            "title": "OpenAI launches Skydive, a ChatGPT computer use tool driven by voice or text that it says responds 17x faster than before, for Pro and Business Premium on macOS (Ina Fried/Axios)",
+            "url": "https://www.axios.com/2026/12/14/openai-skydive-speech-computing",
+            "site": "axios.com"
+          },
+          {
+            "title": "OpenAI launches Skydive, a ChatGPT computer use tool driven by voice or text that it says responds 17x faster than before, for Pro and Business Premium on macOS (Ina Fried/Axios)",
+            "url": "https://www.techmeme.com/261214/p44#a261214p44",
+            "site": "techmeme.com"
+          },
+          {
+            "title": "Meet Skydive",
+            "url": "https://openai.com/index/meet-skydive",
+            "site": "openai.com"
+          },
+          {
+            "title": "OpenAI claims ChatGPT will use your computer faster than you can with Skydive",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1055846/openai-skydive-chatgpt-computer-use",
+            "site": "theverge.com"
+          },
+          {
+            "title": "OpenAI’s Skydive offers high-speed voice-controlled computer use",
+            "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
+            "site": "techcrunch.com"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "Skydive 让 ChatGPT 盯着屏幕操作 Mac",
+      "body": "## OpenAI 发了什么\n\nSkydive 是 ChatGPT 桌面版（macOS）里的一个操作界面。你说一句话或打一行字，它就去操作电脑：点击、输入、在各个应用之间跳转。它干活的时候你还能插嘴，给反馈，中途改方向。\n\n技术上的不同在于它怎么看屏幕。OpenAI 之前的电脑操作功能，是截一张图，想一想，动一下，再截下一张。Skydive 直接看屏幕的实时视频。区别有点像：一个人拿着一叠你桌面的照片猜，另一个人站在你旁边看着。OpenAI 给的数字是比老办法快 17 倍。ChatGPT Pro 500 用户还有个更高的档位，叫 Fastest，说是快 26 倍。这两个数字都没说用什么测试得出，Fastest 的价格也没公布。在有人实测之前，我会把它们当宣传看。\n\n它跑在 GPT-6.1 Terra 上，OpenAI 说这是自家的中档模型，也没打算让用户换别的。Bloomberg 报道了对 Sam Altman 的采访，他把用声音以人的速度控制 Mac，比作从鼠标键盘转向多点触控。这话出自卖产品的人之口，分量自己掂量。\n\n安全上设计得很谨慎。OpenAI 在 Skydive 前面加了一层安全过滤，先拦住不安全的回应，有疑虑就交给第二个模型复查。OpenAI 自己形容这些过滤偏保守，只要看起来有一点风险就会标出来。新闻发布会的演示里，它写了封邮件，玩了个游戏，把购物车装满了，但没有你的同意，它不能完成购买。你一动鼠标就能拿回控制权，按两下 Esc 或点屏幕上的停止按钮，它就停下。OpenAI 还说，视频和音频不会被存储，也不会用来训练。\n\n## 谁能用，要花多少\n\nThe Deep View 说，欧洲经济区、瑞士和英国以外的所有 Pro 用户，以及全球所有 Business Premium 用户都能用。Axios 说的是 Pro 和 Business Premium 用户在 macOS 上可用，没提地区限制。两边对不上，规划之前先看自己的账号。Windows 或其他平台会不会有，目前的报道里没提。\n\nSkydive 吃的是你已有的 ChatGPT 和 Codex 额度，用到一定的 token 量会提醒你。token 是 AI 公司计量用量的单位。OpenAI 自己说，把 Pro 100 或 Business Premium 套餐一周的全部额度花在 Skydive 上，每周只要 5 个小时就用完了。\n\nThe Deep View 的看法是，成本可能拖慢普及。Skydive 太费 token，而 AI 的价格正在往下走，这时候不太好卖。我觉得有道理。一个干活快、但 5 个小时就能烧光一周额度的工具，你会专门拿来办事，不会让它一直开着。\n\n同一天，OpenAI 还把 ChatGPT 和 Work 合并成了一个界面。这两件事怎么关联，报道没说清楚，但看起来像是一家公司想让一个窗口变成所有事情发生的地方。\n\n## 小 Mac 产品怎么办\n\n如果你做 Mac 自动化或者助手类功能，对手不再是客户得另外去找的一个 App。它是一个很多人本来就开着的窗口里的一个模式，而且能在 Mac 上点击、输入、在应用之间跳转，干的活可能跟你的产品重叠。\n\n冷静看一下。按目前报道，通用助手有几处明显的短板。按用时算很贵。模型不能选。安全过滤调得偏谨慎，客户只想把事办完的时候，它可能停下来问一句。而且它不了解你的产品具体要干什么，除非用户每次都解释一遍。\n\n检验自己的位置，可以这么做：写下你的产品替客户做的三件事。每一件旁边问两个问题：一个盯着屏幕的通用助手能不能做得一样好，每跑一次要花多少钱。如果第一个问题答案是能，第二个答案是很便宜，你就有麻烦要想了。如果你的价值在于每次都用同一种可靠的方式把事做完，或者掌握着助手碰不到的数据，或者是不看 token 表的固定价格，你的处境要好一些。\n\n你的一部分用户可能所在的套餐用不了 Skydive。按 The Deep View 的说法，欧洲经济区、瑞士和英国的 Pro 用户目前被排除在外。\n\n顶档套餐没有价格，没有说明测速用的是什么，其他平台没有消息，不同来源对谁能用的说法还冲突。在改任何路线图之前，我会先等 OpenAI 的价格页和套餐页。这段时间里，列出你的产品有哪些事是到处乱跑的助手做不了的，成本很低，不管后面怎么走，你都用得上。"
+    }
+  },
+  "lab": []
+}
