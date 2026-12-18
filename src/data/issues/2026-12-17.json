@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-17",
+  "publishAt": "2026-12-18T12:00:00Z",
+  "en": {
+    "intro": "Google suspended an entire Google Cloud project, the container that holds an app's servers and data, over a suspected violation of Gemini's terms. Today's issue starts there, because anyone who builds on a single cloud project has a reason to read it.",
+    "items": [
+      {
+        "n": 1,
+        "headline": "One Google flag froze a whole cloud project",
+        "takeaway": "Keep a copy of your data and logins outside your main cloud provider.",
+        "body": "The email arrived at 1:57 on a Monday night, 14 December. Subject line: \"Immediate Action required.\" Google said it suspected a two-person company in Riga of using Gemini, its AI model, in a way that broke the rules. The project was suspended.\n\nThe company's own blog post says the suspension covered far more than Gemini. Their project on Google Cloud (Google's rented servers and storage) went dark. The database, customer logins, website hosting and the vault holding their passwords and keys all failed together. The company builds voice agents that answer phone calls for garages and parking lots in the Baltics and open gates for drivers. So real gates were affected.\n\nWhat saved them was a second cloud, Microsoft's Azure, which already carried some of the call traffic. The founder rebuilt the software behind the service there and switched the phone line over at 08:12. The first real visitor call was handled at 09:02. Customer logins couldn't be exported, so they were replaced with a 6-digit code sent by email. Months of call history stayed locked inside the suspended project.\n\nThe founder says Google restored the project that evening, after a Google employee replied roughly two hours after the post hit Hacker News (a tech discussion site). Google hasn't said what triggered the flag, and the founder doesn't know either. The post also says some services still didn't work.\n\nI'd spend ten minutes today finding out where the only copy of your customer list lives. If the answer is \"inside one provider's account,\" that's the thing to fix first.",
+        "note": null,
+        "category": "Platforms",
+        "card": "/cards/2026-12-17/1.png",
+        "sources": [
+          {
+            "title": "Google suspended our whole GCP project on a suspected Gemini terms violation",
+            "url": "https://canarics.com/blog/google-suspended-our-gcp-project",
+            "site": "canarics.com"
+          },
+          {
+            "title": "Google suspended our whole GCP project on a suspected Gemini terms violation",
+            "url": "https://news.ycombinator.com/item?id=50938539",
+            "site": "Hacker News"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "One Google flag froze a whole cloud project",
+      "body": "## What actually broke\n\nThe story comes from one place: a blog post by the founder of a two-person company in Riga. There's no statement from Google beyond the email the founder quotes, so treat the details as one affected party's account.\n\nThe email arrived on Monday, 14 December, at 1:57 at night. It told the company that Google had spotted its project using Gemini in a way Google suspects breaks the cloud terms, specifically section 17, which covers use restrictions for AI services. The project was suspended. The email offered an appeal where you describe what you use Gemini for.\n\nThe detail that matters most is the size of the blast. A flag about one AI product took out the entire project. The database, the customer login service, website hosting, file storage, scheduled jobs and the vault for secrets (passwords and keys) all started failing. If you've pictured an AI-policy problem as something that just cuts off your AI features, this is a different shape of risk.\n\nThe company builds voice agents that answer calls for garages and parking lots and open gates for drivers. When the project froze, drivers at real gates were affected.\n\n## What helped and what didn't\n\nThe founder had turned on a database feature that lets you roll back to an earlier moment. It didn't help, because the database itself was unreachable. A backup that lives inside the account you've lost is a backup you can't reach. Some passwords and keys existed only in the vault, which was also locked.\n\nWhat did help was a second cloud. Microsoft's Azure was already carrying part of the agents' traffic through a voice model every day. It wasn't a ready-to-go standby, since the main traffic and the database were on Google, but it was a live account with real use. The agents' settings had also been exported into the company's code repository (the place where a team stores its code).\n\nFrom there it was improvisation. The founder built the software behind the service in Azure, started it, and switched the phone carrier's connection over at 08:12. They ran the database software inside a container (a self-contained package for running software) and saved a snapshot to storage every 60 seconds. The gate access lists were rebuilt from a client's Excel file and from one-off scripts (small throwaway programs for loading data) found in old AI coding assistant session logs. The founder says the counts matched the old records. The first real visitor call was handled at 09:02, and the website and API (the way other software talks to theirs) were back on the company's own web address at 10:20. By evening, phones, website, dashboard and invoicing worked.\n\nThe losses were real. Customer logins couldn't be exported, so the founder swapped them for a 6-digit code sent by email and moved the dashboard behind the company's own API. Months of call history, analysis, contacts and calendar connection data stayed inside the suspended project. The founder says nothing leaked.\n\nThere's a small timing wrinkle. The post says calls were back 72 minutes after the founder woke up, which fits the 08:12 switch, while the first visitor call is logged at 09:02. Those are probably two different milestones, but the post doesn't spell it out.\n\n## What nobody knows yet\n\nThe founder doesn't know what triggered the flag. One guess is a Santa page launched in November, where an AI Santa calls children back, which went silent ten days before Christmas. The founder notes that section 17 says nothing about children. The founder reads section 17 as a ban on using Google's AI tools, or what they produce, to build a rival AI product or model, and also a ban on taking the tools apart to see how they work (reverse engineering). That's the founder's own summary of the terms, so read the actual text yourself if you build on Gemini.\n\nThe status is also fuzzy. The body of the post says the appeal was sent Monday with no answer so far, and that some services still didn't work, with login named as one. An update says a Google employee wrote about two hours after the Hacker News post (Hacker News is a tech discussion site) and the project was restored that evening. The post doesn't say whether everything is back, or whether the locked call history was recovered.\n\nCommenters split. Some argue that automated shutdowns of a working business should need a human to look first, and that law should force providers to let you download your data after a termination. Several shared similar stories, including one where an unrelated job tripped a crypto-mining flag and took down the live service, email and DNS (the system that points a web address to a server). Others say the architecture was the problem: one provider for everything, deep reliance on Firebase, Google's toolkit for building apps. Both camps have a point. The first is a fair complaint about how big providers behave. The second is the part a small team can actually change.\n\nThe founder's own plan is a decent checklist: move the database to Postgres (a common open-source database) with hourly snapshots, copy backups to a local machine, and build a third lane for speech-to-speech (AI that takes in speech and talks back). I'd add one more test. Write down which of your logins, keys and customer records exist in only one place, then check whether you could get at them if that account went dark at 2 a.m. The founder's story suggests that the day you find out is a bad day to start."
+    }
+  },
+  "zh": {
+    "intro": "Google 怀疑某个 GCP 项目违反了 Gemini 的使用条款，然后把整个项目停掉了。GCP 是 Google 的云服务，项目就是装着 App 后台和数据的那个盒子，所以今天先说这条。",
+    "items": [
+      {
+        "n": 1,
+        "headline": "一条 Gemini 违规怀疑，冻住了整个云项目",
+        "takeaway": "客户数据、登录和密钥，至少要有一份放在主云服务商之外。",
+        "body": "12 月 14 日周一，凌晨 1 点 57 分，里加一家两个人的小公司收到 Google 的邮件，标题是 “Immediate Action required”。大意是：我们怀疑你们使用 Gemini（Google 的 AI 模型）的方式违反了条款，项目已暂停。\n\n停的不只是 Gemini。公司在 Google Cloud（Google 出租的服务器和存储）上的整个项目一起断了：数据库、用户登录、网站托管、存密码和密钥的保险库，全部报错。这家公司做电话语音助手，替波罗的海一带的车库和停车场接电话，给司机开闸。闸门是真的，司机也是真的。\n\n救场的是另一家云，微软的 Azure。它本来就在分担一部分通话流量。创始人在上面把后端重新搭了一遍，早上 8 点 12 分把电话入口切过去，9 点 02 分，第一个真实访客的来电被接住了。用户登录导不出来，只好改成邮件发 6 位验证码。几个月的通话记录，还锁在被停的项目里。\n\n作者说，他把帖子发到 Hacker News（一个技术讨论站）大约两小时后，有 Google 员工回复，项目当晚恢复。到底是什么触发了封停，Google 没说，作者自己也不知道。文章里还提到，有些服务当时仍然不能用。\n\n今天花十分钟查一件事：你客户名单的唯一一份副本放在哪。如果答案是“在某个云服务商的账号里”，先改这个。",
+        "note": null,
+        "category": "平台",
+        "card": "/cards/2026-12-17/1.png",
+        "sources": [
+          {
+            "title": "Google suspended our whole GCP project on a suspected Gemini terms violation",
+            "url": "https://canarics.com/blog/google-suspended-our-gcp-project",
+            "site": "canarics.com"
+          },
+          {
+            "title": "Google suspended our whole GCP project on a suspected Gemini terms violation",
+            "url": "https://news.ycombinator.com/item?id=50938539",
+            "site": "Hacker News"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "一条 Gemini 违规怀疑，冻住了整个云项目",
+      "body": "## 邮件来了，停掉的不只是 AI\n\n这件事只有一个出处：里加一家两人公司的创始人写的博客。除了他引用的那封邮件，没有 Google 的任何说法，所以下面都是受害一方的讲述。\n\n邮件是 12 月 14 日周一凌晨 1 点 57 分到的，标题以 “Immediate Action required” 开头。内容是，Google 检测到这个项目使用 Gemini 的方式涉嫌违反 Google Cloud 的专项条款，具体是第 17 条，也就是 AI 和机器学习服务的使用限制，项目已暂停。邮件给了一个申诉入口，让你说明产品是怎么用 Gemini 的。\n\n最要紧的是波及范围。一个关于 AI 产品的怀疑，停掉的是整个项目。云上的计算服务、数据库、用户登录、网站托管、文件存储、定时任务、存密码和密钥的保险库，全都开始报“账号已暂停”。如果你以为 AI 条款出问题，最多是 AI 功能用不了，这里的情形不一样：你把鸡蛋放在了同一个篮子里，篮子被整个收走。\n\n这家公司做的是语音助手，替波罗的海一带的车库和停车场接电话，给司机开闸。项目一冻，真实的闸门前就有人进不去。\n\n## 一夜之间怎么搬的\n\n创始人开了数据库的“时间点恢复”功能，能回滚到某个旧时刻。这次用不上，因为数据库本身连不上。备份放在被停的账号里，就等于够不着的备份。有些密钥只存在那个保险库里，同样被锁。\n\n有用的是第二朵云。微软的 Azure 本来就每天承担一部分通话流量，通过那边的语音模型处理。它不是一个随时能顶上的热备，主流量和数据库都在 Google，但至少是个有真实使用记录的账号。另外，各个语音助手的配置之前已经导出成文本，存进了代码仓库（团队存代码的地方）。\n\n接下来靠临场发挥。创始人在 Azure 的镜像仓库（存放打包好的程序的地方）里构建后端程序，启动，08:12 把电话运营商的来电通知地址切了过去。数据库用的是 Google 数据库的模拟器，装在容器（一个打包好的运行环境）里直接上生产，每 60 秒往存储里做一次快照。各个闸门的准入名单，是用客户发来的 Excel，加上从旧的 AI 编程助手会话记录里翻出来的一次性导入脚本（用完就扔的小程序）重建的。作者说，条数和旧记录对得上。\n\n09:02，第一个真实访客在客户的闸门前打来电话，被语音助手接住。10:20，网站和 API（别的软件跟他们系统对话的入口）回到了公司自己的域名上。到晚上，电话、网站、后台和开票都能用了。\n\n损失也是真的。Firebase Auth 导不出来，用户登录就丢了，作者改成给邮箱发 6 位验证码，并把后台直接读数据库的部分挪到了自己的 API 后面。几个月的通话记录、分析结果、联系人和日历对接数据，仍然锁在被停的项目里。作者说没有泄露。\n\n时间上有个小疙瘩。文中说起床后 72 分钟电话恢复，对得上 08:12 的切换，而第一个访客来电记在 09:02。多半是两个不同的节点，但作者没点明。\n\n## 没人知道的部分\n\n创始人不知道触发原因。他的一个猜测是 11 月上线的圣诞老人页面：AI 圣诞老人给小朋友回电话，圣诞节前十天突然没了动静。他自己也指出，第 17 条里没有一个字提到儿童。他对第 17 条的理解是：不许用 Google 的 AI 服务或它的输出去做竞争产品或模型，也不许反向工程（拆开来研究它怎么运作）。这是他自己的转述，不是 Google 的原话。要在 Gemini 上做产品，最好自己去读一遍原文。\n\n状态也有点乱。正文写的是周一发了申诉，至今没回复，有些服务还是不能用，登录就是例子。文末的更新说，帖子发到 Hacker News 约两小时后，有 Google 员工留言，项目当晚恢复。后来是不是全好了，被锁的通话记录有没有找回，作者没说。\n\n评论区分成几派。一派认为，自动化封停一个正常运转的生意，应该先有人工看过。有人觉得法律该管管大云厂商，至少要保证被终止后还能下载自己的数据。还有几个人讲了类似的经历，比如一个毫不相干的任务被判成挖矿，结果线上服务、邮件和 DNS（把网址指向服务器的系统）一起被停。另一派则说问题在架构：什么都放一家，又深度依赖 Firebase（Google 的应用开发工具包）。两边都有道理。前一条是对大厂做法的合理抱怨，后一条才是小团队自己能动手改的。\n\n创始人自己的计划可以当清单：数据库迁到 Postgres（一种常用的开源数据库），每小时做快照；备份拷一份到本地电脑；再给语音到语音（AI 直接听话、直接说话）搭第三条通路。我会再加一项测试：把只存在一处的登录、密钥和客户记录列出来，然后问自己，账号半夜两点被冻，这些还拿不拿得到。"
+    }
+  },
+  "lab": []
+}
