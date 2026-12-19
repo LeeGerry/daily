@@ -1,0 +1,87 @@
+{
+  "date": "2026-12-18",
+  "publishAt": "2026-12-19T12:00:00Z",
+  "en": {
+    "intro": "GPT-Live-1.2 puts full-duplex video into ChatGPT and the OpenAI API, which means both sides can talk at once, like a phone call instead of a walkie-talkie. The API part is the bit for makers, since that's what lets you build it into your own app.",
+    "items": [
+      {
+        "n": 1,
+        "headline": "OpenAI's GPT-Live-1.2 can watch and talk at once",
+        "takeaway": "Live video is in the OpenAI API now. Prototype camera-aware features, but check pricing first.",
+        "body": "OpenAI's new voice model, GPT-Live-1.2, can listen, talk and watch live video all at once. The technical word is full-duplex. Think of a phone call, where both people can speak at the same time, versus a walkie-talkie where you take turns. The earlier GPT-Live-1 did this for audio only. This version adds video.\n\nIn ChatGPT, it's now the default voice model for Plus, Pro, Business and Enterprise. Those plans get live video and screen sharing on iOS and Android. Free and Go users get a variant called Quip. OpenAI's announcement lists video only for the paid plans. The camera only runs when you switch live video on.\n\nThe model is also in the OpenAI API, the way developers plug OpenAI's models into their own apps. Full-duplex video is included. There are 10 new API voices, 40 in total, and a new setting that controls how quickly the model jumps in to answer. A patient listener and an eager one are different products, so that's useful.\n\nOpenAI says the model beat or tied every other model it tested on 4 of 5 video benchmarks (standard tests). Those are OpenAI's own numbers, and the scores aren't in the announcement text.\n\nIf you have an idea where someone shows your app a thing (a product, a broken part, a screen) and talks about it, this is worth a weekend prototype. The announcement doesn't mention API pricing or rate limits, so check those before you plan anything around it.",
+        "note": null,
+        "category": "Models",
+        "card": "/cards/2026-12-18/1.png",
+        "sources": [
+          {
+            "title": "GPT‑Live‑1.2 with full-duplex video",
+            "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+            "site": "openai.com"
+          },
+          {
+            "title": "GPT‑Live‑1.2 with full-duplex video",
+            "url": "https://news.ycombinator.com/item?id=50953208",
+            "site": "Hacker News"
+          },
+          {
+            "title": "Introducing GPT-Live-1.2 with full-duplex video",
+            "url": "https://openai.com/index/introducing-gpt-live-1-2",
+            "site": "openai.com"
+          },
+          {
+            "title": "OpenAI adds live video chat to ChatGPT",
+            "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+            "site": "techcrunch.com"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "OpenAI's GPT-Live-1.2 can watch and talk at once",
+      "body": "## What actually shipped\n\nOpenAI describes GPT-Live-1.2 as its smartest and most natural-sounding voice model so far. The headline feature is native full-duplex video. Full-duplex means the model listens and speaks at the same time, the way two people on a phone call can talk over each other. GPT-Live-1 brought that to audio. Version 1.2 extends it to live video, so the model can see while it hears you and talks back.\n\nIn ChatGPT, it's the default voice model for Plus, Pro, Business and Enterprise. Those plans get live video and screen sharing on iOS and Android. To start, you open a voice conversation and tap the video icon in the top right. To share your screen, you open the plus menu during a voice conversation and pick Share screen. OpenAI says the camera is only active when you turn live video on.\n\nFree and Go users get a variant called GPT-Live-1.2 Quip as their default voice model. OpenAI says it's smarter than GPT-Live-1.1 but describes it only as more accessible, with no comparison numbers. The announcement lists video and screen sharing under the paid plans, so I wouldn't assume Quip includes them.\n\nAdvanced Voice, the older system, was retired earlier this month, and the live and screen-sharing features on mobile no longer run on it. GPT-Live-1.2 also now powers voice in Codex and calls with dot.\n\nOn languages, ChatGPT gets 15 new voices, including English with UK, India, Australia and Ireland accents, Egyptian Arabic, Mandarin Chinese, Spanish (Spain) and Turkish. That makes 41 voices across 11 languages. The API gets 10 new voices, for 40 in total.\n\n## What you could build with it\n\nThe API is where makers come in. OpenAI says GPT-Live-1.2 is available there with full-duplex video, so developers can build voice assistants that also see. That's a different kind of product from a chatbot with an upload button. The user doesn't take a photo, type a question and wait. They just show and talk.\n\nThe obvious ideas are the ones where words are a poor way to describe the problem. Think of someone holding up a broken zipper, a person stuck on a screen in your app, or a cook asking whether the onion looks done. Or a user showing your product to a support agent that can actually see it. If you sell something physical or something with a complicated interface, there's probably a version of this for you.\n\nOpenAI also added a setting that controls how quickly the model responds. That sounds minor, but it's a product decision. A language tutor should probably wait while a learner searches for a word. A quick-fire assistant should jump in. Having that dial lets you tune the feel.\n\nBe My Eyes has been testing the model to give blind and low-vision users real-time guidance about their surroundings. OpenAI's post also calls Skydive a recent example of AI helping people with limited mobility. One commenter asked whether GPT-Live powers Skydive. That isn't confirmed, so treat it as a guess.\n\nCommenters had mixed reactions. One said the model keeps watching and reports changes without being asked, and can count fingers held up. Another said the real edge is taking in live video quickly, not the software wrapped around it. A third recalled that after an earlier release, voice mode couldn't analyze an arbitrary sound effect that the same model could handle through a direct audio upload. That's one person's test of an older model, but it's a reminder to try your own odd cases.\n\n## What's still unclear\n\nSeveral things you'd want before committing are missing. OpenAI's announcement text doesn't mention API pricing or rate limits. For a live video model, cost per minute could decide whether a feature is viable for a small product, so I'd wait for the pricing page before promising anything to customers.\n\nThe benchmark claims are OpenAI's own. It says the model scored higher than or tied every other model it evaluated on 4 of 5 video benchmarks (standard tests), and higher than every other model on 4 of 5 voice benchmarks. The benchmark names and scores aren't in the text, and some table entries are dashes where no comparable score exists. That's enough to say it's worth testing, but not that it's best for your use case.\n\nOpenAI also says that on complex tasks the model can hand the hard thinking to larger models, which can take a while. No delay figures are given. If your feature needs instant answers to hard questions, test that early.\n\nOn safety, OpenAI says GPT-Live-1.2 did better than GPT-Live-1.1 on most audio safety evaluations and better than Advanced Voice Mode on video safety evaluations. Quip was broadly on par with GPT-Live-1.1 Quip. OpenAI refers to a system card, which I haven't seen.\n\nFinally, OpenAI doesn't state desktop or web availability for live video, so for now it's phones. TechCrunch frames the launch as ChatGPT going up against Google's Gemini Live, and speculates about a link to OpenAI's upcoming hardware. Neither point is confirmed by OpenAI."
+    }
+  },
+  "zh": {
+    "intro": "GPT-Live-1.2 给 ChatGPT 和 OpenAI API 加上了全双工视频，意思是双方能同时说话，像打电话，不像对讲机那样轮流讲。API 里也有，自己做产品的人可以把它接进自己的 App，这是今天最该先看的一条。",
+    "items": [
+      {
+        "n": 1,
+        "headline": "GPT-Live-1.2 能一边看一边聊，API 也开了",
+        "takeaway": "带视频的语音模型已进 OpenAI API，可以先做原型。价格没公布，别急着对客户承诺。",
+        "body": "OpenAI 发了新语音模型 GPT-Live-1.2。它能一边听、一边说、一边看实时视频。行话叫全双工：像打电话，两边可以同时开口，不像对讲机得轮流说。上一代 GPT-Live-1 只在声音上做到了，这次加上了视频。\n\nChatGPT 里，Plus、Pro、Business、Enterprise 用户的默认语音模型换成了它，iOS 和 Android 上能开实时视频，也能把手机屏幕共享给它。Free 和 Go 用户默认用的是一个叫 Quip 的版本，公告里视频功能只写在付费档下面。摄像头只有你自己打开视频才会工作。\n\n开发者也能用。API 里同样有这个模型，带全双工视频。另外多了 10 个新声音，一共 40 个，还多了一个调节模型抢话快慢的设置。耐心听你说完的助手和爱抢答的助手，是两种产品，这个旋钮有用。\n\nOpenAI 说，在 5 项视频测试里，它有 4 项高于或持平所有被比较的模型。这是 OpenAI 自己的说法，具体分数公告里没给。\n\n如果你的点子是让用户拿手机对着某样东西（一件商品、一个坏掉的零件、一个看不懂的界面）边比划边问，这周末就值得做个原型。API 价格和调用限额 OpenAI 没公布，围着它排计划之前先看这一条。",
+        "note": null,
+        "category": "模型",
+        "card": "/cards/2026-12-18/1.png",
+        "sources": [
+          {
+            "title": "GPT‑Live‑1.2 with full-duplex video",
+            "url": "https://openai.com/index/introducing-gpt-live-1-2/",
+            "site": "openai.com"
+          },
+          {
+            "title": "GPT‑Live‑1.2 with full-duplex video",
+            "url": "https://news.ycombinator.com/item?id=50953208",
+            "site": "Hacker News"
+          },
+          {
+            "title": "Introducing GPT-Live-1.2 with full-duplex video",
+            "url": "https://openai.com/index/introducing-gpt-live-1-2",
+            "site": "openai.com"
+          },
+          {
+            "title": "OpenAI adds live video chat to ChatGPT",
+            "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+            "site": "techcrunch.com"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "GPT-Live-1.2 能一边看一边聊，API 也开了",
+      "body": "## 这次上线了什么\n\nOpenAI 把 GPT-Live-1.2 称作它目前最聪明、听起来最自然的语音模型。最大的变化是原生支持全双工视频。全双工就是模型能同时听和说，像两个人打电话，可以互相抢话。GPT-Live-1 把这件事做到了声音上，1.2 把它延伸到实时视频：模型听你说话的同时也在看画面，还能接着开口。\n\nChatGPT 里，Plus、Pro、Business、Enterprise 用户的默认语音模型换成了它。这几档在 iOS 和 Android 上有实时视频和屏幕共享。用法很简单：先开始一段语音对话，点右上角的视频图标。要共享屏幕，就在语音对话里点加号菜单，选「Share screen」。OpenAI 强调，摄像头只有你主动打开视频时才会工作。\n\nFree 和 Go 用户的默认语音模型是 GPT-Live-1.2 Quip。OpenAI 说它比 GPT-Live-1.1 更聪明，但对它只用了「更容易用上」这类说法，没给对比数字。视频和屏幕共享在公告里写在付费档下面，所以我不会默认 Quip 也有。\n\n另外，旧的 Advanced Voice 本月早些时候已经下线，手机上的实时和屏幕共享功能不再靠它。Codex 里的语音和 dot 的通话，现在也用 GPT-Live-1.2。\n\n语言方面，ChatGPT 新增 15 个声音，包括英语的英国、印度、澳大利亚、爱尔兰口音，埃及阿拉伯语、普通话、西班牙语（西班牙）和土耳其语。加起来 11 种语言、41 个声音。API 新增 10 个声音，共 40 个。\n\n## 能拿它做什么\n\n对做产品的人，重点在 API。OpenAI 说 GPT-Live-1.2 在 API 里可用，带全双工视频，开发者可以做会看的语音助手。这跟「聊天框加个上传按钮」是两种东西。用户不用拍照、打字、等回复，直接举起来给它看，一边说就行。\n\n最直接的点子，是那些用嘴很难描述清楚的问题：有人举着坏掉的拉链，有人卡在你 App 的某个界面上，有人问锅里的洋葱炒好了没有。或者让客服助手真的看到用户手里的产品。卖实物，或者界面复杂的产品，大概都有一个对应的版本。\n\nOpenAI 还加了一个设置，能调模型回话有多快。听着是小事，其实是产品决定。语言陪练应该等学生想词，快问快答的助手就该及时插话。有了这个旋钮，手感可以自己调。\n\nBe My Eyes 一直在测这个模型，给盲人和低视力用户提供周围环境的实时指引。OpenAI 的文章还把 Skydive 当作 AI 帮助行动不便者的近期例子。有评论问 Skydive 是不是用了 GPT-Live，这点没有被证实，只能当猜测。\n\n评论区的反应不一。有人说模型会一直盯着画面，有变化不用问就主动报，还能数出你比了几根手指。有人说真正的本事是能快速吃进实时视频，跟外面包的那层软件关系不大。还有人讲，之前某次发布后他拿一段音效去试语音模式，它分析不了，同一个模型直接上传音频却可以。这只是一个人对旧模型的测试，但提醒了一件事：自己的怪场景，要自己试。\n\n## 还没说清的\n\n做决定前想知道的几件事，目前都没有答案。OpenAI 没公布 API 的价格和调用限额。这两样会直接决定一个小产品做不做得起来。我会先等价格页出来，再对客户许诺什么。\n\n跑分是 OpenAI 自己的说法。它称在 5 项视频测试里，有 4 项高于或持平所有被评估的模型，在 5 项语音测试里有 4 项高于所有其他模型。测试叫什么、分数多少，OpenAI 没给，表格里有些格子只写了一条短横线，表示没有可比的分数。这足够说明值得试一试，不够说明它最适合你的场景。\n\nOpenAI 还说，遇到复杂任务，模型会把需要深想的部分交给更大的模型，这样可能要等一会儿。延迟数字没给。如果你的功能要对难题秒回，早点测这一项。\n\n安全方面，OpenAI 说 GPT-Live-1.2 在大多数语音安全评测上比 GPT-Live-1.1 好，在视频安全评测上比 Advanced Voice Mode 好。Quip 版本和 GPT-Live-1.1 Quip 大致持平。\n\n最后，网页版和桌面版有没有实时视频，OpenAI 没说，眼下只能认为是在手机上。TechCrunch 把这次发布看成 ChatGPT 对上 Google 的 Gemini Live，还猜测它跟 OpenAI 即将推出的硬件有关。这两点 OpenAI 都没有证实。"
+    }
+  },
+  "lab": []
+}
