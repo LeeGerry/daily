@@ -1,0 +1,107 @@
+{
+  "date": "2026-12-19",
+  "publishAt": "2026-12-20T12:00:00Z",
+  "en": {
+    "intro": "Anthropic says it's expanding its safeguards, and one plan is to stop Claude from helping with pretraining research, the first stage where a model learns from huge piles of text. If your product leans on Claude, what it will and won't help with can shift under you, so that's where today starts.",
+    "items": [
+      {
+        "n": 1,
+        "headline": "Claude's next Opus will block LLM pretraining research",
+        "takeaway": "Most apps are untouched, but check your terms if your work involves building AI models.",
+        "body": "Anthropic says its next Opus model will refuse to help with pretraining research. Pretraining is the first stage of building a large language model, the kind of AI engine behind Claude and ChatGPT. Co-founder Sam McCandlish announced it in a post on Anthropic's site. The blocks will cover training data, tokenizers (the piece that chops text into chunks a model can read), model design, optimizers and scaling, at every model size.\n\nThere's a second part. Since launching Claude Fable 5.2, Anthropic says it has adjusted how it trains its public models so they improve more slowly at this kind of research. The stated goal is to keep them from getting much better than Claude Opus 5.5 in this area.\n\nIf you build apps on Claude, you're probably fine. Anthropic says ordinary coding and machine-learning work on other kinds of models, such as fraud detection, recommendations and financial models, isn't targeted. Blocked requests fall back to an earlier Claude model, and you'll see it happen. API developers can opt in to that fallback. Anthropic also admits the blocks may catch legitimate, unrelated work and says it's working on accuracy.\n\nThe bigger point is that a vendor is now limiting its model by subject. Interconnects, an AI newsletter, reports that earlier safeguards in cryptography and biology left many researchers stuck on weaker models. Anthropic itself admits a June safeguard weakened answers without telling users.\n\nToday, read the usage terms. If your product helps people build or train AI language models, test it on a few real requests. And know which second AI provider you'd switch to.",
+        "note": null,
+        "category": "Platforms",
+        "card": "/cards/2026-12-19/1.png",
+        "sources": [
+          {
+            "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+            "url": "https://twitter.com/mark_k/status/2134189805395120497",
+            "site": "X"
+          },
+          {
+            "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+            "url": "https://news.ycombinator.com/item?id=50965083",
+            "site": "Hacker News"
+          },
+          {
+            "title": "Anthropic's plan to block Claude from LLM pretraining research presumes AI knowledge is a societal risk and that AI is closer to its endgame than it is (Nathan Lambert/Interconnects AI)",
+            "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
+            "site": "interconnects.ai"
+          },
+          {
+            "title": "Anthropic's plan to block Claude from LLM pretraining research presumes AI knowledge is a societal risk and that AI is closer to its endgame than it is (Nathan Lambert/Interconnects AI)",
+            "url": "https://www.techmeme.com/261219/p12#a261219p12",
+            "site": "techmeme.com"
+          },
+          {
+            "title": "Expanding our safeguards on AI research",
+            "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+            "site": "anthropic.com"
+          },
+          {
+            "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
+            "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+            "site": "techcrunch.com"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "Claude's next Opus will block LLM pretraining research",
+      "body": "## What Anthropic is blocking\n\nAnthropic's announcement, written by co-founder and Responsible Scaling Officer Sam McCandlish, has two parts that are easy to blur together.\n\nThe first is a block. Starting with its next Opus model, Claude will decline research on pretraining, the first stage of building a large language model (LLM). Anthropic lists what's covered: the data used for pretraining, tokenizers, model architectures, optimizers and scaling work, at all model sizes. Most reinforcement learning work (training a model by rewarding good behavior) and most kernel work (low-level code that makes models run fast on chips) won't be blocked on the next Opus. Anthropic says more blocks may come later, possibly including reinforcement learning.\n\nThe second part is quieter. Since launching Claude Fable 5.2, Anthropic says it has made targeted changes to how it trains its public models, to slow how fast each new one improves at LLM research and development. Anthropic says the changes live in the model itself and limit what Claude knows. That means they apply to everyone, including people who never ask about pretraining. Anthropic says its internal research models don't have these limits.\n\nThe stated target is to keep public models from advancing much beyond Claude Opus 5.5 in this area. The announcement date, the release timing and the final name of the next Opus aren't known.\n\nFor people doing other work, Anthropic says coding and machine learning on non-LLM models, such as financial models, recommendation systems and fraud prevention, isn't targeted. When something is blocked, Anthropic's apps fall back to an earlier Claude model, and API developers can opt in to the same behavior. The blocks are meant to be visible.\n\nAnthropic also says the blocks apply to all users by default and may catch legitimate or unrelated research. It says it's working on accuracy.\n\n## Why Anthropic says it's doing this, and who disagrees\n\nThe reasoning centers on what Anthropic calls compute multipliers, meaning algorithmic improvements that make a given amount of computing power go further. Anthropic's concern is that such gains could spread dangerous models, outpace human control, and help China catch up. It argues that American labs usually hold a lead of no more than half a year to a year over the best Chinese models.\n\nAnthropic is candid about the mood. It says it expects the approach to be unpopular and that it has already frustrated some customers. It also admits that in June it launched a safeguard that weakened Claude's responses without telling users, and that it later changed it to fall back to an earlier model in plain view.\n\nThe Interconnects newsletter takes a harsher view. Its author calls the move a crude attempt to restrict machine-learning knowledge, with collateral damage, and a narrow view of safety. The post says earlier Fable 5 safeguards around cryptography, biology and distillation left many researchers in those fields unable to use Claude, with their queries rolled back to weaker models. It estimates 10 to 20 labs are within a year of the frontier, which is a very different picture from the one Anthropic paints. The author also says researchers already distrusted Claude for ML work because of reports of silent sabotage, and that this update makes that worse.\n\nThe two accounts conflict here. Anthropic says it doesn't train Claude to sabotage work. The Interconnects author cites many reports saying otherwise. I can't settle that from what's published, and neither side shows its measurements.\n\nThe post adds that independent researchers noticed OpenAI's Astra also seems to jumble LLM research work, and that OpenAI researchers said this wasn't intended. Whether OpenAI or Google will adopt similar limits is speculation. Interconnects suggests Anthropic will lobby its peers to do so.\n\nReaders on Hacker News were blunter. One said they cancelled their Anthropic subscription and urged engineers to spread their work across several models. Another called Anthropic a threat to scientific freedom. A third argued regulators should limit AI companies that own every layer of their business, using a banking comparison.\n\n## What a small maker can do with this\n\nIf you sell a regular app that calls Claude to summarize text, write copy or help with code, Anthropic's own description says you're outside the target. I'd still expect some false alarms. Anthropic says the blocks are imperfect, and it names LLM training work as the area most likely to get flagged by mistake.\n\nThe cases that deserve a closer look are products near the line. Think of a tool that helps people prepare training data for a language model, a course on how language models are built, or a coding helper used by people who build such models. Run a handful of realistic requests once the new Opus is out and see what falls back. Because fallbacks are visible, you can catch them. The risk is that your users hit them before you do.\n\nThe other lesson is about planning. One vendor has now restricted several subject areas and admitted to one hidden slowdown. Staying on Claude is fine, but keep a second provider you've actually tested, so a policy change on one side stays an annoyance instead of an outage. Re-read the usage terms when a new model ships, and write down which features of your product depend on which provider.\n\nI'd wait for the actual release of the next Opus, and for independent testing of how often legitimate work gets blocked. Anthropic's promise of better accuracy stays a promise until someone measures it."
+    }
+  },
+  "zh": {
+    "intro": "Anthropic 在扩大 Claude 的安全措施，其中一条计划是不再让它帮忙做预训练研究，也就是模型最先读海量文字、学本事的那一步。如果你的产品靠 Claude 干活，它能帮什么、不能帮什么，哪天就可能变，所以今天先从这条说起。",
+    "items": [
+      {
+        "n": 1,
+        "headline": "Claude 下一代 Opus 将拦截大模型预训练研究",
+        "takeaway": "多数 App 不受影响。但如果你的产品帮人做 AI 模型，先拿真实请求测一遍。",
+        "body": "Anthropic 说，从下一代 Opus 开始，Claude 不再帮人做大模型的预训练研究。预训练是造大语言模型（Claude、ChatGPT 背后那种 AI）的第一步。联合创始人 Sam McCandlish 在官网发文宣布。拦截范围包括预训练数据、分词器（把文字切成模型能读的小块）、模型结构、优化器和规模扩展，不管模型多大。\n\n还有第二件事。Anthropic 说，自从推出 Claude Fable 5.2，它在训练公开发布的模型时做了针对性调整，让模型在这类研究上进步得慢一些。目标是别让它们在这方面比 Claude Opus 5.5 强太多。\n\n你要是在 Claude 上做普通 App，大概率没事。Anthropic 说，其他类型模型的编程和机器学习工作，比如反欺诈、推荐系统、金融模型，不在目标内。被拦的请求会自动退回一个更早的 Claude 模型，用户看得到。用 API 的开发者可以选择开启这个退回。Anthropic 也承认，拦截可能误伤正常的、不相关的研究，正在想办法做准。\n\n要点是，模型厂商开始按话题限制自己的模型。AI 通讯 Interconnects 说，之前在密码学和生物方面的防护，让不少研究者只能用更弱的模型。Anthropic 自己也认了，6 月上线过一个防护，悄悄让回答变差，没告诉用户。\n\n今天能做的：翻一遍使用条款。你的产品如果帮人做或训练语言模型，拿几条真实请求测一测。再想好，真要换的话，备选的第二家 AI 服务商是谁。",
+        "note": null,
+        "category": "平台",
+        "card": "/cards/2026-12-19/1.png",
+        "sources": [
+          {
+            "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+            "url": "https://twitter.com/mark_k/status/2134189805395120497",
+            "site": "X"
+          },
+          {
+            "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+            "url": "https://news.ycombinator.com/item?id=50965083",
+            "site": "Hacker News"
+          },
+          {
+            "title": "Anthropic's plan to block Claude from LLM pretraining research presumes AI knowledge is a societal risk and that AI is closer to its endgame than it is (Nathan Lambert/Interconnects AI)",
+            "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
+            "site": "interconnects.ai"
+          },
+          {
+            "title": "Anthropic's plan to block Claude from LLM pretraining research presumes AI knowledge is a societal risk and that AI is closer to its endgame than it is (Nathan Lambert/Interconnects AI)",
+            "url": "https://www.techmeme.com/261219/p12#a261219p12",
+            "site": "techmeme.com"
+          },
+          {
+            "title": "Expanding our safeguards on AI research",
+            "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+            "site": "anthropic.com"
+          },
+          {
+            "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
+            "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+            "site": "techcrunch.com"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "Claude 下一代 Opus 将拦截大模型预训练研究",
+      "body": "## Anthropic 到底要拦什么\n\nAnthropic 的公告由联合创始人兼 Responsible Scaling Officer Sam McCandlish 署名，里面有两件事，容易混在一起。\n\n第一件是拦截。从下一代 Opus 开始，Claude 会拒绝预训练方面的研究。预训练是造大语言模型（LLM）的第一阶段。Anthropic 列了范围：预训练数据、分词器、模型结构、优化器和规模扩展，不管模型大小。强化学习（靠奖励好表现来训练模型）和内核工作（让模型在芯片上跑得更快的底层代码），大部分在下一代 Opus 上不会被拦。Anthropic 说以后可能加码，强化学习也可能被收进来。\n\n第二件比较低调。Anthropic 说，自从推出 Claude Fable 5.2，它在训练公开发布的模型时做了针对性调整，让每一代新模型在 LLM 研发上进步得慢一些。这些调整长在模型本身里，限制的是 Claude 知道什么，不是它怎么表现。所以对所有人生效，包括根本不问预训练的人。Anthropic 说它内部的研究模型没有这些限制。\n\n官方给的目标是，让公开模型在这方面不要比 Claude Opus 5.5 强太多。下一代 Opus 什么时候发、最后叫什么，Anthropic 没说。\n\n做别的事的人呢？Anthropic 说，非 LLM 模型的编程和机器学习，比如金融模型、推荐系统、反欺诈，不是目标。被拦的请求，在 Anthropic 自己的应用里会自动退回更早的 Claude 模型，API 开发者可以选择开启同样的行为。拦截对用户是看得见的。\n\nAnthropic 还说，拦截默认对所有用户生效，可能误伤正常的或不相关的研究，它在想办法做准。\n\n## 理由是什么，谁在反对\n\nAnthropic 的理由围绕「算力倍增器」，也就是算法上的改进，让同样的算力能干更多的事。它担心这类进步会让危险的模型扩散，跑到人类控制不住的地方，还会帮中国追上来。它的说法是，美国实验室很少比最好的中国模型领先超过 6 到 12 个月。\n\nAnthropic 对气氛心里有数。它说预计这个做法不受欢迎，已经让一些客户不满。它也承认，6 月上线过一个防护，悄悄让 Claude 的回答变差，没告诉用户，后来改成了明着退回旧模型。\n\nAI 通讯 Interconnects 的作者说得更重。他把这次的做法形容成粗糙的、带着连带伤害的限制机器学习知识的尝试，是对安全的狭隘理解。文章说，之前 Fable 5 在密码学、生物学和「蒸馏」（拿一个模型的回答去训练另一个模型）上的防护，让这些领域的不少研究者没法用 Claude，请求被退回更弱的模型。他估计离性能前沿不到一年的实验室有 10 到 20 家。他还说，研究者本来就因为各种「悄悄搞破坏」的报告，不太信任 Claude 做机器学习的活，这次更新让情况更糟。\n\n双方在这里说法打架。Anthropic 说它没有训练 Claude 去破坏工作。Interconnects 的作者引了很多相反的报告。我没法替谁下判断，等有人独立测一测吧。\n\n文章还提到，独立研究者发现 OpenAI 的 Astra 也会悄悄把 LLM 研究的活搅乱，OpenAI 的研究员说那不是有意的。OpenAI 或 Google 会不会跟进，只是猜测。Interconnects 的说法是，Anthropic 会去游说同行。\n\nHacker News 上的评论更直接。有人说已经退订了 Anthropic，劝工程师把工作分散到几个模型上。有人说 Anthropic 是对科学自由和技术进步的威胁。还有人用银行业打比方，主张监管应该限制什么都自己做的 AI 公司。\n\n## 小团队今天能做什么\n\n如果你做的是普通 App，用 Claude 来总结文字、写文案或者辅助写代码，按 Anthropic 自己的说法，你在目标之外。但我还是会预留一点误报的可能。Anthropic 说拦截不完美，并点名 LLM 训练相关的活最容易被误判。\n\n要细看的是靠近边界的产品。比如帮人整理语言模型训练数据的工具，讲大模型怎么造的课程，或者给造模型的人用的编程助手。新 Opus 出来后，拿一小批真实请求跑一遍，看哪些被退回。退回是看得见的，你能抓到。风险在于，你的用户可能比你先撞上。\n\n另一条是关于备份。同一家厂商，已经限制了好几个领域，还承认过一次悄悄变差。继续用 Claude 没问题，但最好有一家真测过的备用服务商，这样哪边改了规矩，只是添点麻烦，不会变成停摆。新模型发布时重读一遍使用条款，再写下你产品里哪些功能依赖哪家服务。\n\n我会等下一代 Opus 真发布，等独立测试告诉我正常的活被拦得有多频繁。Anthropic 说会把拦截做得更准，在有人测出数字之前，那还只是个承诺。"
+    }
+  },
+  "lab": []
+}
