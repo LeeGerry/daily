@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-20",
+  "publishAt": "2026-12-21T12:00:00Z",
+  "en": {
+    "intro": "VoiceStudio is an open-source voice tool, meaning its code is public, and it runs entirely on your own computer with no cloud service involved. It's pitched as an alternative to ElevenLabs for cloning voices, dubbing and audiobooks, and it leads today's five.",
+    "items": [
+      {
+        "n": 1,
+        "headline": "VoiceStudio: free voice cloning and dubbing on your own device",
+        "takeaway": "A free on-device voice tool could cut voice bills, but check the AGPL license and hardware first.",
+        "body": "A GitHub project called VoiceStudio describes itself as an \"AI voice studio. On your device.\" The README lists voice cloning (copying a voice from a sample), voice design (inventing a new voice from scratch), video dubbing (swapping a video's speech into another language), dictation, transcription and narration. The tagline claims 646 languages. That number is the project's own, and no independent tests of output quality came with it.\n\nIf your app or videos use a paid voice service, you know the bill grows with use. A tool that runs on the user's own computer or phone could take that line out of your costs. The README says it runs on laptops, desktops, servers, phones and tablets.\n\nIt's licensed AGPL-3.0, a free license with conditions for people who build on the code. Read it before you put this inside something you sell. There's also a paid tier called VoiceStudio Pro and a hosted one called VoiceStudio Cloud. The README doesn't say what the free version leaves out.\n\nA lot is still unknown. The README doesn't say which voice models power it, how much computer muscle it needs, or whether it works fully offline once set up. Part of the README was cut off before the feature details finished, so some of this may be answered further down.\n\nIf you want to test it, download it and run a paragraph of your own app's text through it. Listen on the cheapest laptop you own. That tells you more than 646 languages will.",
+        "note": null,
+        "category": "Tools",
+        "card": "/cards/2026-12-20/1.png",
+        "sources": [
+          {
+            "title": "debpalash/VoiceStudio",
+            "url": "https://github.com/debpalash/VoiceStudio",
+            "site": "GitHub"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "VoiceStudio: free voice cloning and dubbing on your own device",
+      "body": "## What the README claims\n\nVoiceStudio, a GitHub project by a developer named debpalash, opens with a short line: \"AI voice studio. On your device.\" The tagline goes on to say it can clone, design, dub, dictate, transcribe and narrate in 646 languages. Translated out of jargon, that's a single app that copies voices from a sample, invents new voices, replaces the speech in a video with another language, turns your speech into text, transcribes recordings and reads text aloud.\n\nThe README says it runs on laptops, desktops, servers, phones, tablets and more. It links to a website, a download page, a paid tier called VoiceStudio Pro and a hosted option called VoiceStudio Cloud. Voice cloning, voice design and video dubbing each get their own documentation page. There's also a music feature built on a model called ACE Music, with setup steps and model terms in its own doc. The README is available in many languages, including Chinese, Japanese, Korean, Russian, Arabic, German, Spanish, French and Hindi.\n\nThe text of the README was cut off partway through a table, so some feature detail is missing. Nothing in it shows output quality, speed or comparison against paid services. The 646-language figure is marketing copy from the project itself. A tool can list a language and still sound bad in it, so I'd treat the number as the best case.\n\n## Where it could change your costs\n\nMost small products that use synthetic voices rent them. You send text to a company's servers and pay according to how much you send. That's fine at low volume. It gets uncomfortable when a feature takes off, or when you want to offer something generous, like unlimited narration in a free tier.\n\nA voice engine that runs on the customer's own device moves the work to hardware the customer already owns. In principle, your cost for each extra user's narration drops to zero. Dubbing a video into several languages, or narrating a long book, stops being something you budget per minute.\n\nThat's the pitch, and it's reasonable. It only holds if three things are true, and the README excerpt confirms none of them. The quality has to be good enough that people would use it. The app has to run acceptably on ordinary devices. And you have to be allowed to use it the way you intend.\n\nOn the second point, the README doesn't state hardware requirements. Running voice models locally usually wants a decent graphics chip or a lot of memory, but this project hasn't said what it needs, so I won't guess. The test is simple. Run it on the weakest machine your customers might have.\n\nIt also isn't confirmed that the app works fully offline once set up. The \"on your device\" wording implies it, and the excerpt doesn't verify it. If your product's promise is that nothing leaves the user's phone, that detail matters.\n\n## What to check before you build on it\n\nThe license comes first. The README's badge says AGPL-3.0. That's an open-source license, free to use, but it comes with conditions for people who modify the code or offer it as part of a service. If you plan to bundle this into something you sell, read the license text or ask someone qualified. The project also has paid Pro and Cloud tiers, which is a common sign that the maker earns money from people who don't want to follow those conditions. That's an inference, and the README doesn't say it.\n\nNext, find out which voice models sit underneath. The excerpt doesn't name them, apart from ACE Music for the music feature, whose terms the README sends you to a separate doc for. An app can be open source while the models it downloads carry their own rules, including limits on commercial use. Those terms decide whether you can ship what you make with it.\n\nThen there's the free version against the paid ones. The README doesn't describe what Pro adds or what Cloud does differently. If the features you need sit behind Pro, you're back to paying, though possibly a flat fee instead of a usage meter.\n\nVoice cloning has a non-technical problem too. Copying someone's voice without their permission is risky in many places, both legally and for your reputation. A free tool that makes cloning easy doesn't remove that responsibility. If you build a feature on it, get clear consent from whoever's voice is copied.\n\nFor a weekend test, download it, take a paragraph of real text from your product and generate narration in the two languages your customers actually use. Try a dub of a short clip. Run it on your slowest machine. Write down the setup time and how the results sound. If that goes well, read the license and model terms before writing any code around it.\n\nCommunity reaction is unknown, since no discussion threads came with the source, and there's no star count or release history to judge how actively it's maintained. Those are worth a look on the project page before you rely on it."
+    }
+  },
+  "zh": {
+    "intro": "VoiceStudio 是个开源的语音工具，代码公开，整个跑在你自己的电脑上，不用连云端服务。它被定位成 ElevenLabs 的替代品，能克隆声音、做配音、做有声书，是今天五条里的头一条。",
+    "items": [
+      {
+        "n": 1,
+        "headline": "VoiceStudio：免费的本地语音克隆和配音工具",
+        "takeaway": "在自己设备上跑的语音工具，可能省掉语音账单。先看 AGPL 协议和硬件要求，再动手。",
+        "body": "GitHub 上有个项目叫 VoiceStudio，开头一句话：“AI voice studio. On your device.”意思是在你自己的设备上跑的 AI 语音工作室。README 里列的功能有：克隆声音（拿一段样本复制一个人的声音）、声音设计（凭空造一个新声音）、视频配音（把视频里的话换成另一种语言），还有听写、转录和朗读。标语说支持 646 种语言。这个数字是项目自己写的，没有任何第三方测试，音质怎么样也没人给证据。\n\n如果你的 App 或视频在用付费语音服务，就知道账单会跟着用量涨。工具要是真在用户自己的电脑或手机上跑，这一项成本就能划掉。README 说笔记本、台式机、服务器、手机、平板都能跑。\n\n协议是 AGPL-3.0。免费能用，但改了代码或拿去做在线服务，有额外条件。要塞进自己卖的产品之前，先把协议读完。另外还有付费的 VoiceStudio Pro 和托管版 VoiceStudio Cloud，免费版比它们少了什么，README 没写。\n\n没说清的事不少：底下用的是哪些语音模型，对电脑配置有什么要求，装好以后能不能完全离线用。\n\n想试的话，下载后拿自己产品里的一段真实文字念一遍，在手头最差的那台电脑上听。这比 646 这个数字有用。",
+        "note": null,
+        "category": "工具",
+        "card": "/cards/2026-12-20/1.png",
+        "sources": [
+          {
+            "title": "debpalash/VoiceStudio",
+            "url": "https://github.com/debpalash/VoiceStudio",
+            "site": "GitHub"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "VoiceStudio：免费的本地语音克隆和配音工具",
+      "body": "## README 里写了什么\n\nVoiceStudio 是开发者 debpalash 放在 GitHub 上的项目，开头一句话：“AI voice studio. On your device.”后面接着说，它能在 646 种语言里克隆、设计、配音、听写、转录和朗读。翻成大白话，就是一个应用里装了这些本事：拿一段样本复制声音，凭空造新声音，把视频里的话换成另一种语言，把你说的话变成文字，转录录音，把文字念出来。\n\nREADME 说它能在笔记本、台式机、服务器、手机、平板上跑。页面链接了官网、下载页、付费的 VoiceStudio Pro，还有托管版 VoiceStudio Cloud。克隆声音、声音设计、视频配音三项，各有一页单独的文档。另外还有个用 ACE Music 模型做音乐的功能，安装步骤和模型条款写在它自己的文档里。README 本身有中文、日语、韩语、俄语、阿拉伯语、德语、西班牙语、法语、印地语等多种翻译。\n\nREADME 没给任何音质、速度的证据，也没有跟付费服务的对比。646 种语言是项目自己的宣传语。一个工具可以把某种语言列进清单，但说出来仍然很难听。所以我会把这个数字当成最好的情况。\n\n## 能省哪笔钱\n\n大多数做小产品的人，语音是租来的。把文字发到别人的服务器，按发的量付钱。量小的时候没问题，功能一火，或者你想大方一点，比如免费版也给无限朗读，账单就开始让人难受。\n\n如果语音引擎跑在用户自己的设备上，活儿就交给用户已经买好的硬件。理论上，每多一个用户，你多出的朗读成本是零。把视频配成好几种语言，或者给一整本书做有声版，都不用再按分钟算预算。\n\n这个想法成立，但要三件事同时为真，而 README 里一件都没证实。第一，音质得好到用户愿意用。第二，普通设备上得跑得动。第三，你得被允许按你的方式用它。\n\n先说第二件。README 没写硬件要求。本地跑语音模型，通常需要像样的显卡或很大的内存，但这个项目没说它要什么，我就不猜。测试办法很简单：拿你的用户可能用到的最差的那台机器来跑。\n\n装好以后能不能完全离线，也没有确认。“在你的设备上”这个说法暗示可以，但 README 没验证。如果你的产品承诺是“数据不离开用户的手机”，这一点就很关键。\n\n## 动手之前先查什么\n\n先看协议。README 上的标识写的是 AGPL-3.0。这是开源协议，可以免费用，但如果你改了代码，或者把它放进在线服务里提供给别人，就有条件要遵守。打算把它打包进你要卖的东西，就读协议原文，或者找懂行的人问。项目同时有付费 Pro 和 Cloud，常见的原因是作者要从不想遵守这些条件的人那里收钱。这是我的推测，README 没这么说。\n\n再查底下用的是哪些语音模型。除了音乐功能的 ACE Music，README 没有点名别的模型，而 ACE Music 的条款还要去另一份文档里看。应用本身开源，不代表它下载的模型也随便用，模型可能有自己的规矩，包括不许商用。这些条款决定你做出来的东西能不能上架。\n\n然后是免费版和付费版的差别。Pro 多了什么，Cloud 有什么不同，README 都没说。如果你要的功能锁在 Pro 里，就还是得付钱，只不过可能从按量计费变成固定费用。\n\n克隆声音还有一个跟技术无关的问题。没经本人同意就复制别人的声音，在很多地方既有法律风险，也伤名声。免费工具让克隆变容易，责任并没有跟着变轻。你要是基于它做功能，一定要拿到声音主人明确的同意。\n\n周末可以这样测：下载，拿产品里一段真实文字，用你的用户真正会用的两种语言各生成一遍旁白，再试着给一小段视频配音。在最慢的机器上跑，记下安装花了多久，效果听起来怎么样。结果还行，再去读协议和模型条款，然后才写代码。\n\n社区怎么评价，目前不知道，也没有星标数和发布记录，没法判断项目更新是否勤快。这些在项目页面上看一眼就有，建议依赖它之前先查。"
+    }
+  },
+  "lab": [
+    {
+      "title": "AI photo apps without buying traffic: three niches people search for",
+      "url": "https://teardown.gaiya.cc/research/ai-photo-verticals/",
+      "feed": "teardown"
+    },
+    {
+      "title": "PhotoMagic: an AI photo template machine called a video editor",
+      "url": "https://teardown.gaiya.cc/teardowns/photomagic/",
+      "feed": "teardown"
+    }
+  ]
+}
