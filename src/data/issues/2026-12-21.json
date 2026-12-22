@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-21",
+  "publishAt": "2026-12-22T12:00:00Z",
+  "en": {
+    "intro": "Claude Opus 5.6 now sits at the top of the Artificial Analysis index, and the cost comparison with a rival is the part worth reading twice. Today: what the ranking tells you, what it leaves out, and what to check before you switch models.",
+    "items": [
+      {
+        "n": 1,
+        "headline": "At one setting, Opus 5.6 matches the top model for a tenth the cost",
+        "takeaway": "Test it on one real task this week. The savings come from Artificial Analysis's own tests.",
+        "body": "$3.35 a task versus $32.63. That's the gap Artificial Analysis, an independent site that scores AI models, found after Anthropic released Claude Opus 5.6 and Sonnet 5.6.\n\nThe site rolls a batch of tests into one number it calls the Intelligence Index. Opus 5.6 at its top effort setting scores 65, the highest on the list and three points above Claude Fable 5.2. Effort is a dial for how hard the model thinks before it answers. Drop Opus 5.6 one notch, to xhigh, and it ties Fable 5.2 at its top setting for about a tenth of the cost per task.\n\nThat's one comparison at one setting. The costs also come from Artificial Analysis's own test runs, so your bill will look different. The price per token (the small chunks of text models bill by) didn't change from the 5.5 models: $4 in and $20 out per million for Opus, $2 and $10 for Sonnet. Artificial Analysis doesn't say why the cost per task fell.\n\nGains aren't even. Both new models score below their predecessors on one of the site's work-task tests. New safeguards also flag most security work, advanced biology and most cryptography research, and Anthropic says you may be moved to an earlier model for those topics. If your app touches any of that, check before you switch.\n\nThe cheap way to find out is to take one job your app's AI feature or coding helper already does and run it on Opus 5.6 at a lower effort setting. Compare cost and quality with what you use now. Paid Claude plans have doubled usage limits until January 3, which gives you room to try it.",
+        "note": null,
+        "category": "Models",
+        "card": "/cards/2026-12-21/1.png",
+        "sources": [
+          {
+            "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf]",
+            "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+            "site": "assets.claude.com"
+          },
+          {
+            "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf]",
+            "url": "https://news.ycombinator.com/item?id=50995436",
+            "site": "Hacker News"
+          },
+          {
+            "title": "Opus 5.6 tops Artificial Analysis' Intelligence Index, with Opus 5.6 (xhigh) matching Fable 5.2 (max) at ~10% of the cost/task; knowledge work results are mixed (Artificial Analysis)",
+            "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+            "site": "artificialanalysis.ai"
+          },
+          {
+            "title": "Opus 5.6 tops Artificial Analysis' Intelligence Index, with Opus 5.6 (xhigh) matching Fable 5.2 (max) at ~10% of the cost/task; knowledge work results are mixed (Artificial Analysis)",
+            "url": "https://www.techmeme.com/261221/p45#a261221p45",
+            "site": "techmeme.com"
+          },
+          {
+            "title": "Anthropic says it delayed Opus 5.6 to strengthen biology safeguards; it will reroute some bio, cyber, cryptography, and LLM pretraining requests to older models (Radhika Rajkumar/ZDNET)",
+            "url": "https://www.zdnet.com/innovation/anthropic-launches-opus-5-6-and-sonnet-5-6-despite-6-week-slowdown/",
+            "site": "zdnet.com"
+          },
+          {
+            "title": "Anthropic says it delayed Opus 5.6 to strengthen biology safeguards; it will reroute some bio, cyber, cryptography, and LLM pretraining requests to older models (Radhika Rajkumar/ZDNET)",
+            "url": "https://www.techmeme.com/261221/p40#a261221p40",
+            "site": "techmeme.com"
+          },
+          {
+            "title": "Claude Opus 5.6 and Sonnet 5.6 come with artifacts called 3D Builds, which let users edit and share 3D models that can be exported to standalone CAD software (Russell Brandom/TechCrunch)",
+            "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+            "site": "techcrunch.com"
+          },
+          {
+            "title": "Claude Opus 5.6 and Sonnet 5.6 come with artifacts called 3D Builds, which let users edit and share 3D models that can be exported to standalone CAD software (Russell Brandom/TechCrunch)",
+            "url": "https://www.techmeme.com/261221/p38#a261221p38",
+            "site": "techmeme.com"
+          },
+          {
+            "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, calling them \"much more intelligent\" for coding, analysis, and design, priced the same as their predecessors (Anthropic)",
+            "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+            "site": "anthropic.com"
+          },
+          {
+            "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, calling them \"much more intelligent\" for coding, analysis, and design, priced the same as their predecessors (Anthropic)",
+            "url": "https://www.techmeme.com/261221/p36#a261221p36",
+            "site": "techmeme.com"
+          },
+          {
+            "title": "Quoting Artificial Analysis",
+            "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
+            "site": "simonwillison.net"
+          },
+          {
+            "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+            "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+            "site": "simonwillison.net"
+          },
+          {
+            "title": "Anthropic debuts new models with controversial restrictions on AI research",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+            "site": "theverge.com"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "At one setting, Opus 5.6 matches the top model for a tenth the cost",
+      "body": "## Reading the cost numbers\n\nArtificial Analysis publishes two things that are easy to blur together. One is a score, the Intelligence Index, which combines nine tests. The other is Cost per Task, which is what the site spent running its own test jobs on each model. The headline claim pairs them. Opus 5.6 at xhigh effort scores level with Fable 5.2 at max effort, and costs $3.35 per task against $32.63.\n\nEffort is a setting that tells the model how much thinking to do before it answers. Higher settings usually cost more and score better, so the interesting comparisons are between settings. Opus 5.6 at low effort scores 59, which beats Opus 5.5 at max effort (55), and costs about 12% as much ($1.42 against $12.22). Sonnet 5.6 at xhigh lands two points ahead of Opus 5.5 at max for about 23% of the cost ($2.80). Sonnet 5.6 at high scores 54 for $1.40.\n\nRead the 10% figure as one pairing at one setting. Artificial Analysis's own summary says Opus 5.6 costs less than half as much per task as Fable 5.2, which covers a wider range of settings. Neither is wrong. They describe different comparisons.\n\nThe price per token didn't move. Opus 5.6 is $4 for a million tokens in and $20 out, the same as 5.5. Sonnet 5.6 is $2 and $10. Both have a one million token context window, which is roughly how much text the model can hold in mind at once. Artificial Analysis doesn't say why the cost per task dropped, and I wouldn't guess.\n\nThe coding numbers matter if you build with an AI assistant. Inside Claude Code, Opus 5.6 at max scores 60 on the site's Coding Agent Index, one point ahead of Gemini 4 Neon at xhigh in Antigravity CLI. Sonnet 5.6 at max scores 57. A one-point lead is small. Opus 5.6 does hold the top max-effort scores on three of the nine tests: Terminal-Bench 4.1 at 73%, FrontierCode-AA 2.0 at 51% and AutomationBench-AA at 92%.\n\n## Where it's weaker\n\nOn AA-Briefcase, a rating-style score for work tasks, both new models land below their predecessors. Opus 5.6 gets 1758 against 1789 for Opus 5.5. Sonnet 5.6 gets 1732 against 1804 for Sonnet 5.5. If your app's job looks like office work, an average score won't tell you much about your case.\n\nOne gain is large. On a test of how often a model makes up an answer, Opus 5.6 at max has a 31% rate, down from 50% for Opus 5.5. Sonnet 5.6 at max is at 35%, down from 43%. That's real progress. A third is still a lot if your app answers factual questions for customers.\n\nThen there are the safeguards. ZDNet reports that both models will flag most cybersecurity work, including malware analysis, red teaming (playing the attacker to test defenses), reverse engineering and penetration testing. Advanced biology work and most research involving cryptography get flagged too. Opus 5.6 also flags work on pretraining large language models. Users may be moved to an earlier model for those topics. Anthropic says it's starting cautious, so harmless requests may get blocked.\n\nThat won't matter to most makers. It does if you build security tools, use AI to hunt for holes in your own app, or handle encryption code. Run a few real requests before you rely on the new models there.\n\nAnthropic told ZDNet it kept Opus 5.6 on the shelf until its protections around biology research were strong enough. The separate delay of at least six weeks, the company says, applies to its next big training run and was decided apart from this release. Some academics and AI researchers quoted by ZDNet argue that blocking pretraining research will let one company monopolize intelligence and get in the way of outside safety researchers.\n\nThe system card, Anthropic's safety document for the two models, isn't covered here, so anything it says about risks and test results is unknown.\n\n## What I'd test first\n\nPick one job your product already depends on. A support answer, a summary, a code fix. Run it on Opus 5.6 at a low setting, then at xhigh, then on whatever you use today. Write down the cost and whether the output is better, the same or worse. Ten or twenty real examples will tell you more than any chart.\n\nIf you're on Opus 5.5 at max effort, the low setting is the first thing to try. Artificial Analysis scores it higher at roughly an eighth of the cost per task. If cost is the bigger worry, Sonnet 5.6 at high lands at 54 for $1.40.\n\nThere's also a short window to test for free. Anthropic is doubling usage limits for Pro, Max, Ultra, Team and seat-based Enterprise plans until January 3 at 4pm PT. Users also get one free banked reset to use by December 24 at 11:59pm PT. Those are plan limits, so they help if you work inside Claude's own apps. It's unclear what they mean for paying by the token through the API. Anthropic also says both models are available in Claude Duet, with no more detail.\n\nI'd wait on any big commitment until you've seen the cost on your own work."
+    }
+  },
+  "zh": {
+    "intro": "Claude Opus 5.6 登上了 Artificial Analysis 榜单第一，它和对手比成本的那个数字，值得多看两眼。今天聊聊这个排名能说明什么、没说明什么，以及换模型之前该先查哪几样。",
+    "items": [
+      {
+        "n": 1,
+        "headline": "Opus 5.6 某一档追平榜首模型，每任务只花十分之一",
+        "takeaway": "这周拿一个真实任务试试。省钱的数字来自 Artificial Analysis 自己的测试。",
+        "body": "一个任务 3.35 美元，还是 32.63 美元。这是 Artificial Analysis 测出来的差距。它是一家独立给 AI 模型打分的网站，这回测的是 Anthropic 刚发布的 Claude Opus 5.6 和 Sonnet 5.6。\n\n网站把一批测试合成一个分数，叫 Intelligence Index。Opus 5.6 开到最高档拿 65 分，榜上第一，比之前的榜首 Claude Fable 5.2 高 3 分。“档”指的是模型回答前想多用力，有点像一个思考强度的旋钮。把 Opus 5.6 换成 xhigh 这个稍低的档位，分数跟开到最高档的 Fable 5.2 持平，每个任务的花费只有它的十分之一左右。\n\n这只是一个档位的对比，费用也来自网站自己的测试，你的账单会不一样。按量计费的单价没变：Opus 是每百万个 token（模型计费用的文字小块）输入 4 美元、输出 20 美元，Sonnet 是 2 美元和 10 美元。网站没说每个任务为什么变便宜了。\n\n提升也不均匀。两个新模型在网站一项叫 AA-Briefcase 的测试里，分数都比上一代低。新加的安全限制会标记大部分网络安全工作、高级生物学研究和大部分密码学研究，Anthropic 说碰到这些话题，你可能被切回旧模型。产品里有这类功能的，先查清楚再换。\n\n最省事的验证办法：挑一个你的 AI 功能或编程助手已经在做的活，用 Opus 5.6 的低档位跑一遍，跟现在用的比花费和质量。Claude 付费套餐的用量上限翻倍到 1 月 3 日，正好拿来试。",
+        "note": null,
+        "category": "模型",
+        "card": "/cards/2026-12-21/1.png",
+        "sources": [
+          {
+            "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf]",
+            "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+            "site": "assets.claude.com"
+          },
+          {
+            "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf]",
+            "url": "https://news.ycombinator.com/item?id=50995436",
+            "site": "Hacker News"
+          },
+          {
+            "title": "Opus 5.6 tops Artificial Analysis' Intelligence Index, with Opus 5.6 (xhigh) matching Fable 5.2 (max) at ~10% of the cost/task; knowledge work results are mixed (Artificial Analysis)",
+            "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+            "site": "artificialanalysis.ai"
+          },
+          {
+            "title": "Opus 5.6 tops Artificial Analysis' Intelligence Index, with Opus 5.6 (xhigh) matching Fable 5.2 (max) at ~10% of the cost/task; knowledge work results are mixed (Artificial Analysis)",
+            "url": "https://www.techmeme.com/261221/p45#a261221p45",
+            "site": "techmeme.com"
+          },
+          {
+            "title": "Anthropic says it delayed Opus 5.6 to strengthen biology safeguards; it will reroute some bio, cyber, cryptography, and LLM pretraining requests to older models (Radhika Rajkumar/ZDNET)",
+            "url": "https://www.zdnet.com/innovation/anthropic-launches-opus-5-6-and-sonnet-5-6-despite-6-week-slowdown/",
+            "site": "zdnet.com"
+          },
+          {
+            "title": "Anthropic says it delayed Opus 5.6 to strengthen biology safeguards; it will reroute some bio, cyber, cryptography, and LLM pretraining requests to older models (Radhika Rajkumar/ZDNET)",
+            "url": "https://www.techmeme.com/261221/p40#a261221p40",
+            "site": "techmeme.com"
+          },
+          {
+            "title": "Claude Opus 5.6 and Sonnet 5.6 come with artifacts called 3D Builds, which let users edit and share 3D models that can be exported to standalone CAD software (Russell Brandom/TechCrunch)",
+            "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+            "site": "techcrunch.com"
+          },
+          {
+            "title": "Claude Opus 5.6 and Sonnet 5.6 come with artifacts called 3D Builds, which let users edit and share 3D models that can be exported to standalone CAD software (Russell Brandom/TechCrunch)",
+            "url": "https://www.techmeme.com/261221/p38#a261221p38",
+            "site": "techmeme.com"
+          },
+          {
+            "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, calling them \"much more intelligent\" for coding, analysis, and design, priced the same as their predecessors (Anthropic)",
+            "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+            "site": "anthropic.com"
+          },
+          {
+            "title": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, calling them \"much more intelligent\" for coding, analysis, and design, priced the same as their predecessors (Anthropic)",
+            "url": "https://www.techmeme.com/261221/p36#a261221p36",
+            "site": "techmeme.com"
+          },
+          {
+            "title": "Quoting Artificial Analysis",
+            "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
+            "site": "simonwillison.net"
+          },
+          {
+            "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+            "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+            "site": "simonwillison.net"
+          },
+          {
+            "title": "Anthropic debuts new models with controversial restrictions on AI research",
+            "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
+            "site": "theverge.com"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "Opus 5.6 某一档追平榜首模型，每任务只花十分之一",
+      "body": "## 先把成本数字看明白\n\nArtificial Analysis 公布的有两样东西，容易混在一起。一样是分数，叫 Intelligence Index，由 9 项测试合成。另一样是每任务成本（Cost per Task），指网站拿自己的测试题跑一遍，每个任务花了多少钱。这次的头条把两样放在一起比：Opus 5.6 开 xhigh 档，分数和开到最高档（max）的 Fable 5.2 持平，每个任务 3.35 美元，Fable 5.2 是 32.63 美元。\n\n“档”是一个设置，告诉模型回答前想多久。档位越高，通常越贵，分数也越高，所以有意思的是跨档位的比较。Opus 5.6 开最低档（low）得 59 分，比开 max 的 Opus 5.5（55 分）还高，成本是后者的 12% 左右，1.42 美元对 12.22 美元。Sonnet 5.6 开 xhigh，比开 max 的 Opus 5.5 高 2 分，成本约 23%，2.80 美元。Sonnet 5.6 开 high 得 54 分，1.40 美元。\n\n“十分之一”只是一次配对、一个档位的结果。网站自己的摘要还说，Opus 5.6 的每任务成本不到 Fable 5.2 的一半，那是更宽的档位范围。两个说法不矛盾，比的是不同的东西。\n\n按 token 计的单价没变。Opus 5.6 是每百万个 token 输入 4 美元、输出 20 美元，跟 5.5 一样。Sonnet 5.6 是 2 美元和 10 美元。两个模型的上下文窗口都是 100 万 token，大致是模型一次能同时记住的文字量。每任务成本为什么降了，网站没说，我也不猜。\n\n如果你用 AI 编程助手做东西，编程相关的数字更有用。在 Claude Code 里，Opus 5.6 开 max，在网站的编程助手指数上得 60 分，比 Antigravity CLI 里开 xhigh 的 Gemini 4 Neon 高 1 分。Sonnet 5.6 开 max 得 57 分。领先 1 分很小。倒是 9 项测试里，Opus 5.6 有 3 项拿到最高档位下的最高分：Terminal-Bench 4.1 是 73%，FrontierCode-AA 2.0 是 51%，AutomationBench-AA 是 92%。\n\n## 弱的地方\n\n在 AA-Briefcase 这项测试上，两个新模型都比上一代低。Opus 5.6 是 1758，Opus 5.5 是 1789。Sonnet 5.6 是 1732，Sonnet 5.5 是 1804。提升不是每项都有，如果你的活恰好落在这项测试考的那类任务上，一个平均分说明不了你那一份的情况。\n\n有一项进步很大。测模型多久会瞎编答案的那项，Opus 5.6 开 max 的编造率是 31%，Opus 5.5 是 50%。Sonnet 5.6 开 max 是 35%，之前是 43%。这是实打实的进步。但如果你的应用要回答客户的事实性问题，三分之一仍然不少。\n\n再说安全限制。据 ZDNet，两个模型都会标记大部分网络安全工作，包括恶意软件分析、红队演练（扮演攻击者来测试防御）、逆向工程和渗透测试。高级生物学研究和大部分密码学相关研究也会被标记。Opus 5.6 还会标记大语言模型预训练相关的工作。碰到这些话题，用户可能被切回更早的模型。Anthropic 说它刚开始偏保守，所以无害的请求也可能被拦。\n\n如果你做安全工具，让 AI 帮你查自己 App 的漏洞，或者要写加密相关的代码，先拿几个真实请求试试再依赖它。\n\nAnthropic 对 ZDNet 说，它把 Opus 5.6 压了一阵，直到生物学方面的防护达到更高的标准。另外那个至少六周的延迟，公司说针对的是下一次大型预训练，是跟这次发布分开做的决定。ZDNet 还引了一些学者和 AI 研究者的看法：封掉预训练研究，会让一家公司垄断智能，也妨碍外部的安全研究者。Anthropic 还发了一份安全说明文档（system card），里面写了什么，这里没法替它说。\n\n## 我会先测什么\n\n挑一个你的产品已经离不开的活。一条客服回复，一段摘要，一次代码修复都行。先用 Opus 5.6 低档跑，再用 xhigh 跑，最后用你现在在用的模型跑。记下花了多少钱，结果更好、一样还是更差。十到二十个真实例子，比任何图表都说明问题。\n\n如果你现在用 Opus 5.5 开 max，第一个该试的就是 Opus 5.6 低档。Artificial Analysis 给它的分数更高，每任务成本大约只有八分之一。更看重成本的话，Sonnet 5.6 开 high 是 54 分、1.40 美元。\n\n还有一个短时间的免费试用窗口。Anthropic 把 Pro、Max、Ultra、Team 和按席位计费的 Enterprise 套餐的用量上限翻倍，到 1 月 3 日太平洋时间下午 4 点。用户还有一次免费的额度重置，12 月 24 日太平洋时间晚上 11 点 59 分前用掉。名单里列的都是套餐，按 token 走 API 付费的没出现在里面。Anthropic 还说两个模型能在 Claude Duet 里用，没有更多细节。\n\n在看到你自己的活的成本之前，我不会做什么大的决定。"
+    }
+  },
+  "lab": [
+    {
+      "title": "AI photo apps without buying traffic: three niches people search for",
+      "url": "https://teardown.gaiya.cc/research/ai-photo-verticals/",
+      "feed": "teardown"
+    }
+  ]
+}
