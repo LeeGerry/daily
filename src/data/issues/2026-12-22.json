@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-22",
+  "publishAt": "2026-12-23T12:00:00Z",
+  "en": {
+    "intro": "Claude Opus 5.6 now requires data retention by default, which means what you send it gets kept. If your app passes customers' text to Claude, start with this one today.",
+    "items": [
+      {
+        "n": 1,
+        "headline": "Self-serve Claude Platform users: Opus 5.6 data is kept 30 days",
+        "takeaway": "Building on Claude's developer platform? Recheck what your privacy policy promises your users.",
+        "body": "Thirty days. That's how long Anthropic will keep the data your app sends to Claude Opus 5.6 if you signed up yourself on the Claude Platform, the self-serve developer side where your own app talks to Claude. Anthropic's changelog says that either Anthropic or your cloud provider holds the data for a month and then deletes it, apart from \"limited cases.\" It doesn't say what those cases are.\n\nAnthropic's reason is safety. Keeping data helps it spot attacks spread across many sessions, where each request looks harmless alone. It also says it doesn't train Claude on commercial customers' data without explicit permission.\n\nClaude Free, Pro, Max and Ultra plans are unchanged, including Claude Code.\n\nBigger customers get options. Enterprise accounts can use Zero Data Retention, where nothing is kept. Companies without an account team can apply through Anthropic's Verification Portal, though Anthropic hasn't said what it looks for. There's also Enterprise Frontier Safeguards: you encrypt and store your own data while Anthropic's automated systems watch for abuse. Anthropic recommends it but doesn't require it.\n\nIf your app sends users' text to Claude and your privacy page says you don't store anything, that sentence may now be wrong for anything running on Opus 5.6.\n\nToday, check which Claude model your app calls and how you signed up. Then reread your privacy policy. Either change the wording, or look into applying for Zero Data Retention.",
+        "note": null,
+        "category": "Platforms",
+        "card": "/cards/2026-12-22/1.png",
+        "sources": [
+          {
+            "title": "Claude Opus 5.6 requires data retention by default",
+            "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+            "site": "claude.com"
+          },
+          {
+            "title": "Claude Opus 5.6 requires data retention by default",
+            "url": "https://news.ycombinator.com/item?id=51009951",
+            "site": "Hacker News"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "Self-serve Claude Platform users: Opus 5.6 data is kept 30 days",
+      "body": "## What actually changed\n\nAnthropic's changelog for Claude Opus 5.6 makes one thing clear: if you're a self-serve customer on the Claude Platform, this model comes with data retention. Self-serve means you signed up on your own rather than through a sales team. Your data is kept for 30 days, held either by Anthropic or by your cloud provider, and then deleted. The changelog adds \"except in limited cases\" and doesn't say what those cases are.\n\nThe topic has been described as retention being required \"by default.\" The changelog doesn't use that phrase. It describes what self-serve Claude Platform customers get with Opus 5.6, and I'd keep to that wording. Anthropic also updated the page on December 22 to clarify who is affected, so the first version people read may have been vaguer.\n\nWhat stays the same: Claude Free, Pro, Max and Ultra plans, including Claude Code. Anthropic says there are no changes there. The page doesn't say whether anything else shifts for Claude Code or for API use beyond what the changelog states.\n\nAnthropic gives a safety reason. Some attacks are spread across several sessions, and each request on its own looks harmless. If the data is gone, nobody can see the pattern. Keeping it for 30 days lets Anthropic connect the dots. It also says it doesn't train Claude on commercial customers' data without their explicit permission. Both claims come from Anthropic alone, and no outside source backs them up.\n\n## The options, and who gets them\n\nThere are three tiers here.\n\nSelf-serve customers get the 30-day retention. That's the route for anyone who signed up without going through a sales team.\n\nEnterprise customers can use Zero Data Retention, usually shortened to ZDR. Nothing is kept. They can get it directly on the Claude Platform, or through cloud providers that have a tie to Anthropic or its partners.\n\nThen there's Enterprise Frontier Safeguards, or EFS. Here you encrypt and store your own data, while Anthropic's automated systems monitor it for abuse. Anthropic says neither its own staff nor the cloud provider's staff can access inputs and outputs under EFS. Anthropic recommends customers start implementing it, but says it isn't required for Opus 5.6. That's an odd pairing: recommended, yet optional. It reads like a signal about where Anthropic wants this to go.\n\nYou don't need a big company to try for ZDR. Companies without an account team can apply through Anthropic's Verification Portal. What the portal checks, and how often it says yes, hasn't been published. A one-person studio might get approved or might not. The only way to find out is to apply.\n\n## What a small maker should do with this\n\nStart with the boring check. Which Claude model does your app call, and did you sign up self-serve? If you're on a model other than Opus 5.6, this changelog doesn't say anything about you.\n\nIf you are on Opus 5.6, read your privacy policy as a user would. Phrases like \"we don't store your data,\" \"your text is deleted immediately\" or \"nothing leaves your device\" are the risky ones. Your own servers might keep nothing, and the statement can still be misleading if a provider you rely on keeps a copy for 30 days. Users won't care where the copy sits; what counts is whether you told them the truth.\n\nThere are a few ways to handle it. You can update the wording to say that text sent to an AI provider may be kept for up to 30 days. You can apply for ZDR if you qualify. Or you can decide the model isn't worth the change for your product. I'd lean toward fixing the wording first, since it's cheap and quick, and then deciding on the rest. I'm not a lawyer, and if you handle health, legal or children's data, the changelog's mention of \"stricter legal, contractual, or internal requirements\" is the part to take seriously.\n\n## What people are saying, and what nobody knows yet\n\nThe Hacker News thread is angry. Commenters call it a loss of goodwill and say they're moving to OpenAI or open-weight models, which are models you can run yourself. Some mock the policy. One calls it Anthropic \"speedrunning into irrelevance.\" That's opinion, and it's the sort of reaction any retention change gets.\n\nOne commenter guesses that government pressure is behind the change. Another says Anthropic has admitted to using customer data to build a competing product. Neither appears in the changelog, and nothing confirms either one. Treat both as unverified.\n\nWhat we don't know is a short list: what the \"limited cases\" are, what the Verification Portal looks for, and how far the requirement reaches beyond what the page says. Anthropic could answer all three with a short FAQ. Until it does, I'd write your privacy wording around the part that's clear, which is 30 days, and not around guesses about the exceptions."
+    }
+  },
+  "zh": {
+    "intro": "Claude Opus 5.6 现在默认要求保留数据，也就是你发给它的内容会被留存。如果你的 App 会把用户写的文字发给它，今天先看这一条。",
+    "items": [
+      {
+        "n": 1,
+        "headline": "Opus 5.6 对自助开发者留存数据 30 天",
+        "takeaway": "用 Claude 开发者平台做产品？回头看看隐私政策是怎么向用户承诺的。",
+        "body": "30 天。如果你是自己在 Claude Platform 上注册的开发者（就是让你的 App 去调用 Claude 的那个后台），用 Opus 5.6 时，App 发过去的内容会被保留 30 天，再删除。存的是 Anthropic，或者你用的云服务商。更新日志里写着「有限的例外情况」除外，但没说例外是哪些。\n\nAnthropic 给的理由是安全。有些攻击会拆到很多次对话里，单看每一条都很正常，数据留着才看得出规律。它还说，没有商业客户的明确许可，不会拿这些数据训练 Claude。这两句都是 Anthropic 自己说的，没有别的来源佐证。\n\nClaude 的 Free、Pro、Max、Ultra 套餐没有变化，Claude Code 也一样。\n\n大客户有别的选择。企业客户可以用零留存（ZDR），数据不存。没有客户经理的公司，可以去 Anthropic 的 Verification Portal 申请，审核看什么，Anthropic 没讲。还有一个 Enterprise Frontier Safeguards：数据由你自己加密保存，Anthropic 的自动系统负责查有没有滥用。Anthropic 建议开始用，但不强制。\n\n如果你的 App 会把用户输入的文字发给 Claude，隐私页上又写着「我们不保存任何内容」，用 Opus 5.6 的那部分，这句话可能已经不准了。\n\n今天可以做两件事。先查一下 App 调的是哪个 Claude 模型，账号是怎么注册的。再把隐私政策重读一遍，要么改措辞，要么去申请 ZDR。",
+        "note": null,
+        "category": "平台",
+        "card": "/cards/2026-12-22/1.png",
+        "sources": [
+          {
+            "title": "Claude Opus 5.6 requires data retention by default",
+            "url": "https://claude.com/changelog/claude-opus-5-6-data-retention",
+            "site": "claude.com"
+          },
+          {
+            "title": "Claude Opus 5.6 requires data retention by default",
+            "url": "https://news.ycombinator.com/item?id=51009951",
+            "site": "Hacker News"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "Opus 5.6 对自助开发者留存数据 30 天",
+      "body": "## 改了什么，谁受影响\n\nAnthropic 在更新日志里写明：自己注册的 Claude Platform 客户（也就是没经过销售团队、自己在网上开通的），用 Opus 5.6 是带数据留存的。数据由 Anthropic 或你的云服务商保存 30 天，然后删除。后面跟着一句「有限的例外情况除外」，例外是什么，日志没写。\n\n有人把这事概括成「默认强制留存」。日志里没有这个说法，它只讲了自助注册的 Claude Platform 客户用 Opus 5.6 会怎样。我就按它的原话来讲。这页在 12 月 22 日更新过一次，补充了谁受影响等细节。\n\n没变的部分：Claude Free、Pro、Max、Ultra 套餐，包括 Claude Code，Anthropic 说数据留存没有任何变化。至于 Claude Code 或 API（让 App 调用 Claude 的接口）的用法在日志之外还有没有别的变化，页面没提。\n\nAnthropic 给的理由是安全。有些复杂的攻击会拆在多次对话里，每个请求单看都很无害。数据一删，就没人能看出整体的规律。留 30 天，它才能把点连成线。它还说，没有商业客户的明确许可，不会拿数据训练 Claude。这两点都是 Anthropic 一家之言，没有外部来源验证。\n\n选项分三档。\n\n自助注册的客户，走 30 天留存，这是最普通的路径。\n\n企业客户可以用零留存，简称 ZDR，数据不存。可以直接在 Claude Platform 上用，也可以通过跟 Anthropic 或其合作方有关系的云平台用。\n\n第三档是 Enterprise Frontier Safeguards，简称 EFS。数据由你自己加密、自己存，Anthropic 的自动系统来监控有没有滥用。Anthropic 说，在 EFS 下，它自己的员工和云服务商的员工都看不到输入和输出。它建议客户开始用 EFS，同时说 Opus 5.6 并不要求。又推荐又不强制，我读下来，是在暗示它想往哪边走。\n\nZDR 不是只有大公司才能碰。没有客户经理的公司，可以通过 Anthropic 的 Verification Portal 申请。审核标准 Anthropic 没公布。一个人的小工作室能不能批下来，只有申请了才知道。\n\n## 小团队今天该做什么\n\n先做最无聊的检查：你的 App 调的是哪个 Claude 模型，账号是不是自助注册的。如果用的不是 Opus 5.6，这份日志跟你没关系。\n\n如果是，就把你的隐私政策当用户那样读一遍。「我们不保存你的数据」「你输入的文字会被立刻删除」「内容不会离开你的设备」，这类话最危险。你自己的服务器可能什么都没存，但你依赖的服务商留了一份 30 天的副本，这句话照样可能误导人。用户不关心副本放在哪，只关心你有没有跟他们说实话。\n\n处理办法有几种。把措辞改成「发送给 AI 服务商的文字可能被保留最长 30 天」。符合条件的话，去申请 ZDR。或者算一算，这个模型换过去值不值得。我会先改措辞，又快又便宜，剩下的再慢慢想。我不是律师，如果你处理的是健康、法律或儿童相关的数据，日志里提到的「更严格的法律、合同或内部要求」就是该认真对待的那部分，这类客户可以考虑 EFS。\n\n## 网上怎么说，还有哪些没人知道\n\nHacker News 上的评论很不客气。有人说这是 Anthropic 在丢用户的好感，说要转去 OpenAI 或开放权重模型（就是可以下载下来自己跑的模型）。有人嘲讽这个政策，一条评论说 Anthropic 是在「speedrunning into irrelevance」，大意是加速把自己跑成无关紧要。这些是情绪和观点，任何一次留存政策调整，评论区大概都是这个反应。\n\n还有一位评论者猜，背后有政府压力。另一位说 Anthropic 承认过用客户数据做竞品。这两条日志里都没有，也没有任何证据能确认，当成未证实的说法就好。\n\n真正没弄清的事不多：「有限的例外情况」到底是什么，Verification Portal 看什么标准，这个要求在页面写明的范围之外还延伸到哪里。Anthropic 写一份简短的常见问题页就能答完。在那之前，隐私政策的措辞我会围绕已经明确的那一条来写，也就是 30 天，别去猜例外。"
+    }
+  },
+  "lab": [
+    {
+      "title": "AI photo apps without buying traffic: three niches people search for",
+      "url": "https://teardown.gaiya.cc/research/ai-photo-verticals/",
+      "feed": "teardown"
+    }
+  ]
+}
