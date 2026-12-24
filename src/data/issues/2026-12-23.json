@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-23",
+  "publishAt": "2026-12-24T12:00:00Z",
+  "en": {
+    "intro": "Claude 5.6 no longer promises its answers will come back in a fixed format your app can read (JSON), and you still get billed when that format breaks. If your product reads those answers automatically, check that first today, then work through the other four items below.",
+    "items": [
+      {
+        "n": 1,
+        "headline": "Claude after 5.5 may break your format and still bill you",
+        "takeaway": "Check every Claude reply before your app uses it, and stay on 5.5 or earlier until you've read the docs.",
+        "body": "On Anthropic's own API, a request that fails to follow your format can still come back marked as a success. And you still pay for it. That's what Notebookcheck reports after Anthropic updated its documentation for structured outputs. That's the feature where you tell Claude to reply in a fixed layout (a schema) so your app can read the answer without guessing.\n\nAccording to the article, the guarantee holds for Claude 5.5 and earlier. On models after 5.5, including Claude 5.6, the reply might not match your layout. Failures can look like an empty answer, half-written data, or a missing tool call. That last one can also cancel follow-up steps queued behind it. A flag inside the reply says something went wrong, but Anthropic's official code libraries reportedly won't retry or clearly warn you.\n\nAnthropic says failed responses are charged, including inside batch jobs the platform labels 'succeeded'. Hidden text the model writes before your data is billed too, and it counts toward your response length limit. Anthropic now suggests roughly doubling that limit.\n\nNothing gets rerouted silently, though. Your requests stay on the older models unless you opt in.\n\nIf your app reads Claude's replies automatically, say an invoice scanner or a recipe importer, a bad reply can break a screen and still show up on your bill. Today, find out which Claude model your app calls and keep it on 5.5 or earlier for now. Check every reply against your layout before using it. Retry a failed one once or twice, and cap the retries so a bad loop can't run up a bill.\n\nThis rests on one article. It quotes no Anthropic text and gives no dates, so read Anthropic's own page before you change anything.",
+        "note": null,
+        "category": "Models",
+        "card": "/cards/2026-12-23/1.png",
+        "sources": [
+          {
+            "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+            "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+            "site": "notebookcheck.net"
+          },
+          {
+            "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+            "url": "https://news.ycombinator.com/item?id=51022703",
+            "site": "Hacker News"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "Claude after 5.5 may break your format and still bill you",
+      "body": "## What Notebookcheck says changed\n\nThe whole story comes from one Notebookcheck article. It says Anthropic updated its documentation for structured outputs. That's the feature where you give Claude a template for its reply, called a schema, and the answer is supposed to fit it every time. Apps depend on this because software reading a reply can't cope with 'close enough'.\n\nAccording to the article, the warning now reads that on models later than Claude 5.5, the output might never match your schema. The cutoff follows version numbers, not release dates. Claude 5.5 is described as unaffected, along with two models called Fable 5.2 and Mythos Preview. Those two names appear only in this article, and I can't tell you what they are.\n\nThe article calls this a walk-back of Anthropic's guarantee of valid output. 'Walk-back' and 'quietly updated' are Notebookcheck's framing. It gives no quote from Anthropic's page, no link to it, and no date for either the change or the Claude 5.6 release. Until someone reads the original text, treat the details as reported, not confirmed.\n\nAnthropic reportedly won't send schema requests to newer models through aliases or default fallbacks. You have to route them there on purpose. So nothing should change under your feet by accident.\n\n## The costs that are easy to miss\n\nThe most expensive-sounding claim is about billing. Anthropic reportedly charges for failed schema responses, including inside batch jobs that the platform labels 'succeeded'. On the direct API, a failure is still reported as a success, with a flag buried in the reply. If your code only looks at the success status, it will happily pass along an empty or half-written answer.\n\nThe article says Anthropic's official code libraries won't retry automatically or make the failure obvious. Other platforms behave differently. Amazon Bedrock rejects bad calls outright, which is at least honest. OpenAI-compatible setups wrongly report that a length limit was hit, which would send you debugging the wrong problem. Whether anyone has confirmed those platform behaviors independently is unknown.\n\nThen there's hidden text. The article says the model can write text before the data or tool call that the API never returns to you. You're billed for it, and it counts toward your response length limit. Anthropic now suggests roughly doubling the limit to avoid cut-off answers. The article gives no basis for that number. Doubling a limit raises your worst-case cost per request, so watch your bill after you do it.\n\nThere are smaller side effects too. Anthropic warns that newer models may invent details for fields you left empty, ignore optional data you provided, or stop a list after one item. Sending lots of different schemas can use up your organization's share of the preparation work Anthropic does on each new layout. That can trigger rate limit or overload errors, and reportedly block even layouts that were already prepared. Streaming gets chunkier, with pauses up to 30 seconds. Combine structured outputs with built-in web search and citations disappear entirely. The article doesn't say whether the pauses and the lost citations happen in every setup.\n\nIn fairness, newer models also get something. The article says several of Claude 5.5's complexity restrictions are gone, the cap on strict tools rises from 20 to 256 per request, and fixed preset values are followed more faithfully. If your layouts were awkwardly simple because of the old limits, that matters.\n\n## What I'd do this week\n\nStart by finding out which Claude model each of your apps actually calls. If it's 5.5 or earlier and you've pinned it, you're probably fine for now. If you use a general alias that might move, pin it. Anthropic reportedly won't reroute silently, so staying put is a real choice.\n\nNext, stop trusting the success status on its own. Check every reply against your layout before your app uses it. If it fails, retry once or twice, then fall back to something sensible, such as an error message or a manual queue. Cap the retries. Each failed attempt is billed, so an endless loop is a cost bug as well as a reliability one.\n\nThe comments on the article point the same way. One commenter says validating against a schema and retrying was the right habit all along. Another notes that even a 0.1% failure rate adds up across many requests. Other commenters speculate about money pressure or a tokenizer change behind all this. That's speculation, and the article offers no reason for the change.\n\nIf failures would cost you real money or real customers, it's fair to look at other providers. I wouldn't switch on one article's say-so. Read Anthropic's documentation and billing page first, and confirm the wording yourself. Then run a small test on your own data and count how often replies fail and what they cost."
+    }
+  },
+  "zh": {
+    "intro": "Claude 5.6 不再保证 AI 的回答一定是固定格式（JSON，程序能直接读的那种），格式出错时照样收费。如果你的产品靠程序自动读取这些回答，今天先查这一条，再看另外四条。",
+    "items": [
+      {
+        "n": 1,
+        "headline": "Claude 5.5 之后的模型可能不守格式，失败还收费",
+        "takeaway": "每条 Claude 回复先校验再用，重试设上限，读完官方文档前先留在 5.5。",
+        "body": "在 Anthropic 自家接口上，Claude 没按你要的格式回答，请求照样显示“成功”，钱照样扣。这是 Notebookcheck 的报道，起因是 Anthropic 改了“结构化输出”的文档。这个功能是你给 Claude 一个固定格式（也叫 schema），让它每次都照着答，程序就不用猜。\n\n报道说，Claude 5.5 不受影响，5.5 之后的模型（包括 Claude 5.6）不再保证格式。失败的样子可能是空回复、写到一半的数据，或者漏掉一次工具调用，排在后面的步骤也可能跟着取消。回复里有个标记会提示出错了，但官方代码库据说不会自动重试，也不会明显提醒你。\n\nAnthropic 的说法是，失败的回复照样收费，一次丢一大批请求的批处理里，被标成“成功”的也算。模型在数据前面写的隐藏文字同样计费，还占回复长度上限。Anthropic 现在建议把这个上限大致翻一倍。\n\n也有好消息：请求不会被悄悄转到新模型，你得自己点头才会换。\n\n如果你的 App 自动读 Claude 的回复，比如扫发票、导入菜谱，一条坏回复可能让页面崩掉，账单上还留着它。今天先查一下 App 调的是哪个 Claude 版本，暂时留在 5.5。每条回复用之前先对一遍格式，失败就重试一两次，再给重试设个上限，免得死循环烧钱。\n\n目前只有 Notebookcheck 一家在报，没引 Anthropic 原文，也没给日期。动手改之前，先去看 Anthropic 自己的文档。",
+        "note": null,
+        "category": "模型",
+        "card": "/cards/2026-12-23/1.png",
+        "sources": [
+          {
+            "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+            "url": "https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html",
+            "site": "notebookcheck.net"
+          },
+          {
+            "title": "Claude 5.6 kills guaranteed JSON outputs and bills you when it fails",
+            "url": "https://news.ycombinator.com/item?id=51022703",
+            "site": "Hacker News"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "Claude 5.5 之后的模型可能不守格式，失败还收费",
+      "body": "## Notebookcheck 说改了什么\n\n整件事只有 Notebookcheck 一篇报道。它说 Anthropic 改了“结构化输出”的文档。这个功能是你给 Claude 一个回复模板（行话叫 schema），它每次都得照着填。做 App 的人离不开它，因为程序读回复，不接受“差不多”。\n\n按报道，文档现在警告：在 5.5 之后的模型上，输出可能始终对不上你的模板。分界线按版本号算，不按发布时间。Claude 5.5 不受影响，另外两个叫 Fable 5.2 和 Mythos Preview 的模型也不受影响。报道没解释这两个名字是什么。\n\n报道把这件事称为 Anthropic 收回了“保证输出合格”的承诺。“收回”和“悄悄更新”都是 Notebookcheck 的说法。它没引 Anthropic 页面上的原话，没给链接，也没给文档改动和 Claude 5.6 发布的日期。有人读过原文之前，细节只能当作“据报道”。\n\n另一点是，Anthropic 据说不会通过别名或默认的备用方案，把带模板的请求悄悄转给新模型。要换，你得自己指定。所以不会有人半夜替你换掉底层模型。\n\n## 容易漏看的几笔花销\n\n最扎眼的是计费。报道说，Anthropic 对失败的回复照样收费，一次提交一大批请求的批处理也一样，哪怕平台把那一条标成了“成功”。在直接调用的接口上，失败同样显示成功，只是回复里藏着一个出错标记。如果你的代码只看成功状态，一份空回复或半截数据就会被原样传下去。\n\n报道还说，Anthropic 的官方代码库不会自动重试，也不会把失败摆在明面上。其他平台各有各的脾气：Amazon Bedrock 直接拒绝坏请求，至少老实。兼容 OpenAI 接口的用法会错报成“长度到顶了”，让你去查错地方。这些平台上的表现有没有人独立验证过，目前不知道。\n\n还有隐藏文字。报道说，模型可能在数据或工具调用之前先写一段文字，接口不会还给你，但要计费，还占你设的回复长度上限。Anthropic 现在建议把上限大致翻一倍，免得回复被截断。这个数字的依据报道没给。上限翻倍，单次请求最坏情况的花费也跟着涨，改完要盯一阵账单。\n\n小毛病也有。Anthropic 提醒，新模型可能给你留空的字段编内容，忽略你给的可选数据，或者列表只写一项就停。一次发太多不同的模板，会用光你所在组织的“模板预处理”份额，引发限流或过载的报错，据说连已经处理过的模板也会被挡住。流式输出会变成一阵一阵的，中间可能停顿长达 30 秒。结构化输出和内置的网页搜索一起用，引用来源会整个消失。停顿和引用丢失是不是所有配置下都会发生，报道没说。\n\n公平地讲，新模型也有得到的东西。报道说，Claude 5.5 的几条复杂度限制没了，严格工具的上限从每次请求 20 个提到 256 个，固定的预设值也遵守得更好。如果你以前的模板被旧限制逼得很简陋，这点有用。\n\n## 这周可以做的事\n\n先查清楚每个 App 实际调用的是哪个 Claude 模型。如果钉死在 5.5 或更早，眼下大概没事。如果用的是可能漂移的通用别名，就钉住。Anthropic 据说不会悄悄转接，留在原地是个真实的选项。\n\n接着，别再只信成功状态。每条回复用之前先对一遍你的模板，不对就重试一两次，再不行就退到一个说得过去的做法，比如提示出错，或者丢进人工处理队列。重试要设上限。每次失败都收费，死循环既是可靠性问题，也是成本问题。\n\n文章下面的评论也是这个方向。有人说，按模板校验加重试本来就是该有的习惯。有人算了一笔账，哪怕失败率只有 0.1%，请求一多也会累积。还有人猜是成本压力，或者分词方式（模型切开文字的办法）变了，这些都只是猜测，报道没给出改动的原因。\n\n如果失败会让你损失真金白银或真实客户，看看别家服务商也合理。但我不会凭一篇报道就换。先去读 Anthropic 的文档和计费页，自己确认措辞，再拿自己的数据跑一个小测试，数数多久失败一次，失败一次花多少钱。"
+    }
+  },
+  "lab": [
+    {
+      "title": "AI photo apps without buying traffic: three niches people search for",
+      "url": "https://teardown.gaiya.cc/research/ai-photo-verticals/",
+      "feed": "teardown"
+    }
+  ]
+}
