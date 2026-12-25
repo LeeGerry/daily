@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-24",
+  "publishAt": "2026-12-25T12:00:00Z",
+  "en": {
+    "intro": "Anarlog is a meeting notepad that takes your notes with AI, keeps them on your own computer, and lets you plug in your own AI account. It's open source, so anyone can read the code, and it's pitched as an alternative to Granola.",
+    "items": [
+      {
+        "n": 1,
+        "headline": "Anarlog: open-source meeting notes, no bot in the call",
+        "takeaway": "Local, bring-your-own-key meeting notes now exist as open source. Test it, or study the niche.",
+        "body": "No bot joins your call. That's the whole pitch of Anarlog, an open-source meeting notepad that the project's GitHub page calls an alternative to Granola, another AI meeting-notes app. It listens to your computer's audio instead of sending a recording guest into the meeting.\n\nNotes are stored on your own machine in a SQLite database, which is a simple database file your computer keeps for itself. Turning speech into text can happen on your machine too. Live transcription needs a supported Apple Silicon Mac. On Windows, Linux and Apple Silicon, the built-in Whisper models (an open speech-to-text system) work in batches, not live. Intel Macs are pointed to a separate transcription server or a provider you choose.\n\nFor the AI summaries, you can paste in your own key from a supported provider. That's \"bring your own key.\" Or you can point it at a model running on your computer, using a program like Ollama or LM Studio. The license is MIT, so anyone can copy and reuse the code, including you.\n\nLocal recording and notes need no account. Hosted AI, encrypted sync and sharing are the paid Pro tier, and that hosted service runs in the US.\n\nIf you sell to people who dislike a bot sitting in their call, or who don't want recordings on someone else's server, this shows a niche that already has working software. It's also something you could fork or compete with.\n\nIf you take customer calls, install it and run a test call with a friend. Windows and Linux builds are Beta, so expect rough edges. I can't tell you yet how it compares with Granola or Otter feature by feature.",
+        "note": null,
+        "category": "Tools",
+        "card": "/cards/2026-12-24/1.png",
+        "sources": [
+          {
+            "title": "fastrepl/anarlog",
+            "url": "https://github.com/fastrepl/anarlog",
+            "site": "GitHub"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "Anarlog: open-source meeting notes, no bot in the call",
+      "body": "## What it actually does\n\nAnarlog's GitHub page describes it as an open-source, local-first AI notepad for meetings, and as an alternative to Granola. \"Local-first\" means the app treats your computer as the main home for your data, not a company's server.\n\nThe first design choice is the audio. Anarlog listens to your device's audio, so there's no bot joining the call as a participant. How it captures that audio on each platform isn't spelled out beyond \"device audio.\" The notes go into a SQLite database on your machine. If you've never met it, SQLite is a tiny database that lives in a single file. It's a common choice for apps that want to store things locally without running a server.\n\nTranscription is where the platform details start to matter. Live on-device transcription, using Soniqo or Apple Speech, needs a supported Apple Silicon Mac. The built-in Whisper models, an open speech-to-text system, run on-device on Apple Silicon, Windows and Linux. They work in batches, not live. On x86-64 Linux they also need a CPU with certain features (AVX2, FMA, F16C and BMI2). On an Intel Mac, the README tells you to use a local transcription server or a provider you pick.\n\nSo \"on-device\" is true, but live text on screen during the meeting is a Mac-with-Apple-chip feature for now.\n\nThe platform list is uneven. macOS 15 or later is the cleanest path, with a Homebrew install or a DMG download. Windows 10 and 11 (x64) is Beta, from the Microsoft Store or WinGet. Linux is Beta too. It has a signed APT repository for Debian 13 and Ubuntu 24.04 or later, an Arch PKGBUILD, and an AppImage for other distributions with glibc 2.39 or later. On older releases the package installs but the app doesn't start. Each release carries a SHA-256 checksum per build and is published on GitHub Releases, so you can verify what you downloaded.\n\n## Where your data goes\n\nThe privacy story is better than most, and it still has edges worth knowing.\n\nLocal recording and notes don't need an account. For the AI part, you have two routes. One is to bring your own API key for a supported provider, which means you use your own account with an AI company instead of going through Anarlog. The other is to use any OpenAI-compatible local server. Ollama and LM Studio are the examples named. With a local server, summaries and chat run on your computer.\n\nThen there's the paid Pro tier. Hosted AI, encrypted CloudSync and sharing are Pro features. The hosted side of Pro is based in the US. For Pro users, syncing turns itself on once the encryption setup is done, and there's a switch to turn it off in the Sync part of settings. If you're a Pro user in a country with data-location rules, or you have clients who ask where their call data goes, that's worth reading before you subscribe.\n\nThe smaller detail is web search. When you're signed in and a chat looks something up online, the words of that search get sent to Anarlog's own hosted service, even if the model itself runs on your machine. So if you were planning to say \"nothing ever leaves my machine,\" that sentence needs an asterisk. Pairing a local model with a signed-in chat that searches the web is easy to do by accident.\n\nThere's also a basic point that has nothing to do with software. Recording without a visible bot doesn't remove the need to tell people they're being recorded. A bot at least announces itself. With a tool like this, that job falls to you.\n\n## The gap it points at\n\nFor anyone building their own small product, the shape of the offer is the useful part.\n\nThe core is free and open under the MIT license, which lets anyone reuse the code. The paid tier sits on the things that are annoying to run yourself: hosted AI, synced and encrypted notes across devices, and sharing. That's a familiar pattern. Give away the local piece, charge for the parts that need a server and ongoing cost. Anarlog's page gives no pricing or usage numbers, so there's no sign yet whether enough people pay.\n\nBring-your-own-key is the other lever. It moves the AI bill to the user, so the maker doesn't carry a per-minute cost for every summary. It also lets privacy-minded users choose where their text goes. The tradeoff is setup. A person who has never made an API key will stumble, and the local-server route asks even more of them. A shop owner who just wants notes may never get past that screen.\n\nThat leaves room for makers on either side. You could copy the model for a different kind of recording, such as voice memos, interviews or site visits. Or you could compete by making the setup simpler, and aim at people who want the privacy without the plumbing.\n\nNo release version or date is given. I can't tell you where Anarlog is better or worse than Granola or Otter. There's no community reaction to read yet either. And the Windows and Linux Beta labels mean the cross-platform pitch is a promise more than a finished fact.\n\nMy view: it's a credible proof that a bot-free, local-first notepad is something one team can ship in the open. I'd test it on a throwaway call this week and hold off on putting it in front of clients until I'd seen it work on my own hardware."
+    }
+  },
+  "zh": {
+    "intro": "Anarlog 是一个用 AI 记会议笔记的小工具，笔记留在自己电脑上，AI 接你自己的账号（也就是自带 key）。代码开源，谁都能看，定位是 Granola 的替代品。",
+    "items": [
+      {
+        "n": 1,
+        "headline": "Anarlog：开源会议记录，不拉机器人进会议",
+        "takeaway": "笔记存本地、AI 密钥自己带的会议记录，已经有开源版本。可以试用，也可以研究这个方向。",
+        "body": "开会时没有机器人进场，这就是 Anarlog 的全部卖点。它是 GitHub 上的开源项目，自称是 Granola（另一款 AI 会议记录软件）的替代品。它不往会议里拉一个“录音嘉宾”，直接听你电脑的声音。\n\n笔记存在你自己电脑上的一个 SQLite 数据库里，说白了就是一个本地文件。语音转文字也能在本机做。想边开会边出字，得有苹果自家芯片的 Mac。Windows、Linux 和苹果芯片 Mac 上，内置的 Whisper（一个开源的语音转文字模型）只能会后成批处理，不能实时。Intel Mac 要接本地转写服务，或者自己挑一家服务商。\n\nAI 总结这块，可以填你自己的 API 密钥（也就是“自带钥匙”），也可以接电脑上跑的模型，比如 Ollama、LM Studio。协议是 MIT，代码谁都能拿去改。\n\n只在本地录音、记笔记，不用注册账号。云端 AI、加密同步、分享是付费的 Pro，服务器在美国。\n\n如果你的客户不喜欢会议里坐着个机器人，或者不想让录音躺在别人的服务器上，这个方向已经有人做出能用的软件了。你可以拷一份代码自己改，也可以去跟它竞争。\n\n常开客户电话的话，找个朋友打一通测试电话试试。Windows 和 Linux 版还是 Beta，会有毛边。跟 Granola、Otter 逐项比起来怎样，我现在说不上来。",
+        "note": null,
+        "category": "工具",
+        "card": "/cards/2026-12-24/1.png",
+        "sources": [
+          {
+            "title": "fastrepl/anarlog",
+            "url": "https://github.com/fastrepl/anarlog",
+            "site": "GitHub"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "Anarlog：开源会议记录，不拉机器人进会议",
+      "body": "## 它到底做什么\n\nAnarlog 的 GitHub 页面把它说成一个开源的、本地优先的 AI 会议记事本，是 Granola 的替代品。“本地优先”的意思是，你的电脑才是数据的主要住处，不是哪家公司的服务器。\n\n第一个设计选择在声音上。它听的是你设备上的音频，所以不会有机器人作为“参会者”进到会议里。至于每个系统上具体怎么抓到这些音频，页面只写了“设备音频”四个字，没有展开。笔记存进你电脑上的 SQLite 数据库。没听过的话，SQLite 是一种小型数据库，整个就是一个文件，很多想把数据存在本地、又不想架服务器的应用都用它。\n\n转文字这块，平台差别就出来了。边开会边出字，用的是 Soniqo 或 Apple Speech，这需要一台受支持的苹果芯片 Mac。内置的 Whisper（一个开源的语音转文字模型）在苹果芯片、Windows、Linux 上都能在本机跑，但只能成批处理，开完会再出字。在 x86-64 的 Linux 上，CPU 还得支持几项特定功能（AVX2、FMA、F16C 和 BMI2）。如果你用的是 Intel Mac，README 的说法是去接一个本地转写服务，或者用你自己选的服务商。\n\n所以“在本机转写”这句话没错，但开会时屏幕上实时出字，目前只有苹果芯片的 Mac 能做到。\n\n平台支持并不均匀。macOS 15 或更新版本最顺，可以用 Homebrew 装，也可以下载 DMG 安装包。Windows 10 和 11（x64）是 Beta，从微软商店或 WinGet 安装。Linux 也是 Beta，有给 Debian 13 和 Ubuntu 24.04 及更新版本用的带签名 APT 软件源，有 Arch 的安装脚本，其他发行版可以用 AppImage，要求 glibc 2.39 或更高。更老的系统上，软件包能装上，但程序起不来。每个版本的每个安装包都附带 SHA-256 校验码，发布在 GitHub Releases 上，下载后可以自己核对有没有被动过。\n\n## 你的数据去哪儿了\n\n数据最后落在哪儿，要看你怎么配，有几个边角要知道。\n\n只在本地录音、记笔记，不需要账号。AI 部分有两条路。一条是填你自己的 API 密钥，接页面支持的某家服务商。页面没写支持哪几家。另一条是接任何兼容 OpenAI 接口的本地服务，页面举的例子是 Ollama 和 LM Studio。接本地服务的话，总结和聊天都在你电脑上跑。\n\n再说付费的 Pro。云端 AI、加密的 CloudSync 同步、分享，都属于 Pro。Anarlog 的云服务在美国。对 Pro 用户来说，加密设置完成后同步会自动打开，想关的话，在设置里的同步选项里关掉。如果你所在的地区对数据存放位置有规定，或者你的客户会问通话数据去了哪里，订阅之前最好先读一下这段。\n\n还有个小细节是联网搜索。登录状态下，聊天里要上网查东西时，搜索的那串词会发到 Anarlog 自己的云服务，哪怕模型本身跑在你电脑上。所以想跟客户说“数据绝对不出我的电脑”，这句话得加个星号。\n\n另外有一点跟软件无关。没有机器人在场，不等于可以不告诉别人你在录音。机器人至少会自己报到，用这类工具，打招呼这件事就落到你头上了。\n\n## 它指出的空缺\n\n对自己做小产品的人来说，这套打法的形状最有参考价值。\n\n核心部分免费开源，用 MIT 协议，谁都能拿去用。收费的部分放在自己搞很麻烦的地方：云端 AI、跨设备同步和加密、分享。这套路不新鲜：本地那块送出去，需要服务器、有持续成本的部分收钱。Anarlog 页面没给价格，也没给用户数，所以现在看不出愿意付费的人够不够多。\n\n“自带密钥”是另一个杠杆。它把 AI 的账单转给了用户，开发者不用为每一次总结掏成本，在意隐私的用户也能自己决定文字发给谁。代价是上手门槛。从没申请过 API 密钥的人会卡住，接本地服务那条路要求更高。一个只想要笔记的店主，可能连设置页都过不去。\n\n这就给两边都留了位置。你可以把这个模式搬到别的录音场景，比如语音备忘、访谈、上门看现场。也可以反过来竞争，把设置做得更简单，瞄准想要隐私又不想折腾的人。\n\n页面没给版本号和发布日期。跟 Granola、Otter 比，Anarlog 哪里强哪里弱，我说不上来。社区的反应也还没有。Windows 和 Linux 都是 Beta，跨平台目前更像一个承诺，还算不上现成的事实。\n\n我的看法：不拉机器人、数据留本地的会议记事本，现在已经有一个公开的开源版本可以去看。我会先拿一通无关紧要的电话试试，等在自己的电脑上亲眼看它跑通，再考虑拿到客户面前用。"
+    }
+  },
+  "lab": [
+    {
+      "title": "AI photo apps without buying traffic: three niches people search for",
+      "url": "https://teardown.gaiya.cc/research/ai-photo-verticals/",
+      "feed": "teardown"
+    }
+  ]
+}
