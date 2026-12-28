@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-27",
+  "publishAt": "2026-12-28T12:00:00Z",
+  "en": {
+    "intro": "Agent-Reach is one tool that lets an AI agent read and search Twitter, Reddit, YouTube and more. Here's what that could mean if you do market research or keep an eye on what people say about your product.",
+    "items": [
+      {
+        "n": 1,
+        "headline": "Agent Reach lets your AI assistant read YouTube and Reddit",
+        "takeaway": "Free and open source, but check each site's scraping rules before pointing it at your accounts.",
+        "body": "Agent Reach is a free tool that lets an AI assistant on your own computer read and search sites like YouTube, Reddit, Bilibili and GitHub. You install it by pasting one sentence into the assistant. The project's README on GitHub says it works with Claude Code, Codex and Cursor, among others.\n\nThe free version lists 14 sources, grouped as default, optional and experimental. YouTube, GitHub, the open web, Bilibili (a Chinese video site) and V2EX (a Chinese developer forum) work by default. Reddit, LinkedIn and a few Chinese platforms are optional. You ask your agent to switch them on and it installs what it needs. Twitter, Facebook and Instagram are labelled experimental. The README says they may stop working at any time, because those sites keep getting stricter about scraping (software copying pages automatically).\n\nIf you want your assistant to dig through Reddit threads, YouTube videos or competitor chatter, the free version is a cheap experiment. The README says the free version can't post anything and keeps your login on your machine.\n\nSeveral sources need you to log in with your own account. Turning YouTube videos into text needs a key from Groq or OpenAI. TikTok, Douyin and WeChat are only in the paid cloud version, which charges per successful call with no subscription.\n\nBefore you try it, read each site's terms of service. Automated reading with your login may break their rules, so I'd use a spare account. A package called agent-reach on PyPI, a public library of Python software, is a different project, and the README says not to install it.",
+        "note": null,
+        "category": "Tools",
+        "card": "/cards/2026-12-27/1.png",
+        "sources": [
+          {
+            "title": "Panniantong/Agent-Reach",
+            "url": "https://github.com/Panniantong/Agent-Reach",
+            "site": "GitHub"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "Agent Reach lets your AI assistant read YouTube and Reddit",
+      "body": "## What you get for free\n\nAgent Reach is an open-source tool, under the MIT license (one of the most relaxed ones), that gives an AI assistant running on your own computer the ability to read and search a list of websites. The project's README says it works with Claude Code, Codex, Cursor, OpenClaw and WorkBuddy. Setup is meant to be a single sentence you paste into the assistant. It needs Python 3.10 or newer, a programming language, installed on the machine.\n\nThe free version lists 14 sources in three tiers. The default tier is Bilibili, V2EX, GitHub, YouTube and the open web. Bilibili subtitles need you to log in by scanning a QR code. The optional tier covers Xiaohongshu, Xueqiu, Boss, Xiaoyuzhou, LinkedIn and Reddit. You turn these on by asking your agent, which then installs the extra software itself. The experimental tier is Twitter, Facebook and Instagram.\n\nThe headline version of this story says one tool reads Twitter, Reddit and YouTube. That's only partly right. YouTube is a default, Reddit is optional, and Twitter sits in the tier the README says can break at any time.\n\nThe README also says the free version is read-only when it comes to posting, and that your login state stays on your machine. It says nothing is uploaded and password stores aren't read. Those are the author's claims. I haven't seen anyone outside the project test them.\n\n## Where it gets shaky\n\nStart with the experimental tier. The README itself warns that Twitter, Facebook and Instagram may stop working because anti-scraping measures (the ways sites block software that copies their pages) keep getting stricter. If your plan depends on one of those, treat it as a bonus and don't build on it.\n\nThen there's logging in. Several sources need you to sign in with your own account. The README says the agent never logs in for you and never asks for your password. Even so, the login state sits on your computer, and a tool acting under your account is acting as you. If a platform dislikes automated reading, your account is the one that gets flagged. I'd use a spare account for anything that needs it. Check each platform's terms of service first. Scraping rules differ from site to site, and the README can't tell you what's safe for your situation.\n\nTranscription is another cost. Turning YouTube and Xiaoyuzhou audio into text needs a key from Groq or OpenAI. A key is a private password-like code that ties usage to your account with that company. So the free tool can still lead to a bill, depending on how much you transcribe. The README doesn't say what that would run.\n\nThe README has one safety note worth repeating. A package named agent-reach on PyPI, a public library where Python software is shared, is not this project. The README says not to install it from there. Typing the wrong name into an installer is an easy way to pull in someone else's code.\n\n## Free or cloud\n\nThe README also offers a paid cloud version for people who can't or don't want to run things locally, including users of web and mobile AI apps. It says billing is pay-as-you-go with no subscription, charges only for successful calls, and covers more than 60 data sources. Douyin, TikTok and WeChat are only in the cloud version. The README gives no per-call price, and I'd want one before counting on it.\n\nSome things remain unknown. The README shows a Trendshift badge saying \"#1 Repository of the Day\", but I can't verify the date or the ranking. Star counts and sponsor terms are shown there too, unverified. There's no community discussion to go on, so I can't tell you how well it holds up in daily use.\n\nIf you already work in a local coding assistant and have a research question that lives on YouTube, Reddit or GitHub, this is worth an afternoon. Start with the default sources, which need the least setup. Keep a spare account for anything that needs a login. Skip the experimental sources until you've seen them work for a few weeks. If you mostly use a web or mobile AI app, the free version isn't built for you, and the cloud one is a decision to make once pricing is clear."
+    }
+  },
+  "zh": {
+    "intro": "Agent-Reach 是一个工具，能让 AI 助手直接读、搜 Twitter、Reddit、YouTube 等网站。如果你要做调研，或者想看看大家怎么聊你的产品，今天这条值得看一眼。",
+    "items": [
+      {
+        "n": 1,
+        "headline": "AI 助手免费读 YouTube 和 Reddit",
+        "takeaway": "免费开源，但自动读取要用你的账号登录，先看各平台规则，最好用小号。",
+        "body": "有个免费的开源小工具叫 Agent Reach，能让你电脑上的 AI 编程助手去读、去搜 YouTube、Reddit、B 站、GitHub 这些网站。装法是往助手里贴一句话，剩下它自己装。README 里写着，Claude Code、Codex、Cursor 都能用。\n\n免费版列了 14 个来源，分三档。默认能用的有 B 站、V2EX、GitHub、YouTube 和普通网页，其中 B 站字幕要扫码登录。可选的有小红书、雪球、Boss 直聘、小宇宙、LinkedIn 和 Reddit，对助手说一声，它会把要用的软件装好。Twitter、Facebook、Instagram 在实验档，README 自己说随时可能失效，因为这些网站防爬越来越严（防爬就是拦住自动复制网页内容的程序）。\n\n所以标题里那句“一个工具读 Twitter、Reddit、YouTube”，只对了一半。YouTube 是默认，Reddit 要手动开，Twitter 排在最不稳的那档。\n\n免费版只能读，不能替你发帖，登录状态留在你自己的电脑上。把 YouTube 和小宇宙的音频转成文字，要另外准备 Groq 或 OpenAI 的密钥。抖音、TikTok、微信只有付费的云端版有，云端版按成功的调用次数收费，不用订阅，号称覆盖 60 多个数据源。\n\n如果你本来就在用本地的 AI 编程助手，想看看 Reddit 帖子或 YouTube 视频里用户怎么聊竞品，先拿默认那几个来试，最省事。用自己的账号让程序自动读取，可能违反平台规定，我会用个小号。\n\n另外，PyPI（Python 软件的公共下载站）上有个同名的 agent-reach，不是这个项目，README 让大家别从那里装。",
+        "note": null,
+        "category": "工具",
+        "card": "/cards/2026-12-27/1.png",
+        "sources": [
+          {
+            "title": "Panniantong/Agent-Reach",
+            "url": "https://github.com/Panniantong/Agent-Reach",
+            "site": "GitHub"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "AI 助手免费读 YouTube 和 Reddit",
+      "body": "## 免费版能干什么\n\nAgent Reach 是个开源工具，用 MIT 许可证（最宽松的开源许可之一）。它给你电脑上的 AI 助手加一项本事：读、搜一批网站。README 里写着，Claude Code、Codex、Cursor、OpenClaw 和 WorkBuddy 都能用。装法设计成往助手里贴一句话。电脑上要有 Python 3.10 或更新的版本，这是一种编程语言。\n\n免费版列了 14 个来源，分三档。默认档是 B 站、V2EX、GitHub、YouTube 和普通网页，其中 B 站字幕要你扫码登录。可选档有小红书、雪球、Boss 直聘、小宇宙、LinkedIn 和 Reddit。想开哪个，就对助手说一声，它会自己把需要的软件装上。实验档是 Twitter、Facebook 和 Instagram。\n\n这条新闻的标题说，一个工具能读 Twitter、Reddit 和 YouTube。这话只对了一半。YouTube 在默认档，Reddit 要手动开，Twitter 在 README 自己说随时可能坏掉的那一档。\n\nREADME 还说，免费版在发帖这件事上只读不写，登录状态留在你自己的机器上，不上传，也不去读密码库。这些是作者自己的说法，我没见到项目之外的人验证过。\n\n## 哪些地方不太稳\n\n先说实验档。README 自己警告，Twitter、Facebook、Instagram 可能随时失效，原因是这些网站的防爬措施越来越严。防爬就是网站用来拦住自动复制页面内容的程序的办法。如果你的计划离不开其中某一个，把它当成赠品，别在上面搭东西。\n\n再说登录。好几个来源要你用自己的账号登录。README 说助手不会替你登录，也不会向你要密码。即便如此，登录状态存在你的电脑上，一个在你账号下干活的工具，对平台来说就是你本人。平台要是不喜欢自动读取，被盯上的是你的账号。凡是要登录的，我会用个小号。每个平台的服务条款也先看一眼，各家对抓取的规定不一样，README 没法告诉你在你的情况下哪样安全。\n\n转文字也有门槛。把 YouTube 和小宇宙的音频转成文字，要另外准备 Groq 或 OpenAI 的密钥。密钥是一串像密码的私人代码。README 没说这一步怎么收费、大概要花多少钱，用之前最好先去那两家看看各自的价格。\n\nREADME 里有一条安全提醒，值得重复一遍。PyPI 是大家分享 Python 软件的公共下载站，上面有个叫 agent-reach 的包，不是这个项目，README 让大家别从那里装。名字敲错一个地方，装进来的就是别人的代码。\n\n## 免费还是云端\n\nREADME 也提供付费的云端版，给没法或不想在本地跑的人，包括只用网页版、手机版 AI 应用的人。它说按用量付费，不用订阅，只对成功的调用收费，覆盖 60 多个数据源。抖音、TikTok、微信只在云端版里有。README 没给单次调用的价格，我想先看到价格，再决定要不要指望它。\n\n还有一些事情不清楚。README 里挂着一个 Trendshift 的徽章，写着“今日第一名仓库”，但日期和排名我没法核实。星标数和赞助条款也写在上面，同样没核实。社区里没有可参考的讨论，所以它日常用起来稳不稳，我没法告诉你。\n\n如果你已经在用本地的 AI 编程助手，手上又有个问题的答案散落在 YouTube、Reddit 或 GitHub 上，这个东西值得花一个下午。先从默认来源开始，设置最少。要登录的，用小号。实验档先别碰，等看它稳定跑上几周再说。如果你平时主要用网页或手机上的 AI 应用，免费版不是为你做的，云端版等价格明朗了再决定。"
+    }
+  },
+  "lab": []
+}
