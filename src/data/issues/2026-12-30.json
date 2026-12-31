@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-30",
+  "publishAt": "2026-12-31T12:00:00Z",
+  "en": {
+    "intro": "Cursor, the AI code editor, has published a written spec for how plugins (add-ons) should be built, and it's shipped some official plugins of its own. That opens today's briefing, and four more stories follow.",
+    "items": [
+      {
+        "n": 1,
+        "headline": "Cursor publishes its official plugins, and a kit to make more",
+        "takeaway": "Browse Cursor's plugin list for ideas. The README doesn't say if outsiders can list their own yet.",
+        "body": "Cursor now has a public GitHub page full of official add-ons for its AI coding editor. Gmail, Google Calendar, Google Sheets, Salesforce, HubSpot, Zoom, Docusign, Playwright, X. Cursor calls them plugins. Each one lives in its own folder with a small info file that describes it.\n\nCursor's README lists plugins by name, author, category and a short marketplace description. The categories are Utilities, Developer Tools, Productivity and Integrations. Most are authored by Cursor. A few are credited to individuals, including Eric Zakariasson, Lauren Tan and Dylan Gattey.\n\nIf you make your own product, look at one entry in particular. Create Plugin is described as scaffolding and validating new agent plugins. An agent is an AI helper that carries out tasks for you inside your code. So there's a starter kit for building your own add-on, and a checker for it. Another entry, Origin Apps, holds skills (packaged instructions for the AI helper) for building on the Cursor Origin API, including one that plans moving an existing GitHub App over. The listing doesn't say what that API, a way for other software to connect to Cursor, covers.\n\nToday, you can skim the list for the tools your customers already use, then open a plugin or two and see how they're put together. That's free homework before you decide whether to build one.\n\nI'd hold off on committing time. The README doesn't say how to install a plugin, what license they carry, or whether outsiders can get listed. The table also cuts off partway through, so the full list isn't visible.",
+        "note": null,
+        "category": "Tools",
+        "card": "/cards/2026-12-30/1.png",
+        "sources": [
+          {
+            "title": "cursor/plugins",
+            "url": "https://github.com/cursor/plugins",
+            "site": "GitHub"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "Cursor publishes its official plugins, and a kit to make more",
+      "body": "## What's actually in the repository\n\nCursor has put up a GitHub repository titled \"Cursor plugins.\" It describes itself as official plugins for popular developer tools, frameworks and SaaS products. SaaS just means software you rent online, like a CRM or an email service.\n\nThe layout is simple. Every plugin is a standalone folder at the top level, and each folder carries its own small info file, called a manifest, that says what the plugin is. The README then has a table listing each plugin by name, author, category and a marketplace description. The descriptions are marketing blurbs, so read them as Cursor's own claims.\n\nThe categories visible are Utilities, Developer Tools, Productivity and Integrations. Productivity holds the Google set: Gmail, Drive, Calendar, Docs, Sheets and Slides. Integrations is the long list, with Google Ads, Google Analytics, Salesforce, Playwright, GitHub, HubSpot, Zoom, X, Clay and Docusign, among many others. Developer Tools is more Cursor-specific: Thermos, Create Plugin, Ralph Loop, Agent Compatibility, PR Review Canvas, Docs Canvas, Cursor SDK, Origin Apps, Orchestrate and Advisor. The README table cuts off mid-entry around the Semrush row, so there's more than I can see.\n\nSome entries, in the Google and Integrations groups, sit under a folder marked third party. The README doesn't say whether Cursor maintains those or the services behind them do. That matters if you ever rely on one, because a plugin that touches your email or customer data is only as good as whoever keeps it updated.\n\n## The two entries that matter for small builders\n\nMost of this list is about plugging Cursor's AI helper into tools other people made. Two entries point the other way.\n\nCreate Plugin is described as scaffolding and validating new agent plugins. Scaffolding means generating the starting skeleton so you don't build it from scratch. Validating means checking that what you built follows the rules. Together that's a starter kit plus a spell-checker for plugins. When a company ships tooling for making plugins inside its own official plugin list, it's reasonable to read that as an invitation to build. I'd call it a reasonable reading and leave it there.\n\nOrigin Apps is the stranger one. It contains skills for building on the Cursor Origin API, including a skill that plans the port of an existing GitHub App. A skill here is a packaged set of instructions the AI helper can follow. An API is the doorway one piece of software offers to another. The README doesn't explain what Origin is, so I can't tell you what you'd be building on. But the porting skill suggests Cursor expects people to move existing GitHub tools over to it. If you've built something that lives on GitHub, that line is worth reading in full.\n\nAlso worth a glance is the author column. Most plugins list Cursor. A handful are credited to individuals: Eric Zakariasson on continual-learning, cursor-team-kit, cli-for-agent and grok-voice, Lauren Tan on pstack, Dylan Gattey on dyl-stack. The README doesn't say how those people relate to Cursor, so don't read more into it. What it does show is that individual names appear in an official repository.\n\n## What you can do, and what you can't know yet\n\nStart with reading. Open two or three plugins close to what you sell, say a CRM connector or a Google Sheets one, and look at how they describe themselves and what they bundle. That costs you an hour and tells you what a good plugin looks like on this platform.\n\nIf your product is something other people connect to, think about whether a Cursor plugin would put it in front of the people who use Cursor. That's a guess about demand, and this repository tells you nothing about it.\n\nThe README leaves a lot open. It gives no installation steps. It states no license terms. It doesn't link a spec document beyond the manifest idea, so the actual rules for writing a plugin aren't visible from this page. There's no publication date or announcement, and no word on whether outside developers can submit plugins for listing or whether this is a curated shelf. Hacker News reaction wasn't available either, so I can't tell you how developers are taking it.\n\nMy view: worth a look, but I wouldn't plan a week around it. If Cursor publishes a submission process and says how plugins get discovered, that's the point to build. Until then, you're studying a catalog, which is still useful."
+    }
+  },
+  "zh": {
+    "intro": "Cursor 这个 AI 代码编辑器发布了插件规范，也就是做插件要遵守的一套写法，还放出了几款官方插件。今天的简报从它开始，后面还有 4 条。",
+    "items": [
+      {
+        "n": 1,
+        "headline": "Cursor 公开官方插件，还附了做插件的工具",
+        "takeaway": "先逛一遍插件名单找灵感。外人能不能上架，README 里还没写。",
+        "body": "Cursor 把一批官方插件放到了 GitHub 上。名单里有 Gmail、Google 日历、Google 表格、Salesforce、HubSpot、Zoom、Docusign、Playwright、X。每个插件单独一个文件夹，里面带一份说明自己是什么的小文件。\n\nREADME 按名称、作者、分类和一句简介列了出来。分类有 4 个：Utilities、Developer Tools、Productivity、Integrations。多数插件的作者是 Cursor 自己，少数署的是个人，比如 Eric Zakariasson、Lauren Tan、Dylan Gattey。\n\n自己做产品的人，细看两条就够。一条叫 Create Plugin，简介说是用来搭建和检查新插件的。等于官方给了一套起步模板，外加一个查错工具。另一条叫 Origin Apps，里面是技能包（打包好的操作说明，AI 助手照着做），用来在 Cursor Origin API 上做东西。API 就是让别的软件接入 Cursor 的接口。其中一个技能包，能帮你规划怎么把已有的 GitHub App 搬过来。Origin 具体能做什么，名单里没讲。\n\n今天能做的：翻一遍名单，找找你的客户天天在用的工具，再点开一两个插件，看看别人是怎么组织的。免费的功课。\n\n先别急着投时间。README 没写怎么安装，没写授权条款，也没说外人能不能上架。表格在 Semrush 那一行中途断了，完整名单看不全。",
+        "note": null,
+        "category": "工具",
+        "card": "/cards/2026-12-30/1.png",
+        "sources": [
+          {
+            "title": "cursor/plugins",
+            "url": "https://github.com/cursor/plugins",
+            "site": "GitHub"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "Cursor 公开官方插件，还附了做插件的工具",
+      "body": "## 仓库里有什么\n\nCursor 在 GitHub 上放了一个仓库，名字就叫 Cursor plugins，自称是给常见开发工具、框架和 SaaS 产品做的官方插件。SaaS 就是按月租用的在线软件，比如客户管理系统、邮件服务。\n\n结构很简单。每个插件占一个文件夹，放在最外层，里面各带一份说明文件，写明这个插件是什么。README 里有张表，列了名称、作者、分类和简介。简介是上架用的宣传语，当成 Cursor 自己的说法来读就行。\n\n分类能看到 4 个：Utilities、Developer Tools、Productivity、Integrations。Productivity 里列了 Google 那一套：Gmail、云端硬盘、日历、文档、表格、幻灯片。Integrations 里有 Google Ads、Google Analytics、Salesforce、Playwright、GitHub、HubSpot、Zoom、X、Clay、Docusign，还有很多。Developer Tools 里有：Thermos、Create Plugin、Ralph Loop、Agent Compatibility、PR Review Canvas、Docs Canvas、Cursor SDK、Origin Apps、Orchestrate、Advisor。表格在 Semrush 那一行中途断了，后面还有多少，看不到。\n\nGoogle 那几个，加上 Integrations 里的一部分，放在一个标着「第三方」的目录下。README 没说这些是 Cursor 自己维护，还是对应的服务商维护。你要是打算用，这点得先弄清楚。碰你邮箱和客户数据的插件，好不好用，要看谁负责更新。\n\n## 两条该细看的\n\nDeveloper Tools 里有两条值得细看，它们是给想自己动手做东西的人用的。\n\nCreate Plugin 的简介是搭建并检查新的助手插件。搭建，是替你生成一个起步的骨架，不用从零开始。检查，是看你做出来的东西合不合规矩。合起来，就是一套起步模板加一个查错工具。官方插件列表里放着做插件的工具，我的理解是欢迎外人来做。这只是我的理解，README 没这么说。\n\nOrigin Apps 要陌生一些。它里面是在 Cursor Origin API 上做东西的技能包。技能包就是打包好的一套操作说明，AI 助手可以照着做。API 是一个软件留给另一个软件的门。其中一个技能包，用来规划怎么把已有的 GitHub App 搬过来。README 没解释 Origin 到底是什么，所以我说不清你会在上面做出什么。你要是做过跑在 GitHub 上的东西，这一条值得读完整。\n\n作者那一列也看一眼。多数插件署 Cursor。少数署个人：Eric Zakariasson 名下有 continual-learning、cursor-team-kit、cli-for-agent 和 grok-voice，Lauren Tan 是 pstack，Dylan Gattey 是 dyl-stack。这几个人和 Cursor 是什么关系，README 没写，别多猜。能确定的只有一点：官方仓库里出现了个人署名。\n\n## 今天能做什么，现在还不知道什么\n\n先读。挑两三个跟你卖的东西接近的插件打开，比如客户管理系统的，或者 Google 表格的，看它们怎么介绍自己，里面打包了什么。花一小时，你就知道在这个平台上，一个像样的插件长什么样。\n\n如果你的产品是让别人来连接的那种，可以想想：做个 Cursor 插件，能不能让你的产品出现在用 Cursor 的人面前。这是对需求的猜测，这个仓库帮不上忙。\n\nREADME 留了不少空白。没有安装步骤，没有授权条款。除了说明文件这个概念，没有链接到别的规范文档，所以写插件的具体规则，从这一页看不出来。没有发布日期，也没有公告。外部开发者能不能提交插件上架，还是只有一个精选货架，也没说。Hacker News 上的讨论我这里没有材料，开发者们怎么看，我也说不上来。\n\n我的看法：值得看一眼，但不用为它排一周的计划。等 Cursor 公布提交流程，讲清楚用户怎么发现插件，再动手不迟。眼下你面对的是一份目录，拿来研究也有用。"
+    }
+  },
+  "lab": []
+}
