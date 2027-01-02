@@ -1,0 +1,67 @@
+{
+  "date": "2027-01-01",
+  "publishAt": "2027-01-02T12:00:00Z",
+  "en": {
+    "intro": "New state tech laws take effect, covering age checks, AI safety and kids' feeds. If you sell an app to the public, check whether any of them reach you.",
+    "items": [
+      {
+        "n": 1,
+        "headline": "New state laws hit: age signals, chatbot rules, kids' feeds",
+        "takeaway": "Got a chatbot, a feed or AI content? Check which state rules reach you before January 25.",
+        "body": "California now has a law that makes Apple and Google ask users for their age when they set up an account, then pass an age range along to the apps on the phone. The Verge's roundup of new state tech laws lists it, and it's the one most likely to touch a small app. Google endorsed it. It doesn't require face scans or a government ID. People just type in an age.\n\nMost of the batch took effect January 1. New York's rules on \"addictive feeds\" for under-18 users start January 25. After that, platforms must verify ages before offering adults algorithmic recommendations (the \"picked for you\" kind of feed) or late-night notifications. They also have to offer at least one other way to verify age.\n\nChatbots got their own rules. New York bars chatbots from claiming human feelings or romantic relationships, or encouraging secret-keeping, unless the user is a confirmed adult. Colorado wants chatbot operators to estimate user ages. Oregon wants procedures to prevent suicidal thoughts and chatbots that don't sound human.\n\nThe big-model safety law in New York exempts developers with $500 million or less in yearly revenue. The data center bills are about energy and water costs. Those probably aren't your problem.\n\nThe roundup summarizes the laws and doesn't include the legal text. It doesn't say which small apps are covered. So today, check three things in your own app: a chat feature, a feed that recommends things, and any AI-made content users can see. If you have one, read the actual law for your biggest states, or ask a lawyer, before you change anything.",
+        "note": null,
+        "category": "Platforms",
+        "card": "/cards/2027-01-01/1.png",
+        "sources": [
+          {
+            "title": "A look at state tech laws taking effect in January, including on data centers and OS-level age checks in California and on AI safety and kids' feeds in New York (The Verge)",
+            "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
+            "site": "theverge.com"
+          },
+          {
+            "title": "A look at state tech laws taking effect in January, including on data centers and OS-level age checks in California and on AI safety and kids' feeds in New York (The Verge)",
+            "url": "https://www.techmeme.com/270101/p12#a270101p12",
+            "site": "techmeme.com"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "New state laws hit: age signals, chatbot rules, kids' feeds",
+      "body": "## The age signal is the piece closest to small apps\n\nMost of what The Verge lists in its roundup of new state tech laws is aimed at big companies. California's age law is the exception, because it sits right at the door of every app on a phone.\n\nCalifornia's law (the DAAA) requires operating system providers, meaning Apple and Google, to have users enter their age when they create an account. The system then sends an age-range signal to apps. It doesn't require stricter checks like facial scans or government ID. Google endorsed it.\n\nThat's a light design. Apple and Google carry the job of asking. Your app gets a range instead of a birthday or a scan of a passport. The roundup doesn't say what apps are expected to do once they receive it. It also doesn't say when the DAAA takes effect beyond placing it in this batch of new laws. I'd read the actual text before building anything around it.\n\nThe article adds that the DAAA rollout could influence federal talks about age checks. It doesn't say whether any federal action is planned. So this may be the model other places copy, or it may stay a California thing.\n\n## Chatbots and feeds are where the rules get specific\n\nThree states wrote rules for AI chatbots that talk with minors, and they don't match.\n\nNew York requires chatbot companies to bar features that claim human emotions or romantic relationships, or that encourage secret-keeping, unless the company confirms the user is an adult. Colorado requires conversational AI operators to estimate user ages and to prevent explicit sexual conduct or statements simulating emotional dependence toward minors. Oregon requires operators to have procedures to prevent suicidal ideation and to avoid chatbots making statements that seem human.\n\nIf you've added a chat feature to your app using someone else's AI model, you may be the \"operator\" these laws describe. The roundup doesn't give size thresholds, so I can't tell you whether a tiny app is in or out. That's the main reason to read the text or ask a lawyer.\n\nFeeds work differently. New York's ban on \"addictive feeds\" for users under 18 starts January 25, after the state attorney general's office wrote the enforcement rules. Platforms must verify ages to offer algorithmic recommendations or late-night notifications to adults. They must also offer at least one alternative verification method that meets accuracy standards. The roundup doesn't spell out what counts as an addictive feed, so that's another reason to check the rules themselves.\n\nTwo of these rules depend on knowing how old your user is. Between the DAAA signal and the New York verification rules, age is becoming a piece of data apps are expected to handle.\n\n## The rest mostly isn't aimed at you\n\nNew York's RAISE Act covers developers of frontier AI models, the biggest and most capable kind. They must publish safety frameworks and report major safety incidents to the attorney general. An amendment in March 2026 narrowed the definition of frontier models. It also exempted any developer that brings in $500 million or less a year in gross revenue. Civil penalties dropped too: $1 million for a first offense, down from $10 million, and $3 million for later ones, down from $30 million. Unless you're training giant models, that's someone else's paperwork.\n\nColorado rewrote its 2024 AI law. It now covers \"automated decision-making technology\" that materially influences consequential decisions. Risk management requirements and annual impact assessments were cut. Consumers get a plain-language description within 30 days of an adverse decision, plus data access and correction and human review. If your product helps decide things about people, like who gets approved for something, that's worth a look. If it doesn't, skip it.\n\nTwo California bills amend the California AI Transparency Act. Large online platforms and generative AI companies must provide a tool for detecting AI-generated or altered content, and platforms can't host AI content that lacks disclosures. The roundup doesn't give start dates for these changes. If your app lets users post AI-made images or video, keep an eye on this one.\n\nThe data center laws are about who pays for power and water. Gov. Gavin Newsom signed seven bills requiring more transparency on energy and water use and making data centers cover electricity infrastructure upgrades. Virginia's utility regulator also created a separate rate class for very large power customers, such as giant data centers. Each month, they owe at least 85% of what it costs the utility to get electricity to them, no matter how much power they actually use.\n\n## What to do this week\n\nThe Verge's roundup gives short descriptions and no legal text. It doesn't report any enforcement yet. Use it as a map of where to look.\n\nOpen your app and ask four questions. Does it have a chat feature? Does it recommend content using an algorithm? Can users share or see AI-made content? Does it help make decisions about people? Each yes points to one of the laws above. Then note which states your users live in, and read the relevant law. If something looks like it applies, a short session with a lawyer costs less than guessing.\n\nMark January 25 for New York if you run a feed."
+    }
+  },
+  "zh": {
+    "intro": "新的州级科技法规开始生效了，管的是年龄核验、AI 安全，还有儿童的推荐信息流。如果你的产品是卖给公众的，先看看这几条有没有管到你。",
+    "items": [
+      {
+        "n": 1,
+        "headline": "各州新法生效：年龄信号、聊天机器人、儿童信息流",
+        "takeaway": "有聊天功能、推荐信息流或 AI 内容？查查哪些州的规则管到你，纽约信息流 1 月 25 日生效。",
+        "body": "加州有条新法，要求 Apple 和 Google 在用户建账号时问年龄，再把一个年龄段告诉手机上的 App。这条法叫 DAAA，Google 表示支持。不用刷脸，不用身份证，用户自己填个数就行。The Verge 汇总了一批新生效的州级科技法，这条最容易碰到小 App。\n\n这批法律大多 1 月 1 日生效。纽约管“上瘾式信息流”的规则晚一些，1 月 25 日起对 18 岁以下用户生效。之后平台想给成年人推算法推荐的内容（就是“猜你喜欢”那种），或者半夜发通知，得先核实年龄，还得至少给一种别的核实方式。\n\n聊天机器人也有了专门的规矩。纽约要求：除非确认用户是成年人，机器人不能声称自己有人类情感、不能谈恋爱关系、不能怂恿用户保密。科罗拉多要运营方估算用户年龄。俄勒冈要有防止自杀念头的流程，机器人也不能说得像真人。\n\n纽约还有一条管超大 AI 模型的安全法，年收入 5 亿美元及以下的开发者不在范围内。数据中心那几条主要管电费和水费，多半跟你没关系。\n\nVerge 那篇汇总只有概述，没附法条原文，也没说小 App 算不算在内。所以今天先看自己的 App 有没有三样东西：聊天功能，会推荐内容的信息流，用户能看到的 AI 生成内容。有的话，去读用户最多的那几个州的原文，或者问问律师，再决定改不改。",
+        "note": null,
+        "category": "平台",
+        "card": "/cards/2027-01-01/1.png",
+        "sources": [
+          {
+            "title": "A look at state tech laws taking effect in January, including on data centers and OS-level age checks in California and on AI safety and kids' feeds in New York (The Verge)",
+            "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
+            "site": "theverge.com"
+          },
+          {
+            "title": "A look at state tech laws taking effect in January, including on data centers and OS-level age checks in California and on AI safety and kids' feeds in New York (The Verge)",
+            "url": "https://www.techmeme.com/270101/p12#a270101p12",
+            "site": "techmeme.com"
+          }
+        ]
+      }
+    ],
+    "deep": {
+      "n": 1,
+      "headline": "各州新法生效：年龄信号、聊天机器人、儿童信息流",
+      "body": "## 年龄信号离小 App 最近\n\nThe Verge 汇总的这批州级科技法，大部分是冲大公司去的。加州的年龄法是例外，因为它就站在每个 App 的门口。\n\n这条法叫 DAAA，要求操作系统的提供方，也就是 Apple 和 Google，在用户建账号时让用户填年龄。系统再把一个年龄段发给手机上的 App。它不要求刷脸、查身份证这类更严的核实。Google 表示支持。\n\n设计得很轻。问年龄的活儿由 Apple 和 Google 干，你的 App 拿到的是一个年龄段，不是生日，也不是护照扫描件。但汇总没说 App 收到信号之后要承担什么义务，也没给出 DAAA 具体哪天生效，只是把它放在这批新法里。我会先读原文，再动手改任何东西。\n\n文章还提了一句，DAAA 怎么落地，可能影响联邦层面对年龄核实的讨论。至于联邦有没有具体动作，没说。所以它可能成为别处照抄的样板，也可能只是加州自己的事。\n\n## 聊天机器人和信息流，规则开始写细\n\n三个州都给和未成年人聊天的 AI 机器人写了规矩，而且各不相同。\n\n纽约要求聊天机器人公司禁用这几类功能：声称自己有人类情感，声称和用户有恋爱关系，鼓励用户保密。除非公司确认用户是成年人。科罗拉多要求对话式 AI 的运营方估算用户年龄，并防止对未成年人出现露骨的性内容，或者模拟情感依赖的说法。俄勒冈要求运营方有防止自杀念头的流程，也不让机器人说出听起来像真人的话。\n\n如果你的 App 用别家的 AI 模型加了个聊天功能，你很可能就是这些法律里说的“运营方”。汇总没写规模门槛，所以一个很小的 App 算不算在内，我没法替你回答。这就是要读原文或者问律师的主要原因。\n\n信息流是另一种写法。纽约禁止对 18 岁以下用户使用“上瘾式信息流”，1 月 25 日生效，前提是州检察长办公室先把执法细则写完了。平台想给成年人提供算法推荐的内容，或者深夜推送通知，必须先核实年龄，还得至少给一种符合准确度标准的其他核实方式。什么样的信息流算“上瘾式”，汇总没展开，这也得回头看规则本身。\n\n这两类规则有个共同点：都得知道用户多大。DAAA 的年龄信号加上纽约的核实要求，年龄正在变成 App 被期待要处理的一类数据。\n\n## 其余几条，和这周能做的事\n\n纽约的 RAISE Act 管的是最前沿的 AI 模型开发者，也就是最大最强的那一类。他们要制定并公布安全框架，出现重大安全事故要向检察长报告。2026 年 3 月修订后，“前沿模型”的定义收窄了，年收入 5 亿美元及以下的开发者不在范围内。罚款也降了：首次从 1000 万美元降到 100 万美元，之后每次从 3000 万美元降到 300 万美元。你要不是在训练巨型模型，这是别人的文书工作。\n\n科罗拉多重写了 2024 年的 AI 法。现在只管“自动化决策技术”，也就是对重要决定有实质影响的那种。强制的风险管理和年度影响评估砍掉了。消费者得到几项权利：遭遇不利决定后 30 天内拿到通俗易懂的说明，可以查看和更正自己的数据，可以要求人工复核。如果你的产品会参与决定某个人能不能通过审批之类的事，值得看一眼。不参与，可以跳过。\n\n加州有两个法案修改了《加州 AI 透明度法》。大型在线平台和生成式 AI 公司要提供检测 AI 生成或改动内容的工具，平台也不能托管没有标注的 AI 内容。汇总没给这两处修改的生效日期。如果你的 App 允许用户发 AI 做的图片或视频，留意这条。\n\n数据中心的法律说的是谁来付电费和水费。加州州长 Newsom 签了 7 个法案，要求公开能耗和用水，让数据中心承担电力基础设施升级的成本。弗吉尼亚的公用事业监管机构也给超大用电户单独设了一个电价类别。比如超大规模数据中心，每个月至少要付 85% 的输配电成本，也就是把电送到它们那儿所花的线路和设备费用，不管实际用了多少电。\n\n这篇汇总只有简短描述，没附法条原文，也没报道任何执法结果，拿它当一张找路的地图就好。\n\n这周可以打开自己的 App，问四个问题。有没有聊天功能？会不会用算法推荐内容？用户能不能分享或看到 AI 做的内容？会不会参与对个人做决定？每个“是”对应上面的一条法律。然后看看用户主要在哪些州，去读对应的原文。觉得可能管到你，找律师聊一小时，比自己猜划算。\n\n如果你做信息流，把纽约的 1 月 25 日标在日历上。"
+    }
+  },
+  "lab": []
+}
